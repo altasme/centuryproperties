@@ -19,7 +19,7 @@ export function StickyCta() {
 
   if (!eligible || !show || state.open) return null;
   return (
-    <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white/95 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 shadow-[0_-6px_18px_rgba(4,71,63,0.10)] backdrop-blur lg:hidden">
+    <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 shadow-[0_-6px_18px_rgba(4,71,63,0.10)] lg:hidden">
       <button
         onClick={(e) => openPrompt({ trigger: "cta_nav", projectSlug: pageContext.projectSlug, opener: e.currentTarget })}
         className="inline-flex min-h-12 w-full items-center justify-center rounded-md bg-cp-green px-6 text-[16px] font-semibold text-white focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[color:var(--focus)] focus-visible:ring-offset-2">

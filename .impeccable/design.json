@@ -1,0 +1,274 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-12T15:40:37Z",
+  "title": "Design System: Century Properties Sales Division",
+  "extensions": {
+    "colorMeta": {
+      "teal": {
+        "role": "primary",
+        "displayName": "Logo Teal",
+        "canonical": "#04473f",
+        "tonalRamp": [
+          "#022a25",
+          "#04473f",
+          "#0a5f55",
+          "#2f7f75",
+          "#6aa39b",
+          "#a3c4be",
+          "#d0e2df",
+          "#eef5f4"
+        ]
+      },
+      "leaf": {
+        "role": "secondary",
+        "displayName": "Leaf Green",
+        "canonical": "#34ad58",
+        "tonalRamp": [
+          "#14452a",
+          "#1d6a3a",
+          "#25873f",
+          "#34ad58",
+          "#6cc386",
+          "#9fd8b0",
+          "#cfeed8",
+          "#eefaf1"
+        ]
+      },
+      "action-green": {
+        "role": "primary",
+        "displayName": "Action Green",
+        "canonical": "#177a3e",
+        "tonalRamp": [
+          "#0a3a1d",
+          "#0f6030",
+          "#177a3e",
+          "#2f9558",
+          "#68b88a",
+          "#9ed2b3",
+          "#cfe9da",
+          "#ecf7f0"
+        ]
+      },
+      "stone": {
+        "role": "neutral",
+        "displayName": "Cool Stone",
+        "canonical": "#f2f6f3"
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#10201c"
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted",
+        "canonical": "#52625c"
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#d7e0db"
+      },
+      "azure-accent": {
+        "role": "tertiary",
+        "displayName": "Azure North Accent",
+        "canonical": "#0b5a86"
+      },
+      "cerulean-accent": {
+        "role": "tertiary",
+        "displayName": "Cerulean Accent",
+        "canonical": "#13708f"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Home H1 only, Tenor Sans 400."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Component names, key-fact values, project names."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Reading text in Hanken Grotesk."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Buttons, tabs, nav, chips."
+      }
+    },
+    "shadows": [
+      {
+        "name": "sticky-bar",
+        "value": "0 -6px 18px rgba(4,71,63,0.10)",
+        "purpose": "Mobile sticky enquiry bar only."
+      },
+      {
+        "name": "photo-text",
+        "value": "0 1px 8px rgba(0,0,0,0.55)",
+        "purpose": "Small location line over hero photos."
+      }
+    ],
+    "motion": [
+      {
+        "name": "reveal",
+        "value": "opacity 900ms ease, transform 900ms cubic-bezier(.2,.8,.2,1)",
+        "purpose": "One-time 12px rise on first reveal."
+      },
+      {
+        "name": "hero-scale",
+        "value": "scale 1 to 1.04 over 12s ease-out",
+        "purpose": "Slow hero image push, once."
+      },
+      {
+        "name": "prompt-enter",
+        "value": "fade 300ms to 400ms ease-out",
+        "purpose": "Inquiry prompt and scrim entrance."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Every primary enquiry action.",
+      "html": "<button class=\"ds-btn\">Talk to a specialist</button>",
+      "css": ".ds-btn{min-height:48px;padding:0 24px;border:0;border-radius:6px;background:#177a3e;color:#fff;font:600 16px 'Hanken Grotesk Variable',system-ui,sans-serif;cursor:pointer;transition:background .15s}.ds-btn:hover{background:#0f6030}.ds-btn:focus-visible{outline:3px solid #177a3e;outline-offset:2px}.ds-btn:active{background:#0a4a24}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Outlined action on light grounds.",
+      "html": "<button class=\"ds-btn2\">See the homes</button>",
+      "css": ".ds-btn2{min-height:48px;padding:0 24px;border:2px solid #04473f;border-radius:6px;background:#fff;color:#04473f;font:600 16px 'Hanken Grotesk Variable',system-ui,sans-serif;cursor:pointer;transition:background .15s,color .15s}.ds-btn2:hover{background:#04473f;color:#fff}.ds-btn2:focus-visible{outline:3px solid #0b5a86;outline-offset:2px}"
+    },
+    {
+      "name": "Light Button on Photo",
+      "kind": "button",
+      "refersTo": "button-light",
+      "description": "White button over photo panels and dark bands.",
+      "html": "<span class=\"ds-btnl\">Explore Azure North</span>",
+      "css": ".ds-btnl{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:6px;background:#fff;color:#04473f;font:600 16px 'Hanken Grotesk Variable',system-ui,sans-serif}.ds-btnl:hover{background:#f2f6f3}"
+    },
+    {
+      "name": "Status Chips",
+      "kind": "chip",
+      "refersTo": "chip-available",
+      "description": "Admin-set status labels; planned items never wear Available.",
+      "html": "<span class=\"ds-chip ds-a\">Available</span> <span class=\"ds-chip ds-u\">Upcoming</span> <span class=\"ds-chip ds-p\">Planned</span>",
+      "css": ".ds-chip{display:inline-flex;padding:6px 10px;border-radius:4px;font:600 13px/1 'Hanken Grotesk Variable',system-ui,sans-serif}.ds-a{background:#e4f3e9;color:#0f5a2e;box-shadow:inset 0 0 0 1px #9fd0ae}.ds-u{background:#fff4e0;color:#7a4a06;box-shadow:inset 0 0 0 1px #e9c98c}.ds-p{background:#eaf4f8;color:#073a57;box-shadow:inset 0 0 0 1px rgba(11,90,134,.3)}"
+    },
+    {
+      "name": "Home Card",
+      "kind": "card",
+      "refersTo": "card-home",
+      "description": "Component card with plan-forward spec content.",
+      "html": "<article class=\"ds-card\"><div class=\"ds-img\"></div><div class=\"ds-body\"><span class=\"ds-chip ds-u\">Pre-selling</span><h3>Mykonos Tower</h3><p>Studio and 1BR, 12 storeys.</p></div></article>",
+      "css": ".ds-card{background:#fff;border-radius:8px;box-shadow:0 0 0 1px #d7e0db;overflow:hidden;font-family:'Hanken Grotesk Variable',system-ui,sans-serif;color:#10201c}.ds-img{aspect-ratio:4/3;background:linear-gradient(135deg,#eaf4f8,#cfe3ee)}.ds-body{padding:24px}.ds-chip{display:inline-flex;padding:6px 10px;border-radius:4px;font:600 13px/1 sans-serif}.ds-u{background:#fff4e0;color:#7a4a06}.ds-body h3{margin:16px 0 4px;font:400 28px/1.2 'Tenor Sans',Optima,sans-serif;color:#10201c}.ds-body p{margin:0;color:#52625c;font-size:15px}"
+    },
+    {
+      "name": "Header Navigation",
+      "kind": "nav",
+      "refersTo": "header",
+      "description": "Solid white header with underline for the current page.",
+      "html": "<header class=\"ds-h\"><span class=\"ds-logo\">Century Properties</span><nav><a class=\"ds-cur\" href=\"#\">Azure North</a><a href=\"#\">Cerulean Residences</a><a href=\"#\">About</a><button>Talk to a specialist</button></nav></header>",
+      "css": ".ds-h{display:flex;align-items:center;justify-content:space-between;height:76px;padding:0 32px;background:#fff;border-bottom:1px solid #d7e0db;font-family:'Hanken Grotesk Variable',system-ui,sans-serif}.ds-logo{font:400 20px 'Tenor Sans',Optima,sans-serif;color:#04473f}.ds-h nav{display:flex;align-items:center;gap:32px}.ds-h a{font-size:15px;font-weight:500;color:#10201c;text-decoration:none;padding:8px 0}.ds-h a:hover{color:#177a3e}.ds-cur{color:#177a3e!important;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:10px}.ds-h button{min-height:44px;padding:0 20px;border:0;border-radius:6px;background:#177a3e;color:#fff;font:600 15px sans-serif}.ds-h button:hover{background:#0f6030}"
+    },
+    {
+      "name": "Form Field",
+      "kind": "input",
+      "refersTo": "button-primary",
+      "description": "Label above, border field, error in red below.",
+      "html": "<label class=\"ds-l\">First name<input class=\"ds-in\" value=\"\"></label><p class=\"ds-e\">Please add your first name.</p>",
+      "css": ".ds-l{display:block;font:600 14px 'Hanken Grotesk Variable',system-ui,sans-serif;color:#10201c}.ds-in{display:block;width:100%;min-height:48px;margin-top:6px;padding:0 14px;border:1px solid #d7e0db;border-radius:6px;font:400 16px sans-serif;color:#10201c;box-sizing:border-box}.ds-in:focus-visible{outline:3px solid #177a3e;outline-offset:2px}.ds-e{margin:6px 0 0;font:400 14px sans-serif;color:#9b1c1c}"
+    },
+    {
+      "name": "Inquiry Prompt",
+      "kind": "custom",
+      "refersTo": "card-home",
+      "description": "Signature non-modal enquiry card with project accent top rule.",
+      "html": "<div class=\"ds-pr\"><h3>Some details are better shared personally.</h3><p>A specialist will send you what is current.</p><button>Send me the details</button></div>",
+      "css": ".ds-pr{width:360px;padding:24px;background:#fff;border-top:3px solid #0b5a86;border-radius:8px;box-shadow:0 8px 28px rgba(4,71,63,.16);font-family:'Hanken Grotesk Variable',system-ui,sans-serif}.ds-pr h3{margin:0 0 8px;font:400 24px/1.2 'Tenor Sans',Optima,sans-serif;color:#04473f}.ds-pr p{margin:0 0 16px;color:#52625c;font-size:15px}.ds-pr button{min-height:48px;width:100%;border:0;border-radius:6px;background:#177a3e;color:#fff;font:600 16px sans-serif}.ds-pr button:hover{background:#0f6030}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Model Home Walk-Through",
+    "overview": "The interface behaves like a well-run sales gallery: bright, orderly, factual, and quiet enough that the developer's own photographs and floor plans are the loudest thing in the room. Convention is the commitment. A solid white header, a plain grid, 8px corners and a two-green palette taken from the official logo make the site feel like a premium property site a buyer already knows how to read, executed at full fidelity.",
+    "keyCharacteristics": [
+      "Image-led: full-bleed project photos, 4:3 and 16:10 crops, real plans shown at readable size.",
+      "Solid color only; the one scrim gradient exists purely to keep text legible over photos.",
+      "One action color (action green) for every primary enquiry control, on every page.",
+      "Per-project theme scopes (Azure North lagoon blue, Cerulean coastal teal with sand) recolor accents only.",
+      "Regulatory registration lines are rendered as plain, readable facts, never hidden fine print."
+    ],
+    "rules": [
+      {
+        "name": "The One Action Rule",
+        "body": "Action Green is the only fill for primary enquiry controls, in the header, hero, sticky bar and prompt alike. Project accents never recolor it.",
+        "section": "colors"
+      },
+      {
+        "name": "The Scope Rule",
+        "body": "Project accents live inside <main data-theme> only; header, footer and the enquiry button stay Sales Division colors so the brand reads as one.",
+        "section": "colors"
+      },
+      {
+        "name": "The Leaf Is Dark-Ground Rule",
+        "body": "Leaf Green is for the teal footer and graphics, not for text on white or stone.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Weight Rule",
+        "body": "Display type is never bolded; if it needs more emphasis, change its size or place it on a dark ground.",
+        "section": "typography"
+      },
+      {
+        "name": "The Hairline Rule",
+        "body": "Separate with a 1px Line rule or a tonal band, not a shadow.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do use Action Green (#177a3e) for every primary enquiry button and nothing else.",
+      "Do set headings in Tenor Sans 400 in Logo Teal (#04473f), and body in Hanken Grotesk at 16px mobile, 17px desktop.",
+      "Do keep corners at 6px for controls and 8px for cards, with 1px Line (#d7e0db) rules instead of shadows.",
+      "Do keep touch targets at 48px for primary actions and 44px elsewhere.",
+      "Do label every rendering \"Artist's perspective\" automatically from its media category.",
+      "Do give planned amenities the Upcoming or Planned chip and never the Available tone.",
+      "Do respect prefers-reduced-motion: reveals are a 12px rise over 900ms once, the hero scales 1.0 to 1.04 over 12s, nothing loops."
+    ],
+    "donts": [
+      "Don't add eyebrows, kickers, big-number metric strips, glass, gradient text, or brass.",
+      "Don't use Leaf Green (#34ad58) as text on white or stone.",
+      "Don't recolor the header, footer or enquiry button with a project accent.",
+      "Don't use stock people, generated imagery, or hand-placed map pins.",
+      "Don't use em dashes or en dashes in any copy or comment.",
+      "Don't show prices, availability counts, or countdowns anywhere."
+    ]
+  }
+}

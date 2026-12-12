@@ -18,7 +18,7 @@ export function RegulatoryPanel({ project: p }: { project: PublicProject }) {
     <section className="border-t border-line bg-white py-10" aria-labelledby="reg-h">
       <div className="container-x">
         <div className="flex items-center justify-between gap-4">
-          <h2 id="reg-h" className="font-sans text-[15px] font-semibold uppercase tracking-[0.12em] text-muted">{t.regulatoryHeading}</h2>
+          <h2 id="reg-h" className="font-sans text-[16px] font-semibold text-teal">{t.regulatoryHeading}</h2>
           {rest.length + completion.length > 0 && (
             <button onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-controls="reg-more" className="inline-flex h-11 w-11 items-center justify-center rounded-full hover:bg-stone lg:hidden">
               <ChevronDown className={`h-5 w-5 transition ${open ? "rotate-180" : ""}`} aria-hidden="true" /><span className="sr-only">{t.regulatoryHeading}</span>
