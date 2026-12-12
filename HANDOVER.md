@@ -5,7 +5,7 @@
 **Built by:** Altaventures Business Development Services
 **Handover date:** n/a (build in progress, last updated 2026-12-12) · **Spec version built:** v2
 **Website A:** not yet assigned, ★G4 (site_id sales_division) · **Website B:** not yet assigned, ★G4 (site_id sales_team)
-**Preview URLs:** not yet deployed · **Repo:** altasme/centuryproperties, branch `claude/modest-davinci-gti0hq` · **Admin:** not yet built (M3)
+**Preview URLs:** https://century-sales-division.vanamaranto1.workers.dev (Cloudflare Worker, preview build, deployed 2026-12-12) · **Repo:** altasme/centuryproperties, branch `claude/modest-davinci-gti0hq` · **Admin:** not yet built (M3)
 
 ## 1. What was delivered
 - **Public pages (prerendered):** Home, `/projects`, `/projects/azure-north`, `/projects/cerulean-residences`, About, Contact, Privacy, Terms, 404. Redirects from the old draft URLs in `public/_redirects`.
@@ -19,7 +19,8 @@
 ## 2. Run and deploy
 - Install `npm install` · Dev `npm run dev` · Build `npm run build` (production rules) or `npm run build:preview` (shows unverified components) · Typecheck `npm run typecheck` · Copy audit `npm run audit` · Migrations `npx wrangler d1 migrations apply century-sales`
 - Images: `scripts/extract-images.sh <pdf-folder> <work-folder>` then `IMG_SRC=<work-folder> npm run images`.
-- Deploy: Cloudflare Pages, build `npm run build`, output `dist`, Functions in `/functions`. Set the D1 `database_id` in `wrangler.toml`.
+- Deploy (current preview): Cloudflare Worker `century-sales-division` (`worker/index.ts`, config `wrangler.jsonc`). `npm run deploy` builds the preview build, uploads `dist/` to the `SITE_ASSETS` KV namespace (`scripts/upload-kv.mjs`), then runs `wrangler deploy`. D1 database `century-sales` has migrations 0001 and 0002 applied. The Worker reuses the handlers in `/functions`. Native Workers static assets or Cloudflare Pages remain options for production; KV serving was used because the asset upload API could not be used from the build sandbox.
+- The preview deployment sets `ALLOW_UNVERIFIED_PREVIEW=1`, so the lead form works without Turnstile. Remove that variable and set `TURNSTILE_SECRET` before any real launch.
 - Secrets (names only): `WORKOS_API_KEY`, `WORKOS_CLIENT_ID`, `WORKOS_COOKIE_PASSWORD`, `TURNSTILE_SECRET`, `CLOUDINARY_API_SECRET`, `DEPLOY_HOOK_URL`, `R2_SNAPSHOT_READ_TOKEN`. Public build variable: `VITE_TURNSTILE_SITE_KEY`. Preview only: `ALLOW_UNVERIFIED_PREVIEW=1` lets the lead API accept submissions on unknown hosts before Turnstile is set up; never set it in production.
 
 ## 3. How admins work
@@ -50,6 +51,7 @@
 
 ## 7. Inquiry system verification
 - Scenarios A to F (spec §15.2): not yet run (needs deployed preview hosts and D1).
+- Preview deployment: lead API verified end to end on the workers.dev host (valid submission stored in D1 with site_id preview, invalid one rejected with field errors); the test row was deleted. Scenarios A to F still need two real hosts.
 - Turnstile active: no (site key and secret pending) · WAF rate limit rule: not yet created.
 - Test leads archived after launch: n/a.
 

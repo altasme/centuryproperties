@@ -5,7 +5,7 @@ Working notes for the next build session, so it does not need the previous conve
 ## 1. Repo and git state (check first)
 
 - Branch: `claude/modest-davinci-gti0hq` (develop and push only here; no PR unless the user asks).
-- Pushed so far: ONE commit, "Add build spec v1 as CLAUDE.md" (its message has a literal `\n`, harmless).
+- Pushed: spec commit plus `34238d8` (the whole build). Later commit adds the Cloudflare Worker deploy setup.
 - **Everything else is uncommitted** (src, functions, migrations, scripts, public/images, docs, HANDOVER.md, CLAUDE.md v2 edits). The commit and push were blocked twice by the auto-mode safety check ("Sensitive Information Leakage"), most likely because `public/images/` (about 22 MB, 212 WebP files) and seed facts come from the developer's PDFs. The user must approve that push. Do not try to sneak it through in smaller steps or another tool.
 - A stop hook asks to commit and push when there are uncommitted changes. That push needs the user's approval, see above.
 - Commit trailer to use:
@@ -99,9 +99,17 @@ Excluded on purpose (see `docs/source-notes.md` §2): images marked "Image creat
 - The main JS chunk is about 99 KB gzipped (budget 140 KB); InquiryForm is split into its own chunk.
 - Functions are written and type-checked but NEVER run (no D1 created, no deploy, no test lead).
 
+## 7b. Deployment (done 2026-12-12)
+
+- Live preview: https://century-sales-division.vanamaranto1.workers.dev (host unknown to D1, so site_id is "preview" and robots is noindex). Cloudflare account id is in `wrangler.jsonc` context only via the injected token; D1 `century-sales`, KV `SITE_ASSETS` ids are in `wrangler.jsonc`.
+- Redeploy: `export CLOUDFLARE_API_TOKEN=proxy-injected CLOUDFLARE_ACCOUNT_ID=<account id from the Cloudflare API: GET /accounts>` then `npm run deploy`. The sandbox proxy overrides the Authorization header, so `wrangler deploy` with native `assets` fails (asset upload needs its own JWT, 401). Site files are served from KV instead. Wrangler may hit a short rate limit (code 971): wait and retry.
+- `worker/index.ts` mirrors `public/_headers` and `public/_redirects` by hand; keep them in sync.
+- Deployed build is the PREVIEW build (shows unverified homes with a banner). Production rules hide all homes until AA numbers arrive.
+- The leads endpoint accepts unverified submissions on this host (`ALLOW_UNVERIFIED_PREVIEW=1`, honeypot only, no rate limit). Remove before launch.
+
 ## 8. Open work, in suggested order
 
-1. Get the user's approval, then commit and push everything (section 1).
+1. Done: build committed and pushed. Keep committing as you go (push needs user approval when the safety check blocks it).
 2. Small fix: in a production build the hero "See the homes" button points at a hidden section. Hide that button when the project has no published components.
 3. PH-05: proper 1200 x 630 OG images (project crop plus name; home diptych).
 4. M3 admin (`/admin`, lazy chunk, never imported by public code, with an ESLint `no-restricted-imports` rule):
