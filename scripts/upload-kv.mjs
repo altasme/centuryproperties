@@ -5,7 +5,7 @@ import { join, relative, sep } from "node:path";
 import { execFileSync } from "node:child_process";
 
 const DIST = "dist";
-const SKIP = /^(_headers|_redirects|static-loader-data-manifest.*\.json)$/;
+const SKIP = /^(_headers|_redirects)$/;
 const files = [];
 (function walk(d) {
   for (const f of readdirSync(d)) {
