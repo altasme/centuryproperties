@@ -1,0 +1,936 @@
+[
+  {
+    "id": "cer-hero",
+    "project": "cerulean-residences",
+    "category": "exterior_render",
+    "alt": "Man-made beach pool at Cerulean Residences, lined with palm trees, with the clubhouse beyond",
+    "caption": null,
+    "source": "deck p14",
+    "width": 1920,
+    "height": 1053,
+    "widths": [
+      480,
+      768,
+      1200,
+      1920
+    ]
+  },
+  {
+    "id": "cer-aerial-amenity",
+    "project": "cerulean-residences",
+    "category": "aerial",
+    "alt": "Aerial view of the Cerulean central amenity area with the beach pool, wave pool, and waterslides",
+    "caption": null,
+    "source": "deck p37",
+    "width": 1920,
+    "height": 1048,
+    "widths": [
+      480,
+      768,
+      1200,
+      1920
+    ]
+  },
+  {
+    "id": "cer-aerial-estate",
+    "project": "cerulean-residences",
+    "category": "aerial",
+    "alt": "Aerial view of Cerulean Residences homes around the clubhouse and beach pool",
+    "caption": null,
+    "source": "deck p35",
+    "width": 1920,
+    "height": 1049,
+    "widths": [
+      480,
+      768,
+      1200,
+      1920
+    ]
+  },
+  {
+    "id": "cer-aerial-village",
+    "project": "cerulean-residences",
+    "category": "aerial",
+    "alt": "Rows of contemporary homes beside the landscaped beach pool at Cerulean Residences",
+    "caption": null,
+    "source": "deck p13",
+    "width": 1920,
+    "height": 1938,
+    "widths": [
+      480,
+      768,
+      1200,
+      1920
+    ]
+  },
+  {
+    "id": "cer-clubhouse",
+    "project": "cerulean-residences",
+    "category": "exterior_render",
+    "alt": "Curved clubhouse with a shaded drop-off and garden at Cerulean Residences",
+    "caption": null,
+    "source": "deck p33",
+    "width": 1920,
+    "height": 1052,
+    "widths": [
+      480,
+      768,
+      1200,
+      1920
+    ]
+  },
+  {
+    "id": "cer-architecture",
+    "project": "cerulean-residences",
+    "category": "exterior_render",
+    "alt": "Contemporary two-storey homes with single-slope roofs at Cerulean Residences",
+    "caption": null,
+    "source": "deck p20",
+    "width": 1920,
+    "height": 2272,
+    "widths": [
+      480,
+      768,
+      1200,
+      1920
+    ]
+  },
+  {
+    "id": "cer-marina",
+    "project": "cerulean-residences",
+    "category": "exterior_render",
+    "alt": "The Marina townvillas, a row of connected two-storey homes with carports",
+    "caption": null,
+    "source": "deck p22",
+    "width": 1920,
+    "height": 2272,
+    "widths": [
+      480,
+      768,
+      1200,
+      1920
+    ]
+  },
+  {
+    "id": "cer-coral",
+    "project": "cerulean-residences",
+    "category": "exterior_render",
+    "alt": "The Coral, a two-storey single-attached home with a balcony and carport",
+    "caption": null,
+    "source": "deck p23",
+    "width": 1920,
+    "height": 2273,
+    "widths": [
+      480,
+      768,
+      1200,
+      1920
+    ]
+  },
+  {
+    "id": "cer-isla",
+    "project": "cerulean-residences",
+    "category": "exterior_render",
+    "alt": "The Isla, a two-storey single-detached home with a single-slope roof",
+    "caption": null,
+    "source": "deck p24",
+    "width": 1483,
+    "height": 1755,
+    "widths": [
+      480,
+      768,
+      1200,
+      1483
+    ]
+  },
+  {
+    "id": "cer-practical",
+    "project": "cerulean-residences",
+    "category": "exterior_render",
+    "alt": "Cerulean home with a perimeter fence, gate, and two-car garage",
+    "caption": null,
+    "source": "deck p25",
+    "width": 1687,
+    "height": 1996,
+    "widths": [
+      480,
+      768,
+      1200,
+      1687
+    ]
+  },
+  {
+    "id": "cer-greenway",
+    "project": "cerulean-residences",
+    "category": "exterior_render",
+    "alt": "The Greenway, a landscaped walking path running behind The Marina townvillas",
+    "caption": null,
+    "source": "deck p26",
+    "width": 1920,
+    "height": 760,
+    "widths": [
+      480,
+      768,
+      1200,
+      1920
+    ]
+  },
+  {
+    "id": "cer-beach",
+    "project": "cerulean-residences",
+    "category": "amenity",
+    "alt": "Man-made beach pool with palm trees at Cerulean Residences",
+    "caption": null,
+    "source": "deck p18",
+    "width": 612,
+    "height": 611,
+    "widths": [
+      480,
+      612
+    ]
+  },
+  {
+    "id": "cer-lap-pool",
+    "project": "cerulean-residences",
+    "category": "amenity",
+    "alt": "Lap pool with loungers beside the clubhouse",
+    "caption": null,
+    "source": "deck p16",
+    "width": 612,
+    "height": 607,
+    "widths": [
+      480,
+      612
+    ]
+  },
+  {
+    "id": "cer-park",
+    "project": "cerulean-residences",
+    "category": "amenity",
+    "alt": "Landscaped park with shade trees and walking paths",
+    "caption": null,
+    "source": "deck p17",
+    "width": 1107,
+    "height": 522,
+    "widths": [
+      480,
+      768,
+      1107
+    ]
+  },
+  {
+    "id": "cer-show-village-pool",
+    "project": "cerulean-residences",
+    "category": "amenity",
+    "alt": "Mini beach pool feature at the Cerulean Show Village",
+    "caption": null,
+    "source": "deck p34",
+    "width": 1912,
+    "height": 936,
+    "widths": [
+      480,
+      768,
+      1200,
+      1912
+    ]
+  },
+  {
+    "id": "cer-show-village",
+    "project": "cerulean-residences",
+    "category": "exterior_render",
+    "alt": "Cerulean Show Village and Century Lifepark beside the residential estate",
+    "caption": null,
+    "source": "deck p34",
+    "width": 1907,
+    "height": 933,
+    "widths": [
+      480,
+      768,
+      1200,
+      1907
+    ]
+  },
+  {
+    "id": "cer-int-living",
+    "project": "cerulean-residences",
+    "category": "interior_render",
+    "alt": "Interior inspiration for The Coral living area, furnished in blue and wood tones",
+    "caption": "Interior inspiration, The Coral living area. Furnished designs are for inspiration only and not part of the developer's deliverables.",
+    "source": "deck p28",
+    "width": 1920,
+    "height": 848,
+    "widths": [
+      480,
+      768,
+      1200,
+      1920
+    ]
+  },
+  {
+    "id": "cer-int-bedroom",
+    "project": "cerulean-residences",
+    "category": "interior_render",
+    "alt": "Interior inspiration for The Coral bedroom",
+    "caption": "Interior inspiration, The Coral bedroom. Furnished designs are for inspiration only and not part of the developer's deliverables.",
+    "source": "deck p29",
+    "width": 1920,
+    "height": 848,
+    "widths": [
+      480,
+      768,
+      1200,
+      1920
+    ]
+  },
+  {
+    "id": "cer-int-kitchen",
+    "project": "cerulean-residences",
+    "category": "interior_render",
+    "alt": "Interior inspiration for The Isla kitchen and dining area",
+    "caption": "Interior inspiration, The Isla kitchen and dining. Furnished designs are for inspiration only and not part of the developer's deliverables.",
+    "source": "deck p30",
+    "width": 1920,
+    "height": 848,
+    "widths": [
+      480,
+      768,
+      1200,
+      1920
+    ]
+  },
+  {
+    "id": "cer-bare-1",
+    "project": "cerulean-residences",
+    "category": "interior_render",
+    "alt": "Sample bare unit bedroom with tiled floor and aluminum-framed balcony doors",
+    "caption": "Sample bare unit interior, as delivered by the developer.",
+    "source": "deck p31",
+    "width": 1920,
+    "height": 1235,
+    "widths": [
+      480,
+      768,
+      1200,
+      1920
+    ]
+  },
+  {
+    "id": "cer-bare-2",
+    "project": "cerulean-residences",
+    "category": "interior_render",
+    "alt": "Sample bare unit living area",
+    "caption": "Sample bare unit interior, as delivered by the developer.",
+    "source": "deck p31",
+    "width": 1227,
+    "height": 822,
+    "widths": [
+      480,
+      768,
+      1200,
+      1227
+    ]
+  },
+  {
+    "id": "cer-bare-3",
+    "project": "cerulean-residences",
+    "category": "interior_render",
+    "alt": "Sample bare unit kitchen and dining area with stairs",
+    "caption": "Sample bare unit interior, as delivered by the developer.",
+    "source": "deck p31",
+    "width": 1227,
+    "height": 822,
+    "widths": [
+      480,
+      768,
+      1200,
+      1227
+    ]
+  },
+  {
+    "id": "cer-calax",
+    "project": "cerulean-residences",
+    "category": "actual_photo",
+    "alt": "Ongoing construction of the CALAX Governor's Drive Toll Plaza",
+    "caption": "Ongoing construction of CALAX Governor's Drive Toll Plaza, taken September 9, 2025.",
+    "source": "deck p6",
+    "width": 932,
+    "height": 653,
+    "widths": [
+      480,
+      768,
+      932
+    ]
+  },
+  {
+    "id": "cer-siteplan",
+    "project": "cerulean-residences",
+    "category": "masterplan",
+    "alt": "Site plan of Cerulean Residences Phase 1 residential area along Arnaldo Highway",
+    "caption": "Phase 1 residential area, 3.06 hectares. Illustrative masterplan, subject to change.",
+    "source": "deck p11",
+    "width": 1920,
+    "height": 1362,
+    "widths": [
+      480,
+      768,
+      1200,
+      1920
+    ]
+  },
+  {
+    "id": "cer-fp-marina-gf",
+    "project": "cerulean-residences",
+    "category": "floor_plan",
+    "alt": "The Marina ground floor plan with porch, living, dining, kitchen, utility room, and two-car carport",
+    "caption": null,
+    "source": "deck p22",
+    "width": 639,
+    "height": 1023,
+    "widths": [
+      480,
+      639
+    ]
+  },
+  {
+    "id": "cer-fp-marina-2f",
+    "project": "cerulean-residences",
+    "category": "floor_plan",
+    "alt": "The Marina second floor plan with master bedroom, walk-in closet, bedroom, two baths, and balcony",
+    "caption": null,
+    "source": "deck p22",
+    "width": 639,
+    "height": 1023,
+    "widths": [
+      480,
+      639
+    ]
+  },
+  {
+    "id": "cer-fp-coral-gf",
+    "project": "cerulean-residences",
+    "category": "floor_plan",
+    "alt": "The Coral ground floor plan with porch, living, dining, kitchen, utility room, laundry, and carport",
+    "caption": null,
+    "source": "deck p23",
+    "width": 788,
+    "height": 1031,
+    "widths": [
+      480,
+      768,
+      788
+    ]
+  },
+  {
+    "id": "cer-fp-coral-2f",
+    "project": "cerulean-residences",
+    "category": "floor_plan",
+    "alt": "The Coral second floor plan with master bedroom, bedroom, study, two baths, and balcony",
+    "caption": null,
+    "source": "deck p23",
+    "width": 788,
+    "height": 1031,
+    "widths": [
+      480,
+      768,
+      788
+    ]
+  },
+  {
+    "id": "cer-fp-isla-gf",
+    "project": "cerulean-residences",
+    "category": "floor_plan",
+    "alt": "The Isla ground floor plan with porch, living, dining, kitchen, utility room, laundry, and carport",
+    "caption": null,
+    "source": "deck p24",
+    "width": 1221,
+    "height": 1504,
+    "widths": [
+      480,
+      768,
+      1200,
+      1221
+    ]
+  },
+  {
+    "id": "cer-fp-isla-2f",
+    "project": "cerulean-residences",
+    "category": "floor_plan",
+    "alt": "The Isla second floor plan with master bedroom, two bedrooms, two baths, and balcony",
+    "caption": null,
+    "source": "deck p24",
+    "width": 1221,
+    "height": 1504,
+    "widths": [
+      480,
+      768,
+      1200,
+      1221
+    ]
+  },
+  {
+    "id": "azn-hero",
+    "project": "azure-north",
+    "category": "exterior_render",
+    "alt": "Monaco, Bali, and Barbados towers lit at dusk above the beach lagoon at Azure North",
+    "caption": null,
+    "source": "azn deck p3",
+    "width": 1920,
+    "height": 1239,
+    "widths": [
+      480,
+      768,
+      1200,
+      1920
+    ]
+  },
+  {
+    "id": "azn-cove",
+    "project": "azure-north",
+    "category": "aerial",
+    "alt": "The man-made beach cove at Azure North seen from above, with white sand around clear water",
+    "caption": null,
+    "source": "azn deck p1",
+    "width": 1920,
+    "height": 1081,
+    "widths": [
+      480,
+      768,
+      1200,
+      1920
+    ]
+  },
+  {
+    "id": "azn-towers-day",
+    "project": "azure-north",
+    "category": "actual_photo",
+    "alt": "Monaco, Bali, and Barbados towers against a blue sky in San Fernando",
+    "caption": null,
+    "source": "azn deck p4",
+    "width": 1920,
+    "height": 1075,
+    "widths": [
+      480,
+      768,
+      1200,
+      1920
+    ]
+  },
+  {
+    "id": "azn-towers",
+    "project": "azure-north",
+    "category": "actual_photo",
+    "alt": "The three Azure North towers rising above the beach lagoon and palm trees",
+    "caption": null,
+    "source": "cerulean deck p2",
+    "width": 1186,
+    "height": 1387,
+    "widths": [
+      480,
+      768,
+      1186
+    ]
+  },
+  {
+    "id": "azn-monaco-bali",
+    "project": "azure-north",
+    "category": "actual_photo",
+    "alt": "Monaco and Bali towers with their curved balconies",
+    "caption": null,
+    "source": "azn deck p7",
+    "width": 824,
+    "height": 973,
+    "widths": [
+      480,
+      768,
+      824
+    ]
+  },
+  {
+    "id": "azn-site-aerial",
+    "project": "azure-north",
+    "category": "actual_photo",
+    "alt": "Aerial view of Azure North beside the expressway, with Barbados Tower during construction",
+    "caption": "Aerial photo taken during construction of Barbados Tower.",
+    "source": "azn deck p9",
+    "width": 1483,
+    "height": 1333,
+    "widths": [
+      480,
+      768,
+      1200,
+      1483
+    ]
+  },
+  {
+    "id": "azn-wavepool",
+    "project": "azure-north",
+    "category": "actual_photo",
+    "alt": "The wave pool at Azure North with palm trees along its edge",
+    "caption": null,
+    "source": "azn deck p5",
+    "width": 1127,
+    "height": 589,
+    "widths": [
+      480,
+      768,
+      1127
+    ]
+  },
+  {
+    "id": "azn-clubhouse",
+    "project": "azure-north",
+    "category": "actual_photo",
+    "alt": "The Azure North clubhouse, a curved white glass building beside the towers",
+    "caption": null,
+    "source": "azn deck p6",
+    "width": 1305,
+    "height": 589,
+    "widths": [
+      480,
+      768,
+      1200,
+      1305
+    ]
+  },
+  {
+    "id": "azn-beach-pool",
+    "project": "azure-north",
+    "category": "actual_photo",
+    "alt": "The beach pool and wave pool at Azure North seen from a tower",
+    "caption": null,
+    "source": "azn deck p12",
+    "width": 1132,
+    "height": 1080,
+    "widths": [
+      480,
+      768,
+      1132
+    ]
+  },
+  {
+    "id": "azn-beach-aerial",
+    "project": "azure-north",
+    "category": "actual_photo",
+    "alt": "The man-made beach, beach pool, and wave pool at Azure North from above",
+    "caption": null,
+    "source": "azn deck p13",
+    "width": 1811,
+    "height": 632,
+    "widths": [
+      480,
+      768,
+      1200,
+      1811
+    ]
+  },
+  {
+    "id": "azn-mykonos",
+    "project": "azure-north",
+    "category": "exterior_render",
+    "alt": "Mykonos Tower, a 12-storey mid-rise building with a pastel blue and green facade",
+    "caption": null,
+    "source": "azn deck p18",
+    "width": 1920,
+    "height": 1082,
+    "widths": [
+      480,
+      768,
+      1200,
+      1920
+    ]
+  },
+  {
+    "id": "azn-mykonos-2",
+    "project": "azure-north",
+    "category": "exterior_render",
+    "alt": "Mykonos Tower facade with balconies and vertical gardens",
+    "caption": null,
+    "source": "azn deck p19",
+    "width": 1247,
+    "height": 1081,
+    "widths": [
+      480,
+      768,
+      1200,
+      1247
+    ]
+  },
+  {
+    "id": "azn-mykonos-3",
+    "project": "azure-north",
+    "category": "exterior_render",
+    "alt": "Close view of Mykonos Tower balconies framed in glass and metal",
+    "caption": null,
+    "source": "azn deck p34",
+    "width": 1167,
+    "height": 1085,
+    "widths": [
+      480,
+      768,
+      1167
+    ]
+  },
+  {
+    "id": "azn-masterplan",
+    "project": "azure-north",
+    "category": "masterplan",
+    "alt": "Masterplan of Azure North showing Phase 1 towers and amenities and Phase 2 Mykonos Tower, Waterpark, and Playpark",
+    "caption": "Phase 1, 18,654 sqm: Monaco, Bali, Barbados, clubhouse, beach pool, wave pool. Phase 2, 25,063 sqm: Waterpark, Mykonos Tower, Playpark. Illustrative masterplan, subject to change.",
+    "source": "azn deck p20",
+    "width": 1590,
+    "height": 909,
+    "widths": [
+      480,
+      768,
+      1200,
+      1590
+    ]
+  },
+  {
+    "id": "azn-waterpark",
+    "project": "azure-north",
+    "category": "exterior_render",
+    "alt": "Azure North Waterpark with colorful slides over a large pool beside the towers",
+    "caption": null,
+    "source": "azn deck p25",
+    "width": 1920,
+    "height": 1081,
+    "widths": [
+      480,
+      768,
+      1200,
+      1920
+    ]
+  },
+  {
+    "id": "azn-waterpark-2",
+    "project": "azure-north",
+    "category": "exterior_render",
+    "alt": "Waterpark slides curving into the pool, with Mykonos Tower behind",
+    "caption": null,
+    "source": "azn deck p23",
+    "width": 1920,
+    "height": 1081,
+    "widths": [
+      480,
+      768,
+      1200,
+      1920
+    ]
+  },
+  {
+    "id": "azn-waterpark-3",
+    "project": "azure-north",
+    "category": "exterior_render",
+    "alt": "Water playground with climbing frames and small slides under shade sails",
+    "caption": null,
+    "source": "azn deck p24",
+    "width": 1920,
+    "height": 1081,
+    "widths": [
+      480,
+      768,
+      1200,
+      1920
+    ]
+  },
+  {
+    "id": "azn-waterpark-4",
+    "project": "azure-north",
+    "category": "exterior_render",
+    "alt": "Funnel slide and racer slides at the Azure North Waterpark",
+    "caption": null,
+    "source": "azn deck p16",
+    "width": 1920,
+    "height": 1085,
+    "widths": [
+      480,
+      768,
+      1200,
+      1920
+    ]
+  },
+  {
+    "id": "azn-waterpark-5",
+    "project": "azure-north",
+    "category": "exterior_render",
+    "alt": "Tall waterslide towers against a blue sky",
+    "caption": null,
+    "source": "azn deck p22",
+    "width": 1920,
+    "height": 1108,
+    "widths": [
+      480,
+      768,
+      1200,
+      1920
+    ]
+  },
+  {
+    "id": "azn-waterpark-top",
+    "project": "azure-north",
+    "category": "exterior_render",
+    "alt": "Azure North Waterpark from above, with slides, pools, and cabanas",
+    "caption": null,
+    "source": "azn deck p26",
+    "width": 1183,
+    "height": 1080,
+    "widths": [
+      480,
+      768,
+      1183
+    ]
+  },
+  {
+    "id": "azn-court",
+    "project": "azure-north",
+    "category": "exterior_render",
+    "alt": "Sunken basketball court with bleachers between the mid-rise buildings",
+    "caption": null,
+    "source": "azn deck p28",
+    "width": 1428,
+    "height": 807,
+    "widths": [
+      480,
+      768,
+      1200,
+      1428
+    ]
+  },
+  {
+    "id": "azn-petpark",
+    "project": "azure-north",
+    "category": "exterior_render",
+    "alt": "Pet park with lawn and agility equipment at the Azure North Playpark",
+    "caption": null,
+    "source": "azn deck p29",
+    "width": 1431,
+    "height": 808,
+    "widths": [
+      480,
+      768,
+      1200,
+      1431
+    ]
+  },
+  {
+    "id": "azn-playground",
+    "project": "azure-north",
+    "category": "exterior_render",
+    "alt": "Kids' playground with climbing frames on a lawn at the Azure North Playpark",
+    "caption": null,
+    "source": "azn deck p30",
+    "width": 1429,
+    "height": 796,
+    "widths": [
+      480,
+      768,
+      1200,
+      1429
+    ]
+  },
+  {
+    "id": "azn-gazebo",
+    "project": "azure-north",
+    "category": "exterior_render",
+    "alt": "Shaded gazebo with outdoor seating at the Azure North Playpark",
+    "caption": null,
+    "source": "azn deck p31",
+    "width": 1363,
+    "height": 790,
+    "widths": [
+      480,
+      768,
+      1200,
+      1363
+    ]
+  },
+  {
+    "id": "azn-int-studio",
+    "project": "azure-north",
+    "category": "interior_render",
+    "alt": "Design inspiration for a Mykonos studio unit with bed, lounge chair, and closet",
+    "caption": "Design inspiration for a studio unit. Units are delivered standard bare.",
+    "source": "azn deck p37",
+    "width": 901,
+    "height": 448,
+    "widths": [
+      480,
+      768,
+      901
+    ]
+  },
+  {
+    "id": "azn-int-1br-living",
+    "project": "azure-north",
+    "category": "interior_render",
+    "alt": "Design inspiration for a Mykonos one-bedroom living area",
+    "caption": "Design inspiration for a one-bedroom unit. Units are delivered standard bare.",
+    "source": "azn deck p38",
+    "width": 964,
+    "height": 479,
+    "widths": [
+      480,
+      768,
+      964
+    ]
+  },
+  {
+    "id": "azn-int-1br-bedroom",
+    "project": "azure-north",
+    "category": "interior_render",
+    "alt": "Design inspiration for a Mykonos one-bedroom bedroom",
+    "caption": "Design inspiration for a one-bedroom unit. Units are delivered standard bare.",
+    "source": "azn deck p39",
+    "width": 1920,
+    "height": 954,
+    "widths": [
+      480,
+      768,
+      1200,
+      1920
+    ]
+  },
+  {
+    "id": "azn-fp-studio",
+    "project": "azure-north",
+    "category": "floor_plan",
+    "alt": "Mykonos Tower studio unit floor plan with bed area, kitchen, toilet, and balcony",
+    "caption": null,
+    "source": "bifold p2",
+    "width": 338,
+    "height": 757,
+    "widths": [
+      338
+    ]
+  },
+  {
+    "id": "azn-fp-1br",
+    "project": "azure-north",
+    "category": "floor_plan",
+    "alt": "Mykonos Tower one-bedroom unit floor plan with bedroom, living and dining, kitchen, toilet, and balcony",
+    "caption": null,
+    "source": "bifold p2",
+    "width": 551,
+    "height": 757,
+    "widths": [
+      480,
+      551
+    ]
+  },
+  {
+    "id": "azn-location-map",
+    "project": "azure-north",
+    "category": "location_map",
+    "alt": "Map showing Azure North at the NLEX San Fernando exit, with distances to Clark, Subic, and Manila",
+    "caption": null,
+    "source": "bifold p1",
+    "width": 1026,
+    "height": 993,
+    "widths": [
+      480,
+      768,
+      1026
+    ]
+  }
+]

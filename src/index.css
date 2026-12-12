@@ -1,0 +1,98 @@
+@import "@fontsource-variable/fraunces/opsz.css";
+@import "@fontsource-variable/manrope/index.css";
+@import "tailwindcss";
+
+/* Brand tokens (spec §6.1). PROVISIONAL until the logo extraction (★G6, ★C10). */
+:root {
+  --cp-green: #0e5a3a;
+  --cp-green-deep: #0a3d28;
+  --brass: #b8925a; /* dark backgrounds only */
+  --brass-ink: #7a5a2b; /* the only brass allowed as text on light */
+  --stone: #f6f4ef;
+  --white: #ffffff;
+  --ink: #17211d;
+  --muted: #56635d;
+  --line: #dcd8cf;
+  --focus: var(--cp-green);
+  --header-h: 72px;
+}
+
+/* Project theme scopes (spec §6.2). Accents, tints, chips only; header, footer, and
+   the inquiry button stay Sales Division green. */
+[data-theme="azure-north"] {
+  --p-accent: #0b5a86;
+  --p-deep: #073a57;
+  --p-tint: #eaf4f8;
+  --focus: #0b5a86;
+}
+[data-theme="cerulean"] {
+  --p-accent: #13708f;
+  --p-deep: #0c4a60;
+  --p-tint: #f5efe4;
+  --focus: #13708f;
+}
+
+@theme {
+  --color-cp-green: #0e5a3a;
+  --color-cp-green-deep: #0a3d28;
+  --color-brass: #b8925a;
+  --color-brass-ink: #7a5a2b;
+  --color-stone: #f6f4ef;
+  --color-ink: #17211d;
+  --color-muted: #56635d;
+  --font-display: "Fraunces Variable", Georgia, "Times New Roman", serif;
+  --font-sans: "Manrope Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes heroScale { from { transform: scale(1); } to { transform: scale(1.04); } }
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 64px); }
+  body {
+    font-family: var(--font-sans);
+    color: var(--ink);
+    background: var(--white);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  @media (min-width: 1024px) { body { font-size: 17px; } }
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    font-weight: 380;
+    letter-spacing: -0.01em;
+  }
+  ::selection { background: color-mix(in srgb, var(--p-accent, var(--cp-green)) 22%, transparent); }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+}
+
+@layer components {
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+  .container-x { width: 100%; max-width: 1280px; margin-inline: auto; padding-inline: 20px; }
+  @media (min-width: 768px) { .container-x { padding-inline: 32px; } }
+  @media (min-width: 1280px) { .container-x { padding-inline: 40px; } }
+  .section-y { padding-block: 64px; }
+  @media (min-width: 1024px) { .section-y { padding-block: 96px; } }
+  .numeral { font-family: var(--font-display); font-variant-numeric: lining-nums; font-weight: 340; }
+  .hairline { height: 1px; background: currentColor; opacity: 0.18; }
+  .reveal { opacity: 0; transform: translateY(12px); transition: opacity 900ms ease, transform 900ms cubic-bezier(.2,.8,.2,1); }
+  .reveal.is-in { opacity: 1; transform: none; }
+  .hero-zoom { animation: heroScale 12s ease-out forwards; }
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .reveal { opacity: 1; transform: none; }
+}

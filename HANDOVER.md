@@ -1,0 +1,69 @@
+# HANDOVER: Century Properties Sales Division · Vista (Phase 1)
+
+> **Status: build in progress (milestones M0 to M2 largely done, M3 to M6 open).** This file is kept current as the build moves; sections marked "open" are not finished work.
+
+**Built by:** Altaventures Business Development Services
+**Handover date:** n/a (build in progress, last updated 2026-12-12) · **Spec version built:** v2
+**Website A:** not yet assigned, ★G4 (site_id sales_division) · **Website B:** not yet assigned, ★G4 (site_id sales_team)
+**Preview URLs:** not yet deployed · **Repo:** altasme/centuryproperties, branch `claude/modest-davinci-gti0hq` · **Admin:** not yet built (M3)
+
+## 1. What was delivered
+- **Public pages (prerendered):** Home, `/projects`, `/projects/azure-north`, `/projects/cerulean-residences`, About, Contact, Privacy, Terms, 404. Redirects from the old draft URLs in `public/_redirects`.
+- **Flagship pages:** every section in spec §9.3 to §9.5, built from developer documents (see `docs/source-notes.md`): hero, key facts, overview, homes with tabs and compare table, Cerulean pillars, feature blocks, amenities with status chips, location and travel times, gallery with lightbox, floor plans with disclaimer, deliverables, interiors, regulatory panel, visit band, cross-link.
+- **Images:** 60 images taken from the developer PDFs, served as WebP at 480/768/1200/1920 from `public/images/` (Cloudinary is the target for admin uploads in M3). Labels ("Artist's perspective", "Actual photo") come from each image's category in `scripts/image-manifest.mjs`.
+- **Inquiry system:** prompt with exact §8.2 logic (visible-time timer, session and dismiss rules, lightbox and typing guards), both copy variants, general inquiry with project chips, form validation, honeypot, Turnstile widget (inert until a site key is set), attribution capture, analytics events (no PII).
+- **Edge and API:** `functions/_middleware.ts` (Host to site, canonical, robots meta, per-host robots.txt and sitemap.xml, runtime config for contact rows and analytics IDs), `functions/api/leads.ts` (spec §8.5 steps 1 to 8), D1 migrations in `migrations/`.
+- **Components published:** **none in a production build.** No component has an Advertisement Approval number yet (★G3), so the publish rule hides every component. The preview build (`npm run build:preview`) shows them with a "Preview only" banner for client review.
+- **Placeholders shipped:** PH-01 (gallery hides below 3 images), PH-02 (Why Century hidden), PH-03 (floor plans for components without plans), PH-04 (draft banner on Privacy and Terms), PH-06 (text location block plus the developer's location map where supplied), PH-07 (contact rows hidden). PH-05: OG image is the project hero at 1200 wide, not yet a cropped 1200 x 630 card (open).
+
+## 2. Run and deploy
+- Install `npm install` · Dev `npm run dev` · Build `npm run build` (production rules) or `npm run build:preview` (shows unverified components) · Typecheck `npm run typecheck` · Copy audit `npm run audit` · Migrations `npx wrangler d1 migrations apply century-sales`
+- Images: `scripts/extract-images.sh <pdf-folder> <work-folder>` then `IMG_SRC=<work-folder> npm run images`.
+- Deploy: Cloudflare Pages, build `npm run build`, output `dist`, Functions in `/functions`. Set the D1 `database_id` in `wrangler.toml`.
+- Secrets (names only): `WORKOS_API_KEY`, `WORKOS_CLIENT_ID`, `WORKOS_COOKIE_PASSWORD`, `TURNSTILE_SECRET`, `CLOUDINARY_API_SECRET`, `DEPLOY_HOOK_URL`, `R2_SNAPSHOT_READ_TOKEN`. Public build variable: `VITE_TURNSTILE_SITE_KEY`. Preview only: `ALLOW_UNVERIFIED_PREVIEW=1` lets the lead API accept submissions on unknown hosts before Turnstile is set up; never set it in production.
+
+## 3. How admins work
+- Open (M3): admin panel, WorkOS sign-in, publish pipeline, leads table and CSV export are not built yet. Until then content is edited in `src/content/seed.ts` and redeployed.
+
+## 4. Phase 2 activation map
+| Constant | Now | Flip to | Turns on | Inputs needed |
+|---|---|---|---|---|
+| LEAD_ALERTS | off | email | New-lead alerts | Alert inbox per site, Resend domain verification |
+| AGENT_ROUTING | off | by_project | Agent accounts and assignment | Agent list, routing rules |
+| CRM_SYNC | off | webhook | CRM push | CRM endpoint and auth |
+
+## 5. Withheld, flagged, and draft content
+- Components unpublished (missing AA): Monaco, Bali, Barbados, Mykonos (has LTS 0001379), Townvillas, The Marina, The Coral, The Isla (Cerulean has TLTS 116, no AA and no TLS validity date).
+- Cerulean discrepancies (★C2): closed by the 13 July 2026 release; The Isla is 3 bedrooms, 90.65 sqm, lot 132 to 203, with carport.
+- Amenity statuses from the 2025 Azure North deck: available: man-made beach, wave pool, beach pool and bar, clubhouse, function rooms. No chip: lap pool. Upcoming: Azure North Waterpark, basketball court (Playpark), pet park, kids' playground, gazebo and al fresco retail. Cerulean: all "Planned".
+- Draft copy awaiting approval (★C1): all page copy, adapted from the developer documents.
+- Image categories (rendering vs actual photo) were set by eye and need client confirmation (★G6).
+- Open content blockers: ★C1, ★C5 (other floor plans), ★C6, ★C7, ★C8, ★C9, ★C10, ★C11, ★C13, ★C14, ★C15 (Clark now 15 to 20 minutes per the flyer).
+
+## 6. Launch-integrity status
+- [ ] ★G1 brand authorization: not received
+- [ ] ★G2 broker name and PRC license: not received
+- [ ] ★G3 LTS/AA per component: Monaco [ ] Bali [ ] Barbados [ ] Mykonos [ ] (LTS only) Townvillas [ ] Cerulean Ph1 [ ] (TLTS only, validity date unknown)
+- [ ] ★G4 domains: not received
+- [ ] ★G5 privacy policy: not received; noticeVersion 2026-12-v1
+- [x] Banned-word sweep 2026-12-12 (`npm run audit`) · [x] Dash audit 2026-12-12 · Placeholder sweep: remaining PH-01 to PH-07
+
+## 7. Inquiry system verification
+- Scenarios A to F (spec §15.2): not yet run (needs deployed preview hosts and D1).
+- Turnstile active: no (site key and secret pending) · WAF rate limit rule: not yet created.
+- Test leads archived after launch: n/a.
+
+## 8. Analytics
+- GA4 property: not set (★C8). Events push to `dataLayer` only. GA4 and Pixel script loading and the cookie notice are open (M4).
+- No PII sent: confirmed by design (`lib/analytics.ts` allows only whitelisted parameters).
+
+## 9. Known limitations and conflicts noted
+- Spec v1 vs developer documents: resolved in spec v2, listed in `docs/source-notes.md` §3 (developer line, Isla, Clark time, Waterpark naming, lap pool).
+- Spec gaps filled: project-level regulatory columns; `project_categories` table; amenity status may be NULL; banned word "sure" matched only in claim phrases; mobile scrim only on manually opened prompts.
+- Prompt state is per domain and per browser by design; a visitor may be asked on both sites.
+- SEO mode: default A index, B canonical to A (★C9). Both site records use placeholder hosts in `migrations/0002_seed_reference.sql`.
+
+## 10. Recommended next steps (plain language for the Sales Division)
+- Send the Advertisement Approval numbers and the Cerulean license validity date: without them no home can be shown on the live sites.
+- Turn on new-lead alerts after launch: the first reply within minutes matters more than any design choice.
+- Confirm which photos are actual photos and which are renderings, and which Azure North amenities are open today.

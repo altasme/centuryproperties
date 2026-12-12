@@ -5,6 +5,8 @@
 > **One line:** Two premium, independently branded entry points (Website A and Website B) to one shared platform that showcases two flagship developments, Azure North and Cerulean Residences, each with its own immersive landing page, and turns interested visitors into well-attributed inquiries through a quiet, helpful prompt rather than a sales pop-up.
 > **Scope: Phase 1 = the full Vista scope (public sites, shared backend, admin, centralized leads).** Lead routing, notifications, CRM, and agent accounts are Phase 2: spec reserved in §16, seams reserved as constants in §16.1. Do not build them in Phase 1.
 
+**v2 · 2026-12-12**: Seed corrected from the developer documents supplied 2026-12-12 (Cerulean TLS deck and flyer, 13 July 2026; AZN Mykonos and Waterpark launch deck and flyers, February 2025; see `docs/source-notes.md`). Isla specs updated and ★C2 closed; Mykonos sizes, LTS and completion added (★C4 partly closed); Azure North developer line, Clark travel time, and Waterpark naming follow the source; project-level regulatory fields and `project_categories` added to the schema; amenity status may be NULL (no chip); prompt variant set per project; scrim only on manually opened mobile prompts; "sure" blocked only in claim phrases.
+
 **v1 · 2026-12-12**: Initial locked spec, converted from the Altaventures draft "Full Website & Shared Admin System Build Specification". Restructured around two flagship projects on the homepage, each with its own landing page, and a redesigned 5-second inquiry prompt. Every change from that draft, and why, is logged in Appendix C. _(Bump + changelog line on every revision.)_
 
 ---
@@ -65,9 +67,9 @@ Split into **hard launch gates** (cannot ship as fakes) and **content blockers**
 | # | Item | Behavior until resolved |
 |---|---|---|
 | ★C1 | Approved corporate copy: Sales Division intro, "Why Century Properties" facts, About Us | Draft copy from §9 ships to preview only; "Why Century" proof points hidden until each fact is approved (no "four decades" line until confirmed for this surface) |
-| ★C2 | **Cerulean house model discrepancies** (see Appendix C #14 to #16) | The Isla renders bedrooms as "2 bedrooms + flexible room" with spec note "Configuration subject to final confirmation" until confirmed. Coral and Isla floor/lot areas render as supplied but are flagged in `HANDOVER.md` §5 |
+| ★C2 | ~~Cerulean house model discrepancies~~ **Closed in v2** by the 13 July 2026 release: The Isla is 3 bedrooms, 90.65 sqm, lot 132 to 203 sqm, with carport | Renders as supplied. Coral and Isla now differ; no qualifying note needed |
 | ★C3 | Azure North Waterplay Park status | Renders with "Upcoming" status chip (`availability_status = 'upcoming'`) |
-| ★C4 | Mykonos Tower unit sizes and floor plans | Unit types (Studio, 1BR) shown; sizes and plans hidden; "Ask a specialist for current floor plans" prompt (PH-03) |
+| ★C4 | Mykonos Tower floor plans for every unit variant (sizes and typical plans now supplied: Studio 26.34 to 28.15 sqm, 1BR 44.33 sqm) | Sizes and the two typical plans shown with the typical-plan disclaimer; other variants via PH-03 |
 | ★C5 | Floor plan images per component, with developer disclaimers | PH-03 prompt in the floor plan slot |
 | ★C6 | Brochures (PDF) | Download buttons hidden |
 | ★C7 | Contact numbers, email, office address, office hours, social links per site (A and B may differ) | Contact page shows the inquiry CTA only; footer contact rows hidden |
@@ -252,7 +254,7 @@ Project theme values are provisional until extracted from each project's officia
 - **Imagery:** real project imagery only. Every rendering carries an "Artist's perspective" label (automatic from `media_category`). Actual photos may carry "Actual photo" label. No stock people, no AI-generated scenes, no composite skies or added amenities.
 - **Motion:** subtle and slow. Images fade and rise 12px on first reveal (once), hero image slow scale 1.0 to 1.04 over 12s, section nav underline slides. Nothing loops, nothing bounces, nothing counts up. `prefers-reduced-motion` disables all of it.
 - **Voice:** warm, assured, specific, unhurried. Short sentences. The site sounds like a knowledgeable host, not a closer.
-- **Banned vocabulary in all copy (blocking on publish for hero, project, and component fields; warning elsewhere):** "guaranteed", "sure", "ROI", "return on investment", "appreciation", "rental yield", "passive income", "best investment", "lowest price", "cheapest", "hurry", "limited time", "last few units", "only X left", "sold out soon", "act now", "don't miss", "free" (unless a developer-approved promo states it), "instant approval", "no down payment".
+- **Banned vocabulary in all copy (blocking on publish for hero, project, and component fields; warning elsewhere):** "guaranteed", "sure" (v2: only in claim phrases such as "sure profit" or "sure investment", so "make sure" passes), "ROI", "return on investment", "appreciation", "rental yield", "passive income", "best investment", "lowest price", "cheapest", "hurry", "limited time", "last few units", "only X left", "sold out soon", "act now", "don't miss", "free" (unless a developer-approved promo states it), "instant approval", "no down payment".
 
 ---
 
@@ -273,6 +275,8 @@ projects(id TEXT PK, slug TEXT UNIQUE, name TEXT, theme TEXT, is_flagship INTEGE
   developer_line TEXT,             -- verbatim: "Century Limitless Corp., a subsidiary of Century Properties Group"
   category_id TEXT, project_status TEXT NULL,
   development_size TEXT NULL, completion_text TEXT NULL,  -- text, verbatim from LTS, never computed
+  lts_number TEXT NULL, lts_type TEXT NULL, lts_valid_until TEXT NULL, aa_number TEXT NULL,  -- v2: used by components with regulatory_scope = inherit_project
+  prompt_variant TEXT NULL,        -- v2: 'details' | 'visit'; NULL = PROMPT.copyVariant
   tagline TEXT, short_description TEXT, overview_md TEXT,
   hero_media_id TEXT, logo_media_id TEXT, og_media_id TEXT NULL,
   seo_title TEXT, seo_description TEXT,
@@ -295,7 +299,7 @@ project_components(id TEXT PK, project_id TEXT, slug TEXT, name TEXT,
 
 amenities(id TEXT PK, project_id TEXT, name TEXT, description TEXT NULL,
   category TEXT,                   -- project-defined: 'Active' | 'Meditative' | 'Immersive' | 'Resort' ...
-  availability_status TEXT,        -- 'available' | 'upcoming' | 'phase_dependent'
+  availability_status TEXT NULL,   -- 'available' | 'upcoming' | 'phase_dependent' | NULL (not yet confirmed: no chip)
   is_hoa_amenity INTEGER,          -- 0 for Cerulean SHOP commercial park
   media_id TEXT NULL, display_order INTEGER)
 
@@ -341,7 +345,7 @@ audit_log(id INTEGER PK, actor TEXT, action TEXT, target TEXT, meta_json TEXT, a
   -- logs: publish, lead export, lead delete, regulatory field edit, admin user change
 ```
 
-**Draft changes from the brief's §11:** `project_components` replaces `property_types` (one flexible table serves towers and house models, nullable specs, as the brief required); regulatory fields added per component; `travel_times`, `project_pillars`, and `content_blocks` added so nothing on the page is hardcoded; `leads.trigger`, `time_on_page_ms`, `notice_version`, `possible_duplicate_of`, `gclid`, `fbclid` added; `lead_status_history` and `audit_log` added for accountability over personal data. `project_categories` is kept as a small lookup table (Condominium, Mid-Rise Residences, Townhomes / Townvillas, House and Lot, Residential Estates).
+**Draft changes from the brief's §11:** `project_components` replaces `property_types` (one flexible table serves towers and house models, nullable specs, as the brief required); regulatory fields added per component; `travel_times`, `project_pillars`, and `content_blocks` added so nothing on the page is hardcoded; `leads.trigger`, `time_on_page_ms`, `notice_version`, `possible_duplicate_of`, `gclid`, `fbclid` added; `lead_status_history` and `audit_log` added for accountability over personal data. `project_categories(id TEXT PK, name TEXT, display_order INTEGER)` (v2: now in the migration) is kept as a small lookup table (Condominium, Mid-Rise Residences, Townhomes / Townvillas, House and Lot, Residential Estates).
 
 ### 7.2 Content rules
 
@@ -356,17 +360,17 @@ audit_log(id INTEGER PK, actor TEXT, action TEXT, target TEXT, meta_json TEXT, a
 **Category order:** Residential Estates, Condominium, Mid-Rise Residences, Townhomes / Townvillas, House and Lot.
 
 #### Project 1: Azure North (`/projects/azure-north`, theme `azure-north`, flagship)
-- **Location:** San Fernando, Pampanga · **Developer line:** Century Properties Group · **Development size:** "Approximately 8 hectares" · **Category:** Residential Estates
+- **Location:** San Fernando, Pampanga · **Developer line:** "Century Limitless Corp., a subsidiary of Century Properties Group" (v2, per AZN-BIFOLD) · **Development size:** "Approximately 8 hectares" · **Category:** Residential Estates
 - **Tagline (draft, ★C1):** "Resort living, minutes from the heart of Pampanga."
 - **Short description (draft):** "A tropical, resort-inspired estate in San Fernando with its own man-made beach and wave pool, and homes from studios to four-storey townvillas."
 - **Overview (draft):** "Azure North brings the feeling of a resort holiday into everyday life. Set on approximately 8 hectares in San Fernando, Pampanga, the estate is built around a man-made beach and wave pool, with condominium towers, a mid-rise enclave, and a limited collection of premium townvillas. It sits near the San Fernando exit of NLEX, across SM City Pampanga and Robinsons Starmills."
 - **Key facts strip:** San Fernando, Pampanga · Approx. 8 hectares · Condominiums, mid-rise, townvillas · Near NLEX San Fernando exit
 - **Components:**
   - Group "The Resort Residences" (high-rise condominium; `#resort-residences`): **Monaco Tower** (status "Completed"), **Bali Tower** ("Completed"), **Barbados Tower** ("Ongoing turnover"). Unit types: Studio, 1BR, 2BR. Description (draft): "Three high-rise towers wrapped around the beach lagoon, with wrap-around balconies and floor-to-ceiling windows. About 75% of residential units face inward toward the lagoon, as described by the developer." Barbados floor plans when supplied; typical-plan disclaimer always shown. **No availability claim:** the draft's "remaining units available" is not shown as text; availability belongs to the specialist conversation.
-  - **Mykonos Tower** (mid-rise; `#mykonos`): status "Pre-selling". Unit types: Studio, 1BR. Description (draft): "The first mid-rise building in Azure North's mid-rise enclave." Sizes and plans: PH-03 (★C4).
+  - **Mykonos Tower** (mid-rise; `#mykonos`): status "Pre-selling". Unit types: Studio, 1BR. Description (draft): "The first mid-rise building in Azure North's mid-rise enclave." v2: 12 storeys; Studio 26.34 to 28.15 sqm, 1BR 44.33 sqm; typical floor plans; standard bare deliverables; License to Sell No. 0001379; completion date December 2028 (AA number still required, ★G3).
   - **Azure North Townvillas** (`#townvillas`): `unit_count_text` "A limited collection of 49 homes". Configurations: three-storey and four-storey homes. Description (draft): "The space and privacy of a house and lot, inside the security and resort setting of Azure North."
-- **Amenities (category "Resort"):** Man-made beach (available), Wave pool (available), Beach pool (available), Lap pool (available), Clubhouse (available), Gym (available), Function rooms (available), Roof deck (available), **Waterplay Park with water slides and active spaces (upcoming, ★C3)**. Statuses other than "upcoming" are **set to `available` only after client confirmation during content lock**; until confirmed they ship as plain names without any status chip.
-- **Travel times (developer-published estimates, ★C15):** S&R Membership Shopping 1 minute; Robinsons Starmills 3 minutes; SM City Pampanga 4 minutes; Green City Medical Center 5 minutes; Our Lady of Sorrows Parish 6 minutes; Victory Liner Bus 7 minutes; San Fernandino Hospital 8 minutes; University of the Assumption 11 minutes; St. Scholastica's Academy 12 minutes; Cathedral of San Fernando 16 minutes; San Fernando City Hall 17 minutes; Clark International Airport 40 to 50 minutes; Makati approximately 90 minutes.
+- **Amenities (category "Resort"):** Man-made beach (available), Wave pool (available), Beach pool (available), Lap pool (available), Clubhouse (available), Gym (available), Function rooms (available), Roof deck (available), **Waterplay Park with water slides and active spaces (upcoming, ★C3)**. Statuses other than "upcoming" are **set to `available` only after client confirmation during content lock**; until confirmed they ship as plain names without any status chip. **v2:** the 2025 deck confirms beach, wave pool, beach pool and bar, clubhouse (lobby, lounge, gym, roof deck), and function rooms as existing; lap pool is not in it and ships with no chip. "Waterplay Park" is named "Azure North Waterpark" in the source; the Phase 2 "Azure North Playpark" (basketball court), pet park, kids' playground, and gazebo with al fresco retail ship as "Upcoming".
+- **Travel times (developer-published estimates, ★C15):** S&R Membership Shopping 1 minute; Robinsons Starmills 3 minutes; SM City Pampanga 4 minutes; Green City Medical Center 5 minutes; Our Lady of Sorrows Parish 6 minutes; Victory Liner Bus 7 minutes; San Fernandino Hospital 8 minutes; University of the Assumption 11 minutes; St. Scholastica's Academy 12 minutes; Cathedral of San Fernando 16 minutes; San Fernando City Hall 17 minutes; Clark International Airport 15 to 20 minutes (v2, per AZN-BIFOLD; v1 said 40 to 50); Makati approximately 90 minutes.
 
 #### Project 2: Cerulean Residences (`/projects/cerulean-residences`, theme `cerulean`, flagship)
 - **Phase:** Phase 1 · **Location:** Arnaldo Highway, Brgy. San Francisco, General Trias, Cavite · **Developer line:** "Century Limitless Corp., a subsidiary of Century Properties Group" · **Development size:** "25 hectares" · **completion_text:** "Target completion: January 30, 2030 (per DHSUD License to Sell)" · **Regulatory:** Temporary LS No. Region 4A TLTS 116 (★G3 needs AA number and TLS validity date) · **Category:** House and Lot
@@ -377,7 +381,7 @@ audit_log(id INTEGER PK, actor TEXT, action TEXT, target TEXT, meta_json TEXT, a
 - **Components (house models):**
   - **The Marina** (townvilla, `#the-marina`): 2 bedrooms, 2 toilets and baths, 2 carports, 1 utility room, 1 small toilet and bath; floor area 77.80 sqm; lot area 84 to 194 sqm. Rooms: Ground floor: entry porch, living, dining, kitchen, utility/maid's room, toilet and bath, service yard, carport. Second floor: master bedroom, walk-in closet, bedroom 01, master toilet and bath, common toilet and bath, balcony, hall.
   - **The Coral** (single-attached, `#the-coral`): 2 bedrooms, 2 toilets and baths, 2 carports, study area convertible to a small bedroom, 1 utility room, 1 small toilet and bath; floor area 88.07 sqm; lot area 108 to 189 sqm. Rooms: Ground floor: entry porch, living, dining, kitchen, utility/maid's room, toilet and bath, laundry area, carport. Second floor: master bedroom, master toilet and bath, bedroom 01, common toilet and bath, study, balcony, hall.
-  - **The Isla** (single-detached, `#the-isla`): bedrooms render "2 bedrooms" + `bedrooms_note` "Plus a flexible room. Configuration subject to final confirmation." (★C2); 2 toilets and baths, 2 carports, 1 utility room, 1 small toilet and bath; floor area 88.07 sqm; lot area 108 to 189 sqm. Rooms render as supplied, but "Bedroom 02" is shown as "Bedroom 02 / study" until ★C2 closes.
+  - **The Isla** (single-detached, `#the-isla`): **v2, per the 13 July 2026 release:** 3 bedrooms, 2 toilets and baths, 2 carports, 1 utility room, 1 small toilet and bath; floor area 90.65 sqm; lot area 132 to 203 sqm. Rooms and plans as supplied in the release.
 - **Amenities:** Active: indoor multisport court (basketball, pickleball, volleyball, table tennis), jogging track, lap pool, fitness gym, indoor archery, billiards, kiddie playgrounds, pets park. Meditative: greenway, linear parks within select blocks, Floral Walk, Pebble Walk, Acacia Lawn. Immersive: man-made beach, wave pool, waterslides, Splash Play, Beach Lounge. All `availability_status = 'phase_dependent'` with chip "Planned" until the client confirms which are built (the project's completion date is 2030, so presenting them as available would be a claim the draft did not support). SHOP is a pillar, not an amenity row (`is_hoa_amenity` is never set for it).
 - **Travel times (developer-published estimates):** Future CALAX Governor's Drive Toll Plaza 3 minutes; CAVITEX / Manila Expressway 35 minutes; C5 Extension via Daang Radyal 1 hour.
 - **Positioning lines (source material for copy, ★C1):** lasting value and growth potential in General Trias; homes combining modern beauty and everyday practicality; beach-inspired estate with sports facilities, green spaces, and a commercial park; experienced developer with a four-decade legacy. **Usage rule:** "growth potential" and "lasting value" may appear only as the developer's own positioning in quotes attributed to Century Properties, never as Sales Division claims, and never next to numbers.
@@ -393,7 +397,7 @@ export const PROMPT = {
   autoOnRoutes: ["/projects/:slug"],    // flagship landing pages only; never home, legal, admin
   delayMs: 5000,                        // VISIBLE time on page, paused while tab is hidden
   dismissCooldownDays: 3,               // after "Not now", no auto-show on this domain for 3 days
-  copyVariant: "details",               // "details" | "visit" (visit needs ★C12)
+  copyVariant: "details",               // default; v2: overridable per project (`projects.prompt_variant`). Cerulean uses "visit" (Info Center and Show Village, per CER-DECK, ★C12)
   noticeVersion: "2026-12-v1",          // bump whenever the privacy line changes
   storagePrefix: "century",             // keys below
 };
@@ -466,7 +470,7 @@ The prompt auto-opens on a flagship landing page when **all** of these are true:
 ### 8.4 Prompt presentation
 
 - **Desktop (1024px and up):** a non-modal card, 400px wide, anchored bottom-right with 24px inset, white, 16px radius, soft shadow, thin `--p-accent` top hairline. **No backdrop, page stays scrollable and clickable.** Enters with a 400ms fade and 16px rise.
-- **Tablet and mobile:** a bottom sheet, full width, max 70% of viewport height, drag handle, rounded top corners, `env(safe-area-inset-bottom)` padding. A light 20% scrim only on mobile, tappable to dismiss. Keyboard open: sheet scrolls internally so the button stays reachable.
+- **Tablet and mobile:** a bottom sheet, full width, max 70% of viewport height, drag handle, rounded top corners, `env(safe-area-inset-bottom)` padding. A light 20% scrim only on mobile and only when the prompt was opened manually, tappable to dismiss (v2: an auto-opened prompt never blocks the page, so it has no scrim). Breakpoint: below 1024px is sheet, 1024px and up is card. Keyboard open: sheet scrolls internally so the button stays reachable.
 - **Focus behavior (critical):** auto-opened prompts **do not steal focus**. They are `role="dialog"` with `aria-modal="false"`, announced once through an `aria-live="polite"` region ("A specialist can share current prices and availability. Prompt opened."). The first Tab from the page reaches it via a skip target. Manually opened prompts are modal: `aria-modal="true"`, focus moves to the first field, focus trapped, Esc closes, focus returns to the trigger.
 - **Close control:** visible 44px close button top-right, labelled "Close". Always present (draft §9.2 left this "subject to policy"; a prompt without a close control is the aggressive pattern this build avoids, and Google penalizes intrusive mobile interstitials).
 - **Field details:** labels above fields (never placeholder-as-label). First name `autocomplete="given-name"`, max 60 chars. Mobile: country selector (default Philippines +63, searchable list, so overseas Filipino buyers can enter local numbers abroad) + `type="tel"`, `inputmode="tel"`, `autocomplete="tel-national"`. Email `type="email"`, `autocomplete="email"`. Honeypot field `company` visually hidden, `tabindex="-1"`, `autocomplete="off"`.

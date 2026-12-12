@@ -1,0 +1,127 @@
+# Next session: read this first
+
+Working notes for the next build session, so it does not need the previous conversation. `CLAUDE.md` (spec v2) is the authority; `HANDOVER.md` is the client-facing status; `docs/source-notes.md` lists what came from which developer document. This file is the developer's working state. Last updated 2026-12-12.
+
+## 1. Repo and git state (check first)
+
+- Branch: `claude/modest-davinci-gti0hq` (develop and push only here; no PR unless the user asks).
+- Pushed so far: ONE commit, "Add build spec v1 as CLAUDE.md" (its message has a literal `\n`, harmless).
+- **Everything else is uncommitted** (src, functions, migrations, scripts, public/images, docs, HANDOVER.md, CLAUDE.md v2 edits). The commit and push were blocked twice by the auto-mode safety check ("Sensitive Information Leakage"), most likely because `public/images/` (about 22 MB, 212 WebP files) and seed facts come from the developer's PDFs. The user must approve that push. Do not try to sneak it through in smaller steps or another tool.
+- A stop hook asks to commit and push when there are uncommitted changes. That push needs the user's approval, see above.
+- Commit trailer to use:
+  ```
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+  Claude-Session: https://claude.ai/code/session_01CRydH8AoeQsd4Ebh9rh8ZY
+  ```
+  (Use whatever attribution the current session's system reminder gives, if it differs.) No model names in repo files, code comments, or PR text.
+
+## 2. Hard rules that bite (from CLAUDE.md)
+
+- **No em or en dashes anywhere** (copy, comments, docs). Write ranges as "3 to 5". Run `npm run audit` before committing. Gotcha: a unicode escape for the en dash, written inside a bash heredoc, came out as a literal dash; build such characters with `String.fromCharCode` instead.
+- No hardcoded strings in components: all copy lives in `src/content/seed.ts` (`content` object) and is read through `src/content/getContent.ts`.
+- Regulatory lines only via `src/lib/regulatory.ts`. A component with no LTS or AA number is not published.
+- Never invent facts (prices, availability, statuses, travel times). Missing means hidden, placeholder (`PH-0x`), or "ask a specialist".
+- No PII to analytics or logs. Brass color is never text on light backgrounds (`--brass-ink` instead).
+- Phase 2 items (SMS, email alerts, CRM, agent roles, payments, calculators) must not be built.
+
+## 3. Stack as built
+
+React 18, Vite 7, TypeScript, `vite-react-ssg` 0.9.3 (prerender), react-router-dom 6, Tailwind 4 (`@tailwindcss/vite`, tokens in `src/index.css`), `@fontsource-variable/fraunces` + `manrope`, `libphonenumber-js/min`, `lucide-react`, `sharp` (image script), Cloudflare Pages Functions + D1 (`wrangler.toml`, `database_id` is a placeholder).
+
+Commands:
+- `npm run dev`
+- `npm run build`: production rules. All components are hidden, because no AA numbers exist yet.
+- `npm run build:preview`: sets `VITE_PREVIEW_UNVERIFIED=1`, shows unverified components with a "Preview only" banner. Use this for visual work.
+- `npm run typecheck`: covers both the app and `functions/`.
+- `npm run audit`: dash plus banned-word sweep. Needs Node 22 (uses `--experimental-strip-types`).
+- `npm run images`: needs `IMG_SRC=<folder of extracted PDF images>`.
+- Screenshots: run `npx vite preview --port 4173`, then a Playwright script (Chromium is preinstalled; `require('playwright')`). An old script was at `/tmp/claude-0/s/510337351039/scratchpad/shoot.cjs` (it may be gone).
+
+## 4. Where things are
+
+- `src/content/seed.ts`: both projects with all facts plus the `content` object (all UI copy, prompt copy from spec §8.3). `types.ts` defines the shapes. `validate.ts` holds the banned words and publish checks. `getContent.ts` reads the seed only; the `published.json` snapshot from R2 is NOT implemented yet. `media.generated.json` is written by the image script.
+- `src/config/inquiry.ts` (PROMPT constants, Phase 2 flags off), `flags.ts`, `sites.ts`.
+- `src/lib/`: `site.ts` (cp-site meta and `runtimeConfig()`, which reads `<script id="cp-runtime">` injected by the middleware), `regulatory.ts`, `analytics.ts` (dataLayer only; no GA4 or Pixel script loader yet), `seo.tsx`, `inquiry/` (`InquiryContext.tsx` with `useAutoPrompt`, `storage.ts`, `attribution.ts`, `phone.ts`).
+- `src/components/`:
+  - `layout/` (Header, MobileMenu, Footer, ContactRows, Layout, SkipLinks, Logo)
+  - `home/`
+  - `project/` (Homes.tsx is the biggest: tabs, cards, compare table)
+  - `inquiry/` (InquiryPrompt lazy-loads InquiryForm; Turnstile is inert without `VITE_TURNSTILE_SITE_KEY`)
+  - `ui/`
+- `src/pages/*`, `src/App.tsx` (routes include an explicit `404` route so `scripts/postbuild.mjs` can copy `dist/404.html`).
+- `functions/_middleware.ts`: Host to site record (D1 `websites`), rewrites the cp-site meta, canonical and og:url; robots meta; per-host robots.txt and sitemap.xml; noindex and DENY headers on `/admin`.
+- `functions/api/leads.ts`: spec §8.5. If `TURNSTILE_SECRET` is unset it returns 503, unless the host is unknown (preview) and `ALLOW_UNVERIFIED_PREVIEW=1`.
+- `functions/lib/`: `env.ts`, `sites.ts`, `validate.ts`, `catalogue.ts` (slugs from D1, falling back to the seed).
+- `migrations/0001_init.sql` (all spec §7.1 tables plus project-level regulatory columns, `prompt_variant`, and `project_categories`), `0002_seed_reference.sql` (categories, two site records with placeholder hosts).
+- `public/_redirects` (301s from spec §4), `public/_headers` (CSP, HSTS, caching).
+- `scripts/`:
+  - `extract-images.sh <pdf-dir> <out>`
+  - `image-manifest.mjs` (60 images: id, source page, category, alt)
+  - `process-images.mjs`
+  - `postbuild.mjs`
+  - `audit-copy.mjs`
+
+## 5. Source PDFs (not committed, too large)
+
+Uploaded to `/root/.claude/uploads/24ac4cb0-3d4f-53f7-a254-372fece30f16/` (they may not survive a new container):
+- Cerulean TLS Flyer (13 Jul 2026)
+- AZN Mykonos FAQ (internal: never publish its content)
+- AZN Single Flyer
+- AZN Bi-fold Flyer
+- AZN Sales Deck (Feb 2025, `5a44d30f-...`)
+
+Cerulean TLS Deck (43 pages, 46 MB): `/mnt/user-data/uploads/30a7b094-4037-4c2e-9452-319bb590e0ad/TLS Deck - Cerulean Residences Pres UPDATED with ISLA (13July26 Release).pdf`.
+
+Excluded on purpose (see `docs/source-notes.md` §2): images marked "Image created with A.I.", posed lifestyle shots, investment language, internal FAQ details, the developer's official domains and contacts.
+
+## 6. Decisions already made (do not reopen)
+
+- Spec gaps filled and logged in CLAUDE.md v2 and HANDOVER §9:
+  - project-level LTS and AA columns (Cerulean components use `inherit_project`)
+  - `project_categories` table
+  - amenity status NULL means no chip
+  - "sure" is banned only in claim phrases
+  - the mobile scrim appears only on manually opened prompts (breakpoint 1024px)
+  - prompt variant per project (Cerulean uses "visit")
+- Source documents won over spec v1:
+  - Azure North developer line is "Century Limitless Corp., a subsidiary of Century Properties Group"
+  - Isla is 3BR, 90.65 sqm, lot 132 to 203, with carport (★C2 closed)
+  - Clark is 15 to 20 minutes (flagged)
+  - Waterpark and Playpark naming
+  - lap pool ships with no chip
+  - "Approximately 8 hectares" kept (7.8 appears only in the internal FAQ)
+- Image categories (rendering vs actual photo) were set by eye; the client must confirm them.
+
+## 7. Verified state
+
+- Typecheck clean, `npm run audit` clean, both builds succeed.
+- Playwright screenshots (desktop 1440, mobile 390) of home and both flagships show no console errors. The production build hides the homes, floor plans and registration entries gracefully.
+- The main JS chunk is about 99 KB gzipped (budget 140 KB); InquiryForm is split into its own chunk.
+- Functions are written and type-checked but NEVER run (no D1 created, no deploy, no test lead).
+
+## 8. Open work, in suggested order
+
+1. Get the user's approval, then commit and push everything (section 1).
+2. Small fix: in a production build the hero "See the homes" button points at a hidden section. Hide that button when the project has no published components.
+3. PH-05: proper 1200 x 630 OG images (project crop plus name; home diptych).
+4. M3 admin (`/admin`, lazy chunk, never imported by public code, with an ESLint `no-restricted-imports` rule):
+   - WorkOS AuthKit with the `admin_users` allowlist, owner and editor roles
+   - dashboard, leads table with filters, search, drawer, status history, CSV (BOM, Manila time, injection guard, audit log)
+   - editors for projects, components, amenities and travel times; media library (Cloudinary signed uploads); content blocks; sites config
+   - publish to R2 `published.json` plus the deploy hook; validator; preview; rollback
+   - also wire `getContent.ts` to read the snapshot at build
+5. A seed script that loads `seed.ts` into D1 tables.
+6. M4: GA4 and Meta Pixel loader using `runtimeConfig()` IDs, loaded after interaction or idle; the cookie notice (copy already in seed) with Decline stored in localStorage; JSON-LD review.
+7. M5 QA: scenarios A to F in spec §15.2 on two preview hosts; widths 320 to 1920; keyboard and screen reader; Lighthouse; publish validator tests; CSV injection test; rate limit.
+8. Keep `HANDOVER.md` current; it is mandatory at the end.
+
+## 9. Still blocked on the client
+
+- ★G1 brand authorization
+- ★G2 broker and PRC license
+- ★G3 AA numbers for every component, plus the Cerulean TLS validity date (Mykonos has LTS 0001379; Cerulean has TLTS 116)
+- ★G4 domains
+- ★G5 privacy policy
+- ★G6 logos and photo labelling
+- ★G7 admin users
+- ★C1 copy approval, ★C7 contacts, ★C8 analytics IDs, ★C9 SEO mode, and the other ★C items listed in HANDOVER §5

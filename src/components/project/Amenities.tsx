@@ -1,0 +1,85 @@
+import type { PublicProject } from "../../content/getContent";
+import { getContent } from "../../content/getContent";
+import type { Amenity } from "../../content/types";
+import { Chip } from "../ui/Chip";
+import { Reveal } from "../ui/Reveal";
+import { ResponsiveImage } from "../ui/ResponsiveImage";
+
+function StatusChip({ a }: { a: Amenity }) {
+  const t = getContent().project.statusChips;
+  if (!a.availabilityStatus) return null;
+  const tone = a.availabilityStatus === "available" ? "available" : a.availabilityStatus === "upcoming" ? "upcoming" : "planned";
+  return <Chip tone={tone}>{t[a.availabilityStatus]}</Chip>;
+}
+
+export function Amenities({ project: p }: { project: PublicProject }) {
+  const t = getContent().project;
+  const { items, groups } = p.amenities;
+  if (!items.length) return null;
+  const hasUpcoming = items.some((a) => a.availabilityStatus === "upcoming");
+  const hasPlanned = items.some((a) => a.availabilityStatus === "phase_dependent");
+
+  return (
+    <section id="amenities" className="section-y" aria-labelledby="amenities-h">
+      <div className="container-x">
+        <Reveal className="max-w-3xl">
+          <p className="eyebrow text-[color:var(--p-accent)]">{t.sectionNav.amenities}</p>
+          <h2 id="amenities-h" className="mt-3 text-[34px] leading-[1.1] lg:text-[48px]">{p.amenities.heading}</h2>
+          <p className="mt-4 text-[17px] leading-relaxed text-muted">{p.amenities.intro}</p>
+          {(hasUpcoming || hasPlanned) && <p className="mt-3 text-[14.5px] text-muted">{hasUpcoming ? t.upcomingNote : t.plannedNote}</p>}
+        </Reveal>
+
+        <div className="mt-12 space-y-16">
+          {groups.map((g) => {
+            const list = items.filter((a) => a.category === g.category);
+            if (!list.length) return null;
+            const withImg = list.filter((a) => a.mediaId);
+            const plain = list.filter((a) => !a.mediaId);
+            return (
+              <div key={g.category}>
+                <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-black/10 pb-4">
+                  <h3 className="text-[26px] lg:text-[30px]">{g.category}</h3>
+                  {g.intro && <p className="text-[15px] text-muted">{g.intro}</p>}
+                </div>
+                {withImg.length > 0 && (
+                  <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                    {withImg.map((a, i) => (
+                      <Reveal as="li" key={a.id} delay={i * 60} className="overflow-hidden rounded-[18px] bg-white ring-1 ring-black/8">
+                        <ResponsiveImage id={a.mediaId} sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" className="aspect-[3/2]" label="top-left" />
+                        <div className="p-5">
+                          <div className="flex items-start justify-between gap-3">
+                            <p className="font-display text-[21px] leading-tight text-ink">{a.name}</p>
+                            <StatusChip a={a} />
+                          </div>
+                          {a.description && <p className="mt-2 text-[14.5px] leading-relaxed text-muted">{a.description}</p>}
+                        </div>
+                      </Reveal>
+                    ))}
+                  </ul>
+                )}
+                {plain.length > 0 && (
+                  <ul className="mt-6 flex flex-wrap gap-2.5">
+                    {plain.map((a) => (
+                      <li key={a.id} className="inline-flex items-center gap-2 rounded-full bg-[color:var(--p-tint)] py-2 pl-4 pr-2 text-[15px] font-medium text-ink">
+                        {a.name}{a.description ? <span className="font-normal text-muted">, {a.description}</span> : null}
+                        {a.availabilityStatus ? <StatusChip a={a} /> : <span className="pr-2" />}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            );
+          })}
+        </div>
+
+        {p.amenities.highlightMediaIds.length > 0 && (
+          <div className={`mt-14 grid gap-5 ${p.amenities.highlightMediaIds.length > 1 ? "md:grid-cols-2" : ""}`}>
+            {p.amenities.highlightMediaIds.map((id) => (
+              <Reveal key={id}><ResponsiveImage id={id} sizes="(min-width:768px) 50vw, 100vw" className={`rounded-[20px] ${p.amenities.highlightMediaIds.length > 1 ? "aspect-[4/3]" : "aspect-[16/9] lg:aspect-[21/9]"}`} /></Reveal>
+            ))}
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
