@@ -13,11 +13,11 @@ export function FlagshipFeature({ project: p, flip }: { project: PublicProject; 
   const rows: Array<[string, string]> = p.keyFacts.slice(0, 4).map((f) => [f.label, f.value]);
   return (
     <section data-theme={p.theme} className={`${flip ? "bg-white" : "bg-stone"} section-y`} aria-labelledby={`feature-${p.slug}`}>
-      <div className="container-x grid items-center gap-8 lg:grid-cols-12 lg:gap-14">
+      <div className="container-x grid items-stretch gap-8 lg:grid-cols-12 lg:gap-14">
         <Reveal className={`lg:col-span-7 ${flip ? "lg:order-2" : ""}`}>
-          <ResponsiveImage id={p.featureMediaId} sizes="(min-width:1024px) 58vw, 100vw" className="aspect-[16/10] rounded-lg" />
+          <ResponsiveImage id={p.featureMediaId} sizes="(min-width:1024px) 58vw, 100vw" className="aspect-[16/10] rounded-lg lg:aspect-auto lg:h-full lg:min-h-[440px]" />
         </Reveal>
-        <Reveal className="lg:col-span-5" delay={100}>
+        <Reveal className="lg:col-span-5 lg:self-center" delay={100}>
           <h2 id={`feature-${p.slug}`} className="text-[38px] leading-[1.05] lg:text-[52px]">{p.name}</h2>
           <p className="mt-2 text-[16px] font-semibold text-[color:var(--p-accent)]">{p.locationShort}</p>
           <p className="mt-5 text-[17px] leading-relaxed text-muted">{p.shortDescription}</p>

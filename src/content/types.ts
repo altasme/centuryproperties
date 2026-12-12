@@ -130,7 +130,7 @@ export interface Project {
   amenities: { heading: string; intro: string; groups: { category: string; intro: string | null }[]; items: Amenity[]; highlightMediaIds: string[] };
   location: { heading: string; body: string[]; mapMediaId: string | null; travelTimes: TravelTime[]; travelNote: string };
   architecture: { heading: string; body: string; points: string[]; mediaId: string | null } | null;
-  features: { heading: string; body: string; points: string[]; mediaId: string | null } | null;
+  features: { heading: string; body: string; points: string[]; mediaId: string | null; status?: string | null } | null;
   deliverables: DeliverableTable | null;
   interiors: { heading: string; body: string; mediaIds: string[] } | null;
   galleryMediaIds: string[];

@@ -90,11 +90,15 @@ export function ComponentCard({ project, c, wide, anchorId }: { project: PublicP
           </ul>
         )}
         {c.rooms && <Rooms rooms={c.rooms} />}
-        <div className="mt-auto pt-6">
+        <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-2 pt-6">
           <button onClick={(e) => openPrompt({ trigger: "cta_component", projectSlug: project.slug, componentSlug: c.slug, opener: e.currentTarget })}
             className="inline-flex min-h-12 items-center rounded-md border-2 border-cp-green px-5 text-[15px] font-semibold text-cp-green transition-colors hover:bg-cp-green hover:text-white">
             {t.askAbout} {c.name}
           </button>
+          {c.floorPlans.length > 0 && (
+            <a href="#plans" onClick={() => window.dispatchEvent(new CustomEvent("cp-plan-tab", { detail: c.groupLabel ? c.anchor : c.id }))}
+              className="inline-flex min-h-12 items-center text-[15px] font-semibold text-cp-green underline underline-offset-4 hover:text-cp-green-hover">{t.sectionNav.plans}</a>
+          )}
         </div>
       </div>
     </article>

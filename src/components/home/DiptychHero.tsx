@@ -19,9 +19,9 @@ export function DiptychHero() {
             className="group relative block h-[50svh] min-h-[320px] overflow-hidden bg-teal text-white lg:h-[54svh] lg:min-h-[440px]">
             <ResponsiveImage id={p.heroMediaId} priority={i === 0} sizes="(min-width:1024px) 50vw, 100vw" label labelClass="right-3 top-3"
               className="absolute inset-0" imgClassName="transition-transform duration-700 group-hover:scale-[1.02]" />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" aria-hidden="true" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/50 to-black/5" aria-hidden="true" />
             <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8 lg:p-10">
-              <p className="text-[15px] text-white/90">{p.locationShort}</p>
+              <p className="text-[15px] text-white [text-shadow:0_1px_8px_rgba(0,0,0,0.55)]">{p.locationShort}</p>
               <p className="mt-1 font-display text-[38px] leading-none sm:text-[46px] lg:text-[54px]">{p.name}</p>
               <p className="mt-3 max-w-md text-[16px] leading-snug text-white/90">{p.componentHighlights}</p>
               <span className="mt-5 inline-flex min-h-12 items-center gap-2 rounded-md bg-white px-5 text-[16px] font-semibold text-teal transition-colors group-hover:bg-stone">

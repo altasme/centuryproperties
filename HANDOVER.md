@@ -62,6 +62,7 @@
 ## 9. Known limitations and conflicts noted
 - Spec v1 vs developer documents: resolved in spec v2, listed in `docs/source-notes.md` §3 (developer line, Isla, Clark time, Waterpark naming, lap pool).
 - Spec gaps filled: project-level regulatory columns; `project_categories` table; amenity status may be NULL; banned word "sure" matched only in claim phrases; mobile scrim only on manually opened prompts.
+- Design pass (2026-12-12): the client logo is now used, and the palette and type derive from it (deep teal #04473F, leaf green action #177A3E, Tenor Sans plus Hanken Grotesk). This supersedes the provisional spec §6 colors, the brass accents and the Fraunces and Manrope pair. Direction: conventional premium property site; see `PRODUCT.md` and `DESIGN.md`. Enquiry forms now also appear inline (home band, visit band, Contact) besides the prompt.
 - Prompt state is per domain and per browser by design; a visitor may be asked on both sites.
 - SEO mode: default A index, B canonical to A (★C9). Both site records use placeholder hosts in `migrations/0002_seed_reference.sql`.
 

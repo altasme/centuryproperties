@@ -25,7 +25,7 @@ export function Amenities({ project: p }: { project: PublicProject }) {
         <Reveal className="max-w-3xl">
           <h2 id="amenities-h" className="text-[34px] leading-[1.1] lg:text-[48px]">{p.amenities.heading}</h2>
           <p className="mt-4 text-[17px] leading-relaxed text-muted">{p.amenities.intro}</p>
-          {(hasUpcoming || hasPlanned) && <p className="mt-3 text-[14.5px] text-muted">{hasUpcoming ? t.upcomingNote : t.plannedNote}</p>}
+          {hasPlanned && !hasUpcoming && <p className="mt-3 text-[14.5px] text-muted">{t.plannedNote}</p>}
         </Reveal>
 
         <div className="mt-12 space-y-16">
@@ -38,10 +38,10 @@ export function Amenities({ project: p }: { project: PublicProject }) {
               <div key={g.category}>
                 <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-line pb-4">
                   <h3 className="text-[26px] lg:text-[30px]">{g.category}</h3>
-                  {g.intro && <p className="text-[15px] text-muted">{g.intro}</p>}
+                  {g.intro ? <p className="text-[15px] text-muted">{g.intro}</p> : list.some((a) => a.availabilityStatus === "upcoming") ? <p className="text-[15px] text-muted">{t.upcomingNote}</p> : null}
                 </div>
                 {withImg.length > 0 && (
-                  <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                  <ul className={`mt-6 grid gap-5 sm:grid-cols-2 ${withImg.length % 3 === 0 ? "lg:grid-cols-3" : "lg:grid-cols-2"}`}>
                     {withImg.map((a, i) => (
                       <Reveal as="li" key={a.id} delay={i * 60} className="overflow-hidden rounded-lg bg-white ring-1 ring-line">
                         <ResponsiveImage id={a.mediaId} sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" className="aspect-[3/2]" label="top-left" />

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ZoomIn } from "lucide-react";
 import type { PublicProject } from "../../content/getContent";
 import { getContent } from "../../content/getContent";
@@ -22,6 +22,11 @@ export function FloorPlans({ project: p }: { project: PublicProject }) {
   }
   const [active, setActive] = useState((tabs.find((x) => x.comps.some((c) => c.floorPlans.length)) ?? tabs[0])?.key);
   const [zoom, setZoom] = useState<{ ids: string[]; i: number } | null>(null);
+  useEffect(() => {
+    const on = (e: Event) => setActive((e as CustomEvent<string>).detail);
+    window.addEventListener("cp-plan-tab", on);
+    return () => window.removeEventListener("cp-plan-tab", on);
+  }, []);
   if (!tabs.length) return null;
   const tab = tabs.find((x) => x.key === active) ?? tabs[0];
   const plans = tab.comps.flatMap((c) => c.floorPlans.map((f) => ({ ...f, c })));

@@ -10,8 +10,8 @@ export function Logo({ plate = false, className = "" }: { plate?: boolean; class
         <img src="/brand/lockup.webp" srcSet="/brand/lockup-450.webp 450w, /brand/lockup.webp 900w" sizes="165px"
           width="900" height="251" alt={b.name} className="h-[46px] w-auto" />
       </span>
-      <span className="hidden h-7 w-px bg-line sm:block" aria-hidden="true" />
-      <span className="hidden text-[13px] font-medium leading-tight text-muted sm:block">{b.division}</span>
+      <span className={`hidden h-7 w-px sm:block ${plate ? "bg-white/40" : "bg-line"}`} aria-hidden="true" />
+      <span className={`hidden text-[13px] font-medium leading-tight sm:block ${plate ? "text-white/85" : "text-muted"}`}>{b.division}</span>
     </span>
   );
 }

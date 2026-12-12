@@ -161,7 +161,7 @@ export const projects: Project[] = [
         { id: "azn-playground", name: "Kids' playground", description: "Climbing frames, ropes, and open lawn.", category: "Phase 2", availabilityStatus: "upcoming", isHoaAmenity: true, mediaId: "azn-playground" },
         { id: "azn-gazebo", name: "Gazebo and retail al fresco areas", description: "Shaded outdoor seating beside ground-floor shops.", category: "Phase 2", availabilityStatus: "upcoming", isHoaAmenity: true, mediaId: "azn-gazebo" },
       ],
-      highlightMediaIds: ["azn-waterpark-2", "azn-waterpark-3"],
+      highlightMediaIds: [],
     },
     location: {
       heading: "At the center of San Fernando",
@@ -192,7 +192,8 @@ export const projects: Project[] = [
     },
     architecture: null,
     features: {
-      heading: "A waterpark at your door",
+      heading: "The Azure North Waterpark",
+      status: "Upcoming",
       body: "The Azure North Waterpark is planned as the centerpiece of Phase 2: slides, rides, and a water playground among coconut, katmon, banaba, and molave trees, with cabanas, wood-tile walkways, a lifeguard watchtower, changing rooms with lockers and showers, and a convenience store at its end.",
       points: ["Slides and rides for kids and adults", "Water playground", "Lifeguard watchtower", "Changing rooms, lockers, and showers"],
       mediaId: "azn-waterpark-top",

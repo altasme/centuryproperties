@@ -21,7 +21,7 @@ Working notes for the next build session, so it does not need the previous conve
 - No hardcoded strings in components: all copy lives in `src/content/seed.ts` (`content` object) and is read through `src/content/getContent.ts`.
 - Regulatory lines only via `src/lib/regulatory.ts`. A component with no LTS or AA number is not published.
 - Never invent facts (prices, availability, statuses, travel times). Missing means hidden, placeholder (`PH-0x`), or "ask a specialist".
-- No PII to analytics or logs. Brass color is never text on light backgrounds (`--brass-ink` instead).
+- No PII to analytics or logs. No brass accents any more (palette now follows the logo).
 - Phase 2 items (SMS, email alerts, CRM, agent roles, payments, calculators) must not be built.
 
 ## 3. Stack as built
@@ -106,6 +106,14 @@ Excluded on purpose (see `docs/source-notes.md` §2): images marked "Image creat
 - `worker/index.ts` mirrors `public/_headers` and `public/_redirects` by hand; keep them in sync.
 - Deployed build is the PREVIEW build (shows unverified homes with a banner). Production rules hide all homes until AA numbers arrive.
 - The leads endpoint accepts unverified submissions on this host (`ALLOW_UNVERIFIED_PREVIEW=1`, honeypot only, no rate limit). Remove before launch.
+
+## 7c. Design pass (done 2026-12-12)
+
+- Redesigned with the Impeccable workflow: logo palette, Tenor Sans plus Hanken Grotesk, no eyebrows, no big-number metrics, no brass, no glass, 8px radii, solid white header, inline enquiry forms (`InlineInquiry`), mobile sticky bar. Read `PRODUCT.md`, `DESIGN.md` and `.impeccable/surfaces/` before touching visuals.
+- This replaces the old brass rule in section 2 and the provisional tokens in CLAUDE.md §6. Redeployed to the Worker.
+- Preview server note: `vite preview` serves the home page for non-slash URLs like `/about`, which causes false hydration errors. Test with trailing slashes.
+- Finish-review fixes applied: phone country select width, waterpark marked Upcoming, footer logo contrast, hero gradients, type-finder rail on mobile, floor plan links on home cards.
+- Open for the client: Cerulean "two-car garage" (deck) versus "2 carports" (everywhere else).
 
 ## 8. Open work, in suggested order
 

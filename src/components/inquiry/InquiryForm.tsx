@@ -135,10 +135,10 @@ export function InquiryForm({ trigger, projectSlug, componentSlug, submitLabel, 
 
       <div>
         <label htmlFor={`${uid}-mobile`} className="text-sm font-semibold text-ink">{c.fields.mobile}</label>
-        <div className="mt-1.5 flex gap-2">
+        <div className="mt-1.5 flex flex-col gap-2 sm:flex-row">
           <label htmlFor={`${uid}-country`} className="sr-only">{c.fields.country}</label>
           <select id={`${uid}-country`} value={values.country} onChange={(e) => set("country", e.target.value)} disabled={sending}
-            className="w-[7.5rem] shrink-0 rounded-md border border-[color:var(--line)] bg-white px-2 py-3 text-[15px] text-ink outline-none focus:border-[color:var(--focus)] focus:ring-2 focus:ring-[color:var(--focus)]/30">
+            className="w-full shrink-0 rounded-md sm:w-[11rem] border border-[color:var(--line)] bg-white px-2 py-3 text-[15px] text-ink outline-none focus:border-[color:var(--focus)] focus:ring-2 focus:ring-[color:var(--focus)]/30">
             {countries.map((o) => <option key={o.code} value={o.code}>{o.label}</option>)}
           </select>
           <input id={`${uid}-mobile`} type="tel" inputMode="tel" autoComplete="tel-national" value={values.mobile}

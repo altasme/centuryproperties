@@ -13,7 +13,7 @@ export function Location({ project: p }: { project: PublicProject }) {
   return (
     <section id="location" className="section-y bg-stone" aria-labelledby="location-h">
       <div className="container-x grid gap-12 lg:grid-cols-12 lg:gap-16">
-        <Reveal className="lg:col-span-5">
+        <Reveal className="lg:sticky lg:top-[calc(var(--header-h)+76px)] lg:col-span-5 lg:self-start">
           <h2 id="location-h" className="text-[34px] leading-[1.1] lg:text-[44px]">{l.heading}</h2>
           <div className="mt-5 space-y-4 text-[17px] leading-relaxed text-ink/80">{l.body.map((b) => <p key={b.slice(0, 20)}>{b}</p>)}</div>
           <p className="mt-6 flex gap-2.5 text-[15px] text-ink"><MapPin className="mt-1 h-4 w-4 shrink-0 text-[color:var(--p-accent)]" aria-hidden="true" />{p.locationText}</p>
