@@ -41,6 +41,8 @@
 - Image categories (rendering vs actual photo) were set by eye and need client confirmation (★G6).
 - Open content blockers: ★C1, ★C5 (other floor plans), ★C6, ★C7, ★C8, ★C9, ★C10, ★C11, ★C13, ★C14, ★C15 (Clark now 15 to 20 minutes per the flyer).
 
+- Videos (supplied 2026-12-12, `AZN - Mykonos.zip`): three vertical developer ad reels (Barbados, Mykonos, Townvillas) play on request in the Azure North homes tabs, tied to each tab so they follow the same publish gate as the homes. Client to confirm before launch: the reels show people who appear to be AI generated (spec §12.8 bans fabricated people), burned-in sales captions (for example a rental-units line and "90 mins from Manila"), and a fine-print line on the end cards that should match the final LTS and AA numbers. Remove a reel by deleting its `video` entry in `src/content/seed.ts`.
+
 ## 6. Launch-integrity status
 - [ ] ★G1 brand authorization: not received
 - [ ] ★G2 broker name and PRC license: not received

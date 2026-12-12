@@ -12,7 +12,7 @@ const TYPES: Record<string, string> = {
   html: "text/html; charset=utf-8", js: "text/javascript; charset=utf-8", css: "text/css; charset=utf-8",
   json: "application/json", svg: "image/svg+xml", webp: "image/webp", png: "image/png", jpg: "image/jpeg",
   jpeg: "image/jpeg", ico: "image/x-icon", woff2: "font/woff2", woff: "font/woff", txt: "text/plain; charset=utf-8",
-  xml: "application/xml",
+  xml: "application/xml", mp4: "video/mp4", webm: "video/webm",
 };
 
 // Mirror public/_redirects and public/_headers (those files only apply to Pages and native assets).
@@ -56,6 +56,26 @@ async function serveAsset(request: Request, env: WorkerEnv): Promise<Response> {
   }
   const ext = key!.split(".").pop()!.toLowerCase();
   const headers = new Headers(SECURITY_HEADERS);
+  if (key!.startsWith("video/") && status === 200) {
+    // Browsers (Safari above all) need byte ranges to play video, which KV streams do not provide.
+    const buf = await new Response(body).arrayBuffer();
+    const size = buf.byteLength;
+    headers.set("content-type", TYPES[ext] ?? "application/octet-stream");
+    headers.set("accept-ranges", "bytes");
+    headers.set("cache-control", "public, max-age=86400");
+    const m = /^bytes=(\d*)-(\d*)$/.exec(request.headers.get("range") ?? "");
+    if (m && (m[1] || m[2])) {
+      let start = m[1] ? parseInt(m[1], 10) : size - parseInt(m[2], 10);
+      let end = m[1] && m[2] ? parseInt(m[2], 10) : size - 1;
+      start = Math.max(0, start); end = Math.min(end, size - 1);
+      if (start > end) { headers.set("content-range", `bytes */${size}`); return new Response(null, { status: 416, headers }); }
+      headers.set("content-range", `bytes ${start}-${end}/${size}`);
+      headers.set("content-length", String(end - start + 1));
+      return new Response(request.method === "HEAD" ? null : buf.slice(start, end + 1), { status: 206, headers });
+    }
+    headers.set("content-length", String(size));
+    return new Response(request.method === "HEAD" ? null : buf, { status: 200, headers });
+  }
   headers.set("content-type", TYPES[ext] ?? "application/octet-stream");
   const hashed = key!.startsWith("assets/") || key!.startsWith("images/");
   headers.set("cache-control", hashed ? "public, max-age=31536000, immutable" : "public, max-age=0, must-revalidate");

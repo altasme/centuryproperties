@@ -56,6 +56,7 @@ export const projects: Project[] = [
           intro: "Three high-rise towers wrapped around the beach lagoon, with wrap-around balconies and floor-to-ceiling windows. About 75% of residential units face inward toward the lagoon, as described by the developer.",
           componentIds: ["monaco", "bali", "barbados"],
           notes: ["Unit types: Studio · 1BR · 2BR"],
+          video: { src: "/video/azn-barbados.mp4", posterMediaId: "azn-towers-day", poster: null, title: "The Resort Residences, in motion", alt: "Developer video of the Barbados Tower and the Azure North amenities" },
         },
         {
           key: "mykonos",
@@ -63,6 +64,7 @@ export const projects: Project[] = [
           intro: null,
           componentIds: ["mykonos"],
           notes: [],
+          video: { src: "/video/azn-mykonos.mp4", posterMediaId: "azn-mykonos", poster: null, title: "Mykonos Tower, in motion", alt: "Developer video of Mykonos Tower, the Azure North waterpark and a model interior" },
         },
         {
           key: "townvillas",
@@ -70,6 +72,7 @@ export const projects: Project[] = [
           intro: null,
           componentIds: ["townvillas"],
           notes: [],
+          video: { src: "/video/azn-townvillas.mp4", posterMediaId: null, poster: "/video/azn-townvillas-poster.webp", title: "The Townvillas, in motion", alt: "Developer video of the Azure North Townvillas and a model interior" },
         },
       ],
     },
@@ -518,6 +521,7 @@ export const content: SiteContent = {
     roomsHeading: "Rooms",
     unitTypes: "Unit types",
     previewBanner: "Preview only. Registration numbers pending; not for public release.",
+    video: { play: "Play video", note: "Developer video. Starts with sound when played." },
   },
   projectsIndex: { heading: "Our developments", intro: "Two flagship developments by Century Properties, each with its own way of living." },
   about: {

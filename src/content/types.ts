@@ -96,6 +96,7 @@ export interface HomesTab {
   intro: string | null;
   componentIds: string[];
   notes: string[];
+  video?: { src: string; posterMediaId: string | null; poster: string | null; title: string; alt: string } | null;
 }
 
 export interface Project {
@@ -183,6 +184,7 @@ export interface SiteContent {
     compareShow: string; compareHide: string; specLabels: Record<string, string>;
     alsoHeading: string; pillarsHeading: string; lightbox: { close: string; prev: string; next: string };
     roomsHeading: string; unitTypes: string; previewBanner: string;
+    video: { play: string; note: string };
   };
   projectsIndex: { heading: string; intro: string };
   about: { heading: string; intro: string[]; stepsHeading: string; steps: { title: string; body: string }[]; sellerHeading: string; sellerPending: string };

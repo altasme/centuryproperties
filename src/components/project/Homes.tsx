@@ -6,6 +6,7 @@ import { useInquiry } from "../../lib/inquiry/InquiryContext";
 import { Chip } from "../ui/Chip";
 import { Reveal } from "../ui/Reveal";
 import { ResponsiveImage } from "../ui/ResponsiveImage";
+import { HomeVideo } from "./HomeVideo";
 
 // Areas render as published (77.80, not 77.8).
 const sqm = (n: number) => `${Number.isInteger(n) ? n : n.toFixed(2)} sqm`;
@@ -194,8 +195,11 @@ export function Homes({ project: p }: { project: PublicProject }) {
             {[...new Set(tab.items.map((c) => c.anchor))].filter((a) => tab.items.filter((c) => c.anchor === a).length > 1).map((a) => <span key={a} id={a} aria-hidden="true" />)}
             {tab.intro && <p className="mb-6 max-w-3xl text-[16px] leading-relaxed text-ink/80">{tab.intro}</p>}
             {tab.notes.length > 0 && <p className="mb-6 text-[15px] font-medium text-[color:var(--p-deep)]">{tab.notes.join(" · ")}</p>}
-            <div className={`grid gap-6 ${tab.items.length === 1 ? "" : tab.items.length === 2 ? "md:grid-cols-2" : "md:grid-cols-2 lg:grid-cols-3"}`}>
-              {tab.items.map((c) => <ComponentCard key={c.id} project={p} c={c} wide={tab.items.length === 1} anchorId={tab.items.filter((x) => x.anchor === c.anchor).length === 1 ? c.anchor : undefined} />)}
+            <div className={tab.video ? "grid gap-8 lg:grid-cols-[minmax(0,1fr)_300px] lg:items-start lg:gap-10" : ""}>
+              <div className={`grid gap-6 ${tab.items.length === 1 ? "" : tab.items.length === 2 ? "md:grid-cols-2" : tab.video ? "md:grid-cols-2 xl:grid-cols-3" : "md:grid-cols-2 lg:grid-cols-3"}`}>
+                {tab.items.map((c) => <ComponentCard key={c.id} project={p} c={c} wide={tab.items.length === 1 && !tab.video} anchorId={tab.items.filter((x) => x.anchor === c.anchor).length === 1 ? c.anchor : undefined} />)}
+              </div>
+              {tab.video && <div className="lg:sticky lg:top-[calc(var(--header-h)+76px)]"><HomeVideo video={tab.video} /></div>}
             </div>
             {p.homes.compare && tab.items.length > 1 && (
               <div className="mt-8">

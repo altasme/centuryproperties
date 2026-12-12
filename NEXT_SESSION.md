@@ -117,6 +117,8 @@ Excluded on purpose (see `docs/source-notes.md` §2): images marked "Image creat
 
 - User preference (2026-12-12): the home hero is the ORIGINAL full-viewport diptych (headline over the seam, hover-widen panels, small uppercase hero eyebrows via `.hero-eyebrow`). Do not replace it with the white-band chooser. The rest of the redesign stands.
 
+- Videos: `public/video/*.mp4` (compressed from the client zip), `HomeVideo` component, `tab.video` in the seed. The Worker serves `video/` with byte ranges (needed by Safari). See HANDOVER section 5 for the client questions.
+
 ## 8. Open work, in suggested order
 
 1. Done: build committed and pushed. Keep committing as you go (push needs user approval when the safety check blocks it).
