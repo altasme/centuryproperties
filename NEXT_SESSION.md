@@ -115,6 +115,8 @@ Excluded on purpose (see `docs/source-notes.md` §2): images marked "Image creat
 - Finish-review fixes applied: phone country select width, waterpark marked Upcoming, footer logo contrast, hero gradients, type-finder rail on mobile, floor plan links on home cards.
 - Open for the client: Cerulean "two-car garage" (deck) versus "2 carports" (everywhere else).
 
+- User preference (2026-12-12): the home hero is the ORIGINAL full-viewport diptych (headline over the seam, hover-widen panels, small uppercase hero eyebrows via `.hero-eyebrow`). Do not replace it with the white-band chooser. The rest of the redesign stands.
+
 ## 8. Open work, in suggested order
 
 1. Done: build committed and pushed. Keep committing as you go (push needs user approval when the safety check blocks it).
