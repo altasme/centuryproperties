@@ -24,13 +24,12 @@ export function Gallery({ project: p }: { project: PublicProject }) {
       <div className="container-x">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <Reveal>
-            <p className="eyebrow text-[color:var(--p-accent)]">{t.sectionNav.gallery}</p>
-            <h2 id="gallery-h" className="mt-3 text-[34px] leading-[1.1] lg:text-[48px]">{p.name}</h2>
+            <h2 id="gallery-h" className="text-[34px] leading-[1.1] lg:text-[48px]">{p.name}</h2>
           </Reveal>
           <div className="no-scrollbar -mx-1 flex max-w-full gap-2 overflow-x-auto pb-1" role="group" aria-label={t.sectionNav.gallery}>
             {["all", ...cats].map((c) => (
               <button key={c} onClick={() => { setFilter(c); setLimit(12); }} aria-pressed={filter === c}
-                className={`min-h-11 whitespace-nowrap rounded-full px-4 text-[14.5px] font-semibold transition ${filter === c ? "bg-[color:var(--p-deep)] text-white" : "bg-[color:var(--p-tint)] text-ink hover:ring-1 hover:ring-[color:var(--p-accent)]"}`}>
+                className={`min-h-11 whitespace-nowrap rounded-md px-4 text-[14.5px] font-semibold transition ${filter === c ? "bg-[color:var(--p-deep)] text-white" : "bg-[color:var(--p-tint)] text-ink hover:ring-1 hover:ring-[color:var(--p-accent)]"}`}>
                 {c === "all" ? t.galleryAll : t.galleryFilters[c] ?? c}
               </button>
             ))}
@@ -51,7 +50,7 @@ export function Gallery({ project: p }: { project: PublicProject }) {
         </ul>
         {list.length > limit && (
           <div className="mt-8 text-center">
-            <button onClick={() => setLimit((l) => l + 12)} className="inline-flex min-h-12 items-center rounded-full border border-ink/80 px-6 text-[15px] font-semibold">{t.showMore}</button>
+            <button onClick={() => setLimit((l) => l + 12)} className="inline-flex min-h-12 items-center rounded-md border border-ink/80 px-6 text-[15px] font-semibold">{t.showMore}</button>
           </div>
         )}
       </div>

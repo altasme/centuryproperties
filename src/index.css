@@ -1,20 +1,21 @@
-@import "@fontsource-variable/fraunces/opsz.css";
-@import "@fontsource-variable/manrope/index.css";
+@import "@fontsource/tenor-sans/latin-400.css";
+@import "@fontsource-variable/hanken-grotesk/index.css";
 @import "tailwindcss";
 
-/* Brand tokens (spec §6.1). PROVISIONAL until the logo extraction (★G6, ★C10). */
+/* Brand tokens, taken from the official logo (leaf green wordmark, deep teal block). */
 :root {
-  --cp-green: #0e5a3a;
-  --cp-green-deep: #0a3d28;
-  --brass: #b8925a; /* dark backgrounds only */
-  --brass-ink: #7a5a2b; /* the only brass allowed as text on light */
-  --stone: #f6f4ef;
+  --cp-teal: #04473f; /* logo block and PROPERTIES line: headings, footer, dark bands */
+  --cp-leaf: #34ad58; /* logo CENTURY green: graphics and large text on dark only */
+  --cp-green: #177a3e; /* action color: white text 5.4:1 */
+  --cp-green-hover: #0f6030;
+  --cp-green-deep: #04473f;
+  --stone: #f2f6f3; /* cool soft ground */
   --white: #ffffff;
-  --ink: #17211d;
-  --muted: #56635d;
-  --line: #dcd8cf;
+  --ink: #10201c;
+  --muted: #52625c;
+  --line: #d7e0db;
   --focus: var(--cp-green);
-  --header-h: 72px;
+  --header-h: 76px;
 }
 
 /* Project theme scopes (spec §6.2). Accents, tints, chips only; header, footer, and
@@ -33,15 +34,17 @@
 }
 
 @theme {
-  --color-cp-green: #0e5a3a;
-  --color-cp-green-deep: #0a3d28;
-  --color-brass: #b8925a;
-  --color-brass-ink: #7a5a2b;
-  --color-stone: #f6f4ef;
-  --color-ink: #17211d;
-  --color-muted: #56635d;
-  --font-display: "Fraunces Variable", Georgia, "Times New Roman", serif;
-  --font-sans: "Manrope Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --color-cp-green: #177a3e;
+  --color-cp-green-hover: #0f6030;
+  --color-cp-green-deep: #04473f;
+  --color-teal: #04473f;
+  --color-leaf: #34ad58;
+  --color-stone: #f2f6f3;
+  --color-ink: #10201c;
+  --color-muted: #52625c;
+  --color-line: #d7e0db;
+  --font-display: "Tenor Sans", "Optima", "Candara", "Segoe UI", sans-serif;
+  --font-sans: "Hanken Grotesk Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
 @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
@@ -62,29 +65,25 @@
   @media (min-width: 1024px) { body { font-size: 17px; } }
   h1, h2, h3, .font-display {
     font-family: var(--font-display);
-    font-optical-sizing: auto;
-    font-weight: 380;
-    letter-spacing: -0.01em;
+    font-weight: 400;
+    letter-spacing: 0;
+    text-wrap: balance;
+    color: var(--cp-teal);
   }
+  p { text-wrap: pretty; }
+  .text-white h1, .text-white h2, .text-white h3, .text-white .font-display { color: inherit; }
   ::selection { background: color-mix(in srgb, var(--p-accent, var(--cp-green)) 22%, transparent); }
+  html { scrollbar-color: var(--cp-teal) var(--stone); }
   :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 }
 
 @layer components {
-  .eyebrow {
-    font-family: var(--font-sans);
-    font-size: 12.5px;
-    font-weight: 600;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-  }
   .container-x { width: 100%; max-width: 1280px; margin-inline: auto; padding-inline: 20px; }
   @media (min-width: 768px) { .container-x { padding-inline: 32px; } }
   @media (min-width: 1280px) { .container-x { padding-inline: 40px; } }
   .section-y { padding-block: 64px; }
   @media (min-width: 1024px) { .section-y { padding-block: 96px; } }
-  .numeral { font-family: var(--font-display); font-variant-numeric: lining-nums; font-weight: 340; }
-  .hairline { height: 1px; background: currentColor; opacity: 0.18; }
+  .tnum { font-variant-numeric: tabular-nums lining-nums; }
   .reveal { opacity: 0; transform: translateY(12px); transition: opacity 900ms ease, transform 900ms cubic-bezier(.2,.8,.2,1); }
   .reveal.is-in { opacity: 1; transform: none; }
   .hero-zoom { animation: heroScale 12s ease-out forwards; }

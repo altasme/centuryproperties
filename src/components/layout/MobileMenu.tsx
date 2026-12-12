@@ -34,7 +34,7 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
       className="fixed inset-0 z-[55] flex flex-col bg-white text-ink motion-safe:animate-[fade_250ms_ease-out] lg:hidden">
       <div className="container-x flex h-[var(--header-h)] items-center justify-between">
         <Logo />
-        <button onClick={onClose} className="-mr-2 inline-flex h-12 items-center gap-2 rounded-full px-3 text-[15px] font-semibold">
+        <button onClick={onClose} className="-mr-2 inline-flex h-12 items-center gap-2 rounded-md px-3 text-[15px] font-semibold text-teal">
           <X className="h-6 w-6" aria-hidden="true" />{c.closeMenu}
         </button>
       </div>
@@ -42,8 +42,8 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
         <ul className="space-y-3">
           {getFlagships().map((p) => (
             <li key={p.slug}>
-              <Link to={`/projects/${p.slug}`} onClick={onClose} className="flex items-center gap-4 rounded-2xl p-2 hover:bg-stone">
-                <ResponsiveImage id={p.thumbMediaId} sizes="96px" label={false} className="h-20 w-24 shrink-0 rounded-xl" />
+              <Link to={`/projects/${p.slug}`} onClick={onClose} className="flex items-center gap-4 rounded-lg p-2 hover:bg-stone">
+                <ResponsiveImage id={p.thumbMediaId} sizes="96px" label={false} className="h-20 w-24 shrink-0 rounded-md" />
                 <span>
                   <span className="block font-display text-[24px] leading-tight">{p.name}</span>
                   <span className="text-[14px] text-muted">{p.locationShort}</span>
@@ -53,7 +53,7 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
             </li>
           ))}
         </ul>
-        <div className="hairline my-6" />
+        <div className="my-6 h-px bg-line" />
         <ul className="space-y-1 font-display text-[24px]">
           <li><Link to="/projects" onClick={onClose} className="block py-2">{c.allProjects}</Link></li>
           <li><Link to="/about" onClick={onClose} className="block py-2">{c.about}</Link></li>
@@ -63,7 +63,7 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
       <div className="container-x pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-2">
         <button
           onClick={(e) => { onClose(); openPrompt({ trigger: "cta_nav", projectSlug: pageContext.projectSlug, opener: e.currentTarget }); }}
-          className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-cp-green px-6 text-[16px] font-semibold text-white">
+          className="inline-flex min-h-12 w-full items-center justify-center rounded-md bg-cp-green px-6 text-[16px] font-semibold text-white">
           {c.cta}
         </button>
       </div>

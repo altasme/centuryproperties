@@ -6,10 +6,11 @@ export function Intro() {
   const h = getContent().home;
   return (
     <section className="section-y">
-      <Reveal className="container-x mx-auto max-w-3xl text-center">
-        <div className="mx-auto mb-8 h-px w-12 bg-brass-ink" aria-hidden="true" />
-        <p className="font-display text-[24px] leading-snug text-ink sm:text-[30px] lg:text-[34px]">{h.intro}</p>
-        <Link to="/about" className="mt-7 inline-block text-[15px] font-semibold text-cp-green underline-offset-4 hover:underline">{h.introLink}</Link>
+      <Reveal className="container-x grid gap-6 lg:grid-cols-12">
+        <p className="font-display text-[26px] leading-snug text-teal sm:text-[32px] lg:col-span-8 lg:text-[38px]">{h.intro}</p>
+        <div className="lg:col-span-4 lg:self-end lg:text-right">
+          <Link to="/about" className="inline-flex min-h-11 items-center text-[16px] font-semibold text-cp-green underline underline-offset-4 hover:text-cp-green-hover">{h.introLink}</Link>
+        </div>
       </Reveal>
     </section>
   );

@@ -8,7 +8,7 @@ export function FeatureBlock({ block, flip, id }: { block: { heading: string; bo
     <section id={id} className="section-y" aria-label={block.heading}>
       <div className="container-x grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
         <Reveal className={`lg:col-span-6 ${flip ? "lg:order-2" : ""}`}>
-          <ResponsiveImage id={block.mediaId} sizes="(min-width:1024px) 50vw, 100vw" className="aspect-[4/3] rounded-[20px]" />
+          <ResponsiveImage id={block.mediaId} sizes="(min-width:1024px) 50vw, 100vw" className="aspect-[4/3] rounded-lg" />
         </Reveal>
         <Reveal className="lg:col-span-6" delay={100}>
           <h2 className="text-[32px] leading-[1.1] lg:text-[44px]">{block.heading}</h2>

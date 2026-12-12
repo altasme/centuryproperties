@@ -72,7 +72,7 @@ export function InquiryPrompt() {
                 </div>
               ) : (
                 <>
-                  {project && <p className="eyebrow text-[color:var(--p-accent,var(--cp-green))]">{project.name}</p>}
+                  {project && <p className="text-[14.5px] font-semibold text-[color:var(--p-accent,var(--cp-green))]">{project.name}</p>}
                   <h2 id={titleId} className="mt-1.5 pr-8 font-display text-[26px] leading-[1.15] text-ink">{fill(variant.heading, vars)}</h2>
                   <p className="mt-3 text-[15.5px] leading-relaxed text-muted">{fill(variant.body, vars)}</p>
                   <div className="mt-5 min-h-[330px]">

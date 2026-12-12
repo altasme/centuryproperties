@@ -15,7 +15,7 @@ export function RegulatoryPanel({ project: p }: { project: PublicProject }) {
     <li className="text-[14px] leading-relaxed text-ink/80"><span className="font-semibold text-ink">{l.name}:</span> {l.text}</li>
   );
   return (
-    <section className="border-t border-black/8 bg-white py-10" aria-labelledby="reg-h">
+    <section className="border-t border-line bg-white py-10" aria-labelledby="reg-h">
       <div className="container-x">
         <div className="flex items-center justify-between gap-4">
           <h2 id="reg-h" className="font-sans text-[15px] font-semibold uppercase tracking-[0.12em] text-muted">{t.regulatoryHeading}</h2>

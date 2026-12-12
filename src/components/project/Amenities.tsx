@@ -23,8 +23,7 @@ export function Amenities({ project: p }: { project: PublicProject }) {
     <section id="amenities" className="section-y" aria-labelledby="amenities-h">
       <div className="container-x">
         <Reveal className="max-w-3xl">
-          <p className="eyebrow text-[color:var(--p-accent)]">{t.sectionNav.amenities}</p>
-          <h2 id="amenities-h" className="mt-3 text-[34px] leading-[1.1] lg:text-[48px]">{p.amenities.heading}</h2>
+          <h2 id="amenities-h" className="text-[34px] leading-[1.1] lg:text-[48px]">{p.amenities.heading}</h2>
           <p className="mt-4 text-[17px] leading-relaxed text-muted">{p.amenities.intro}</p>
           {(hasUpcoming || hasPlanned) && <p className="mt-3 text-[14.5px] text-muted">{hasUpcoming ? t.upcomingNote : t.plannedNote}</p>}
         </Reveal>
@@ -37,14 +36,14 @@ export function Amenities({ project: p }: { project: PublicProject }) {
             const plain = list.filter((a) => !a.mediaId);
             return (
               <div key={g.category}>
-                <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-black/10 pb-4">
+                <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-line pb-4">
                   <h3 className="text-[26px] lg:text-[30px]">{g.category}</h3>
                   {g.intro && <p className="text-[15px] text-muted">{g.intro}</p>}
                 </div>
                 {withImg.length > 0 && (
                   <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                     {withImg.map((a, i) => (
-                      <Reveal as="li" key={a.id} delay={i * 60} className="overflow-hidden rounded-[18px] bg-white ring-1 ring-black/8">
+                      <Reveal as="li" key={a.id} delay={i * 60} className="overflow-hidden rounded-lg bg-white ring-1 ring-line">
                         <ResponsiveImage id={a.mediaId} sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" className="aspect-[3/2]" label="top-left" />
                         <div className="p-5">
                           <div className="flex items-start justify-between gap-3">
@@ -75,7 +74,7 @@ export function Amenities({ project: p }: { project: PublicProject }) {
         {p.amenities.highlightMediaIds.length > 0 && (
           <div className={`mt-14 grid gap-5 ${p.amenities.highlightMediaIds.length > 1 ? "md:grid-cols-2" : ""}`}>
             {p.amenities.highlightMediaIds.map((id) => (
-              <Reveal key={id}><ResponsiveImage id={id} sizes="(min-width:768px) 50vw, 100vw" className={`rounded-[20px] ${p.amenities.highlightMediaIds.length > 1 ? "aspect-[4/3]" : "aspect-[16/9] lg:aspect-[21/9]"}`} /></Reveal>
+              <Reveal key={id}><ResponsiveImage id={id} sizes="(min-width:768px) 50vw, 100vw" className={`rounded-lg ${p.amenities.highlightMediaIds.length > 1 ? "aspect-[4/3]" : "aspect-[16/9] lg:aspect-[21/9]"}`} /></Reveal>
             ))}
           </div>
         )}

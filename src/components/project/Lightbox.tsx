@@ -56,8 +56,8 @@ export function Lightbox({ ids, index, onIndex, onClose, zoomable }: { ids: stri
           {!zoom && <MediaLabel category={m.category} />}
         </div>
         {many && <>
-          <button onClick={() => go(-1)} aria-label={t.lightbox.prev} className="absolute left-2 top-1/2 hidden h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 hover:bg-white/20 sm:inline-flex"><ChevronLeft className="h-6 w-6" aria-hidden="true" /></button>
-          <button onClick={() => go(1)} aria-label={t.lightbox.next} className="absolute right-2 top-1/2 hidden h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 hover:bg-white/20 sm:inline-flex"><ChevronRight className="h-6 w-6" aria-hidden="true" /></button>
+          <button onClick={() => go(-1)} aria-label={t.lightbox.prev} className="absolute left-2 top-1/2 hidden h-12 w-12 -translate-y-1/2 items-center justify-center rounded-md bg-white/10 hover:bg-white/20 sm:inline-flex"><ChevronLeft className="h-6 w-6" aria-hidden="true" /></button>
+          <button onClick={() => go(1)} aria-label={t.lightbox.next} className="absolute right-2 top-1/2 hidden h-12 w-12 -translate-y-1/2 items-center justify-center rounded-md bg-white/10 hover:bg-white/20 sm:inline-flex"><ChevronRight className="h-6 w-6" aria-hidden="true" /></button>
         </>}
       </div>
       <p className="mx-auto max-w-3xl px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-3 text-center text-[14.5px] leading-snug text-white/85">{m.caption ?? m.alt}</p>

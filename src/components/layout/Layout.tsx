@@ -5,6 +5,7 @@ import { InquiryPrompt } from "../inquiry/InquiryPrompt";
 import { Header } from "./Header";
 import { Footer } from "./Footer";
 import { SkipLinks } from "./SkipLinks";
+import { StickyCta } from "./StickyCta";
 
 function ScrollManager() {
   const { pathname, hash } = useLocation();
@@ -24,10 +25,11 @@ export function Layout() {
       <ScrollManager />
       <SkipLinks />
       <Header />
-      <main id="main" tabIndex={-1} className="outline-none">
+      <main id="main" tabIndex={-1} className="pt-[var(--header-h)] outline-none">
         <Outlet />
       </main>
       <Footer />
+      <StickyCta />
       <InquiryPrompt />
     </InquiryProvider>
   );

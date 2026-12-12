@@ -104,7 +104,7 @@ export function InquiryForm({ trigger, projectSlug, componentSlug, submitLabel, 
 
   const sending = status === "sending";
   const privacy = fill(c.privacyLine, { projectName: projectName ?? "your inquiry" });
-  const fieldCls = "mt-1.5 block w-full rounded-xl border border-[color:var(--line)] bg-white px-3.5 py-3 text-[16px] text-ink outline-none transition focus:border-[color:var(--focus)] focus:ring-2 focus:ring-[color:var(--focus)]/30 disabled:opacity-60";
+  const fieldCls = "mt-1.5 block w-full rounded-md border border-[color:var(--line)] bg-white px-3.5 py-3 text-[16px] text-ink outline-none transition focus:border-[color:var(--focus)] focus:ring-2 focus:ring-[color:var(--focus)]/30 disabled:opacity-60";
 
   return (
     <form onSubmit={submit} noValidate className="space-y-4">
@@ -115,7 +115,7 @@ export function InquiryForm({ trigger, projectSlug, componentSlug, submitLabel, 
             {[...flagships.map((p) => ({ v: p.slug, l: p.name })), { v: "", l: c.general.notSure }].map((o) => {
               const checked = (interest ?? "") === o.v;
               return (
-                <label key={o.v || "none"} className={`cursor-pointer rounded-full border px-4 py-2 text-sm transition ${checked ? "border-cp-green bg-cp-green text-white" : "border-[color:var(--line)] text-ink hover:border-cp-green"}`}>
+                <label key={o.v || "none"} className={`cursor-pointer rounded-md border px-4 py-2 text-sm transition ${checked ? "border-cp-green bg-cp-green text-white" : "border-[color:var(--line)] text-ink hover:border-cp-green"}`}>
                   <input type="radio" name={`${uid}-interest`} value={o.v} checked={checked} onChange={() => setInterest(o.v || null)} className="sr-only" disabled={sending} />
                   {o.l}
                 </label>
@@ -138,7 +138,7 @@ export function InquiryForm({ trigger, projectSlug, componentSlug, submitLabel, 
         <div className="mt-1.5 flex gap-2">
           <label htmlFor={`${uid}-country`} className="sr-only">{c.fields.country}</label>
           <select id={`${uid}-country`} value={values.country} onChange={(e) => set("country", e.target.value)} disabled={sending}
-            className="w-[7.5rem] shrink-0 rounded-xl border border-[color:var(--line)] bg-white px-2 py-3 text-[15px] text-ink outline-none focus:border-[color:var(--focus)] focus:ring-2 focus:ring-[color:var(--focus)]/30">
+            className="w-[7.5rem] shrink-0 rounded-md border border-[color:var(--line)] bg-white px-2 py-3 text-[15px] text-ink outline-none focus:border-[color:var(--focus)] focus:ring-2 focus:ring-[color:var(--focus)]/30">
             {countries.map((o) => <option key={o.code} value={o.code}>{o.label}</option>)}
           </select>
           <input id={`${uid}-mobile`} type="tel" inputMode="tel" autoComplete="tel-national" value={values.mobile}
@@ -164,11 +164,11 @@ export function InquiryForm({ trigger, projectSlug, componentSlug, submitLabel, 
       <Turnstile onToken={setToken} />
 
       {(status === "error" || status === "rate") && (
-        <p role="alert" className="rounded-lg bg-[#FDF2F2] px-3 py-2 text-sm text-[#9B1C1C]">{status === "rate" ? c.rateLimited : c.error}</p>
+        <p role="alert" className="rounded-md bg-[#FDF2F2] px-3 py-2 text-sm text-[#9B1C1C]">{status === "rate" ? c.rateLimited : c.error}</p>
       )}
 
       <button type="submit" disabled={sending}
-        className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-cp-green px-6 text-[16px] font-semibold text-white transition hover:bg-cp-green-deep focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[color:var(--focus)] focus-visible:ring-offset-2 disabled:cursor-wait disabled:opacity-80">
+        className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-md bg-cp-green px-6 text-[16px] font-semibold text-white transition hover:bg-cp-green-hover focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[color:var(--focus)] focus-visible:ring-offset-2 disabled:cursor-wait disabled:opacity-80">
         {sending ? (<><Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />{c.sending}</>) : submitLabel}
       </button>
 

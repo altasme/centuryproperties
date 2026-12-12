@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ChevronDown } from "lucide-react";
+import { Bath, BedDouble, CarFront, ChevronDown, Ruler } from "lucide-react";
 import type { PublicComponent, PublicProject } from "../../content/getContent";
 import { getContent } from "../../content/getContent";
 import { useInquiry } from "../../lib/inquiry/InquiryContext";
@@ -25,7 +25,7 @@ function Rooms({ rooms }: { rooms: Record<string, string[]> }) {
   const t = getContent().project;
   const [open, setOpen] = useState(false);
   return (
-    <div className="mt-5 border-t border-black/10 pt-4">
+    <div className="mt-5 border-t border-line pt-4">
       <button onClick={() => setOpen((o) => !o)} aria-expanded={open} className="flex min-h-11 w-full items-center justify-between text-left text-[15px] font-semibold text-ink lg:pointer-events-none">
         {t.roomsHeading}
         <ChevronDown className={`h-5 w-5 transition lg:hidden ${open ? "rotate-180" : ""}`} aria-hidden="true" />
@@ -33,7 +33,7 @@ function Rooms({ rooms }: { rooms: Record<string, string[]> }) {
       <div className={`${open ? "grid" : "hidden"} gap-5 pt-2 sm:grid-cols-2 lg:grid`}>
         {Object.entries(rooms).map(([floor, list]) => (
           <div key={floor}>
-            <p className="eyebrow text-[color:var(--p-accent)] !text-[11.5px]">{floor}</p>
+            <p className="text-[15px] font-semibold text-ink">{floor}</p>
             <ul className="mt-2 space-y-1 text-[14.5px] text-muted">{list.map((r) => <li key={r}>{r}</li>)}</ul>
           </div>
         ))}
@@ -47,7 +47,7 @@ export function ComponentCard({ project, c, wide, anchorId }: { project: PublicP
   const { openPrompt } = useInquiry();
   const rows = specRowsFor(c);
   return (
-    <article id={anchorId} className={`relative flex h-full flex-col overflow-hidden rounded-[20px] bg-white ring-1 ring-black/8 ${wide ? "lg:grid lg:grid-cols-2" : ""}`}>
+    <article id={anchorId} className={`relative flex h-full flex-col overflow-hidden rounded-lg bg-white ring-1 ring-line ${wide ? "lg:grid lg:grid-cols-2" : ""}`}>
       {c.unverified && <p className="absolute left-0 right-0 top-0 z-[2] bg-[#7A4A06] px-3 py-1 text-center text-[12px] font-semibold text-white">{t.previewBanner}</p>}
       {c.coverMediaId
         ? <ResponsiveImage id={c.coverMediaId} sizes={wide ? "(min-width:1024px) 50vw, 100vw" : "(min-width:1024px) 33vw, 100vw"} className={wide ? "aspect-[4/3] lg:aspect-auto lg:min-h-[420px]" : "aspect-[4/3]"} label="top-left" />
@@ -58,7 +58,15 @@ export function ComponentCard({ project, c, wide, anchorId }: { project: PublicP
           {c.status && <Chip tone="accent">{c.status}</Chip>}
         </div>
         <h3 className="mt-4 text-[28px] leading-tight text-ink">{c.name}</h3>
-        {c.unitCountText && <p className="mt-1 font-display text-[18px] italic text-[color:var(--p-deep)]">{c.unitCountText}</p>}
+        {c.unitCountText && <p className="mt-1 text-[16px] font-semibold text-[color:var(--p-deep)]">{c.unitCountText}</p>}
+        {(c.bedrooms != null || c.baths != null || c.carports != null || c.floorAreaSqm != null) && (
+          <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-[15px] font-semibold text-ink">
+            {c.bedrooms != null && <li className="inline-flex items-center gap-1.5"><BedDouble className="h-[18px] w-[18px] text-[color:var(--p-accent)]" aria-hidden="true" />{c.bedrooms} <span className="font-normal text-muted">{t.specLabels.bedrooms}</span></li>}
+            {c.baths != null && <li className="inline-flex items-center gap-1.5"><Bath className="h-[18px] w-[18px] text-[color:var(--p-accent)]" aria-hidden="true" />{c.baths} <span className="font-normal text-muted">{t.specLabels.baths}</span></li>}
+            {c.carports != null && <li className="inline-flex items-center gap-1.5"><CarFront className="h-[18px] w-[18px] text-[color:var(--p-accent)]" aria-hidden="true" />{c.carports} <span className="font-normal text-muted">{t.specLabels.carports}</span></li>}
+            {c.floorAreaSqm != null && <li className="inline-flex items-center gap-1.5"><Ruler className="h-[18px] w-[18px] text-[color:var(--p-accent)]" aria-hidden="true" />{sqm(c.floorAreaSqm)}</li>}
+          </ul>
+        )}
         <p className="mt-3 text-[15.5px] leading-relaxed text-muted">{c.description}</p>
         {c.unitTypes && (
           <div className="mt-4">
@@ -67,7 +75,7 @@ export function ComponentCard({ project, c, wide, anchorId }: { project: PublicP
           </div>
         )}
         {rows.length > 0 && (
-          <dl className="mt-5 divide-y divide-black/8 border-y border-black/8 text-[15px]">
+          <dl className="mt-5 divide-y divide-line border-y border-line text-[15px]">
             {rows.map((r) => (
               <div key={r.label} className="flex justify-between gap-4 py-2.5">
                 <dt className="text-muted">{r.label}</dt>
@@ -84,7 +92,7 @@ export function ComponentCard({ project, c, wide, anchorId }: { project: PublicP
         {c.rooms && <Rooms rooms={c.rooms} />}
         <div className="mt-auto pt-6">
           <button onClick={(e) => openPrompt({ trigger: "cta_component", projectSlug: project.slug, componentSlug: c.slug, opener: e.currentTarget })}
-            className="inline-flex min-h-11 items-center text-[15px] font-semibold text-[color:var(--p-accent)] underline-offset-4 hover:underline">
+            className="inline-flex min-h-12 items-center rounded-md border-2 border-cp-green px-5 text-[15px] font-semibold text-cp-green transition-colors hover:bg-cp-green hover:text-white">
             {t.askAbout} {c.name}
           </button>
         </div>
@@ -105,10 +113,10 @@ function CompareTable({ items }: { items: PublicComponent[] }) {
     { label: L.extras, get: (c) => c.features.join("; ") },
   ];
   return (
-    <div className="mt-8 overflow-x-auto rounded-[18px] bg-white ring-1 ring-black/8">
+    <div className="mt-8 overflow-x-auto rounded-lg bg-white ring-1 ring-line">
       <table className="w-full min-w-[640px] text-left text-[15px]">
         <thead>
-          <tr className="border-b border-black/10">
+          <tr className="border-b border-line">
             <td className="p-4" />
             {items.map((c) => <th key={c.id} scope="col" className="p-4 font-display text-[21px] font-normal text-ink">{c.name}</th>)}
           </tr>
@@ -149,11 +157,10 @@ export function Homes({ project: p }: { project: PublicProject }) {
   const many = tabs.length > 1;
 
   return (
-    <section id="homes" className="section-y bg-[color:var(--p-tint)]" aria-labelledby="homes-h">
+    <section id="homes" className="section-y bg-stone" aria-labelledby="homes-h">
       <div className="container-x">
         <Reveal className="max-w-3xl">
-          <p className="eyebrow text-[color:var(--p-accent)]">{t.sectionNav.homes}</p>
-          <h2 id="homes-h" className="mt-3 text-[34px] leading-[1.1] lg:text-[48px]">{p.homes.heading}</h2>
+          <h2 id="homes-h" className="text-[34px] leading-[1.1] lg:text-[48px]">{p.homes.heading}</h2>
           <p className="mt-4 text-[17px] leading-relaxed text-muted">{p.homes.intro}</p>
         </Reveal>
 
@@ -169,7 +176,7 @@ export function Homes({ project: p }: { project: PublicProject }) {
             {tabs.map((tab) => (
               <button key={tab.key} id={`tab-${tab.key}`} role="tab" aria-selected={active === tab.key} aria-controls={`panel-${tab.key}`} tabIndex={active === tab.key ? 0 : -1}
                 onClick={() => setActive(tab.key)}
-                className={`min-h-12 whitespace-nowrap rounded-full px-5 text-[15px] font-semibold transition ${active === tab.key ? "bg-[color:var(--p-deep)] text-white" : "bg-white text-ink ring-1 ring-black/10 hover:ring-[color:var(--p-accent)]"}`}>
+                className={`min-h-12 whitespace-nowrap rounded-md px-5 text-[15px] font-semibold transition ${active === tab.key ? "bg-[color:var(--p-deep)] text-white" : "bg-white text-ink ring-1 ring-black/10 hover:ring-[color:var(--p-accent)]"}`}>
                 {tab.label}
               </button>
             ))}
@@ -189,7 +196,7 @@ export function Homes({ project: p }: { project: PublicProject }) {
             {p.homes.compare && tab.items.length > 1 && (
               <div className="mt-8">
                 <button onClick={() => setCompare((v) => !v)} aria-expanded={compare}
-                  className="inline-flex min-h-12 items-center gap-2 rounded-full bg-white px-5 text-[15px] font-semibold text-ink ring-1 ring-black/10 transition hover:ring-[color:var(--p-accent)]">
+                  className="inline-flex min-h-12 items-center gap-2 rounded-md bg-white px-5 text-[15px] font-semibold text-ink ring-1 ring-black/10 transition hover:ring-[color:var(--p-accent)]">
                   {compare ? t.compareHide : t.compareShow}<ChevronDown className={`h-4 w-4 transition ${compare ? "rotate-180" : ""}`} aria-hidden="true" />
                 </button>
                 {compare && <CompareTable items={tab.items} />}

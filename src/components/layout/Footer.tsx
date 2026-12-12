@@ -6,45 +6,51 @@ import { ContactRows } from "./ContactRows";
 export function ComplianceBlock() {
   const f = getContent().footer;
   return (
-    <div className="space-y-3 text-[14px] leading-relaxed text-white/75">
+    <div className="space-y-3 text-[14px] leading-relaxed text-white/80">
       <p>{f.operatedBy}</p>
       <p>{f.reference}</p>
     </div>
   );
 }
 
+const LINK = "text-white/90 hover:text-white hover:underline underline-offset-4";
+
 export function Footer() {
   const c = getContent();
   const year = String(new Date().getFullYear());
   return (
-    <footer className="bg-cp-green-deep text-white">
-      <div className="container-x grid gap-12 py-16 lg:grid-cols-12 lg:py-20">
-        <div className="lg:col-span-5">
-          <Logo light />
-          <p className="mt-5 max-w-sm text-[15px] leading-relaxed text-white/80">{c.brand.descriptor}</p>
+    <footer className="bg-teal text-white">
+      <div className="container-x grid gap-12 py-14 lg:grid-cols-12 lg:py-16">
+        <div className="lg:col-span-4">
+          <Logo plate />
+          <p className="mt-5 max-w-sm text-[15px] leading-relaxed text-white/85">{c.brand.descriptor}</p>
           <ContactRows light />
         </div>
-        <nav aria-label="Footer" className="grid grid-cols-2 gap-8 text-[15px] lg:col-span-4">
-          <ul className="space-y-3">
-            {getFlagships().map((p) => <li key={p.slug}><Link className="text-white/85 hover:text-white hover:underline" to={`/projects/${p.slug}`}>{p.name}</Link></li>)}
-            <li><Link className="text-white/85 hover:text-white hover:underline" to="/projects">{c.nav.allProjects}</Link></li>
-          </ul>
-          <ul className="space-y-3">
-            <li><Link className="text-white/85 hover:text-white hover:underline" to="/about">{c.nav.about}</Link></li>
-            <li><Link className="text-white/85 hover:text-white hover:underline" to="/contact">{c.nav.contact}</Link></li>
-            <li><Link className="text-white/85 hover:text-white hover:underline" to="/privacy">{c.footer.privacy}</Link></li>
-            <li><Link className="text-white/85 hover:text-white hover:underline" to="/terms">{c.footer.terms}</Link></li>
-          </ul>
+        <nav aria-label="Footer" className="grid grid-cols-2 gap-8 text-[15px] lg:col-span-3 lg:col-start-6">
+          <div>
+            <h2 className="mb-4 font-sans text-[14px] font-semibold text-leaf">Developments</h2>
+            <ul className="space-y-3">
+              {getFlagships().map((p) => <li key={p.slug}><Link className={LINK} to={`/projects/${p.slug}`}>{p.name}</Link></li>)}
+              <li><Link className={LINK} to="/projects">{c.nav.allProjects}</Link></li>
+            </ul>
+          </div>
+          <div>
+            <h2 className="mb-4 font-sans text-[14px] font-semibold text-leaf">Company</h2>
+            <ul className="space-y-3">
+              <li><Link className={LINK} to="/about">{c.nav.about}</Link></li>
+              <li><Link className={LINK} to="/contact">{c.nav.contact}</Link></li>
+              <li><Link className={LINK} to="/privacy">{c.footer.privacy}</Link></li>
+              <li><Link className={LINK} to="/terms">{c.footer.terms}</Link></li>
+            </ul>
+          </div>
         </nav>
-        <div className="lg:col-span-3">
-          <div className="mb-5 h-px w-12 bg-brass" aria-hidden="true" />
+        <div className="lg:col-span-4">
           <ComplianceBlock />
         </div>
       </div>
-      <div className="border-t border-white/10">
-        <div className="container-x flex flex-col gap-2 py-6 text-[14px] text-white/70 sm:flex-row sm:items-center sm:justify-between">
+      <div className="border-t border-white/15">
+        <div className="container-x py-6 text-[14px] text-white/80">
           <p>{c.footer.copyright.replace("{year}", year)}</p>
-          <p className="flex gap-5"><Link to="/privacy" className="hover:text-white">{c.footer.privacy}</Link><Link to="/terms" className="hover:text-white">{c.footer.terms}</Link></p>
         </div>
       </div>
     </footer>

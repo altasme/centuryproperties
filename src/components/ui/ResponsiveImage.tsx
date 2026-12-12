@@ -36,7 +36,7 @@ export function MediaLabel({ category, position = "bottom-left", posClass }: { c
   if (!text) return null;
   const pos = posClass ?? { "top-left": "left-3 top-3", "bottom-left": "left-3 bottom-3", "bottom-right": "right-3 bottom-3" }[position];
   return (
-    <span className={`pointer-events-none absolute ${pos} z-[1] rounded-full bg-black/45 px-2.5 py-1 text-[11.5px] font-medium tracking-wide text-white backdrop-blur-sm`}>
+    <span className={`pointer-events-none absolute ${pos} z-[1] rounded bg-black/60 px-2 py-1 text-[11.5px] font-medium text-white`}>
       {text}
     </span>
   );
