@@ -937,15 +937,96 @@
     "id": "azn-townvillas",
     "project": "azure-north",
     "category": "exterior_render",
-    "alt": "A row of white three and four-storey Azure North townvillas with a tree in the foreground, under a blue sky",
+    "alt": "The Azure North Townvillas, a row of white three and four-storey homes with palms along the street",
     "caption": null,
-    "source": "still from the developer Townvillas reel (AZN Townvillas.webm, 2026), cropped above the caption bar",
-    "width": 1080,
-    "height": 1130,
+    "source": "century-properties.com/residences/azure-north (Townvillas render)",
+    "width": 1600,
+    "height": 900,
     "widths": [
       480,
       768,
-      1080
+      1200,
+      1600
+    ]
+  },
+  {
+    "id": "azn-mykonos-official",
+    "project": "azure-north",
+    "category": "exterior_render",
+    "alt": "Mykonos Tower, a 12-storey mid-rise with blue balconies, seen from the street",
+    "caption": null,
+    "source": "century-properties.com/residences/azure-north (Mykonos render)",
+    "width": 1920,
+    "height": 1280,
+    "widths": [
+      480,
+      768,
+      1200,
+      1920
+    ]
+  },
+  {
+    "id": "azn-estate-photo",
+    "project": "azure-north",
+    "category": "actual_photo",
+    "alt": "The Azure North towers with Mount Arayat behind them",
+    "caption": null,
+    "source": "century-properties.com/residences/azure-north (estate banner)",
+    "width": 1920,
+    "height": 1440,
+    "widths": [
+      480,
+      768,
+      1200,
+      1920
+    ]
+  },
+  {
+    "id": "azn-aerial-towers",
+    "project": "azure-north",
+    "category": "actual_photo",
+    "alt": "The three Azure North towers rising above the beach lagoon",
+    "caption": null,
+    "source": "century-properties.com/residences/azure-north (masterplan aerial)",
+    "width": 1920,
+    "height": 1280,
+    "widths": [
+      480,
+      768,
+      1200,
+      1920
+    ]
+  },
+  {
+    "id": "azn-balcony-pavilion",
+    "project": "azure-north",
+    "category": "actual_photo",
+    "alt": "A garden pavilion between two Azure North towers with rows of balconies",
+    "caption": null,
+    "source": "century-properties.com/residences/azure-north (gallery)",
+    "width": 1600,
+    "height": 899,
+    "widths": [
+      480,
+      768,
+      1200,
+      1600
+    ]
+  },
+  {
+    "id": "azn-aerial-wide",
+    "project": "azure-north",
+    "category": "actual_photo",
+    "alt": "Aerial view of an Azure North tower and the estate below",
+    "caption": null,
+    "source": "century-properties.com/residences/azure-north (thumbnail)",
+    "width": 1600,
+    "height": 898,
+    "widths": [
+      480,
+      768,
+      1200,
+      1600
     ]
   }
 ]
