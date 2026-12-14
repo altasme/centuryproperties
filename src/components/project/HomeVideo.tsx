@@ -16,7 +16,7 @@ export function HomeVideo({ video }: { video: NonNullable<HomesTab["video"]> }) 
         ) : (
           <button onClick={() => setOn(true)} aria-label={`${t.play}: ${video.title}`} className="group absolute inset-0 block h-full w-full text-left">
             {video.posterMediaId
-              ? <ResponsiveImage id={video.posterMediaId} sizes="320px" label={false} className="absolute inset-0" />
+              ? <ResponsiveImage id={video.posterMediaId} sizes="320px" className="absolute inset-0" />
               : <img src={video.poster ?? ""} alt="" width="540" height="960" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />}
             <span className="absolute inset-0 bg-black/25 transition-colors group-hover:bg-black/15" aria-hidden="true" />
             <span className="absolute left-1/2 top-1/2 inline-flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white text-cp-green shadow-[0_6px_24px_rgba(0,0,0,0.35)]">

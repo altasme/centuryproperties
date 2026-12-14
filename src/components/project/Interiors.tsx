@@ -17,7 +17,7 @@ export function Interiors({ project: p }: { project: PublicProject }) {
           {i.mediaIds.map((id, k) => (
             <Reveal as="li" key={id} delay={k * 60} className="w-[82%] shrink-0 snap-start md:w-auto">
               <figure>
-                <ResponsiveImage id={id} sizes="(min-width:768px) 33vw, 82vw" className="aspect-[4/3] rounded-[16px]" label="top-left" />
+                <ResponsiveImage id={id} sizes="(min-width:768px) 33vw, 82vw" className="aspect-[4/3] rounded-[16px]" />
                 <figcaption className="mt-3 text-[14px] leading-snug text-muted">{getMedia(id)?.caption}</figcaption>
               </figure>
             </Reveal>

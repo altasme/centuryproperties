@@ -119,7 +119,7 @@ Excluded on purpose (see `docs/source-notes.md` §2): images marked "Image creat
 
 - Videos: `public/video/*.mp4` (compressed from the client zip), `HomeVideo` component, `tab.video` in the seed. The Worker serves `video/` with byte ranges (needed by Safari). See HANDOVER section 5 for the client questions.
 
-- Render labels removed on the user's instruction (2026-12-14), overriding CLAUDE.md §6.4 and §12.4. Do not re-add without asking. Home hero copy was made more readable (stronger scrim, larger support text).
+- All image labels ("Artist's perspective" and "Actual photo") removed, along with `MediaLabel`, on the user's instruction (2026-12-14), overriding CLAUDE.md §6.4 and §12.4. Do not re-add without asking. Home hero copy was made more readable (stronger scrim, larger support text).
 
 - The "Preview only" banner was removed on the user's instruction (2026-12-14). Preview deploys show unverified homes with no banner, so keep the workers.dev site noindex and private.
 

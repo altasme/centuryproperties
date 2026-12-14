@@ -11,7 +11,7 @@ export function VisitBand({ project: p }: { project: PublicProject }) {
   const vars = { projectName: p.name };
   return (
     <section id="visit" className="relative overflow-hidden bg-[color:var(--p-deep)] text-white" aria-labelledby="visit-h">
-      <ResponsiveImage id={p.visit.mediaId} sizes="100vw" label={false} className="absolute inset-0 opacity-30" />
+      <ResponsiveImage id={p.visit.mediaId} sizes="100vw" className="absolute inset-0 opacity-30" />
       <div className="absolute inset-0 bg-[color:var(--p-deep)]/80" aria-hidden="true" />
       <Reveal className="container-x section-y relative grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-5">

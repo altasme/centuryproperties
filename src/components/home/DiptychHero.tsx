@@ -34,7 +34,7 @@ export function DiptychHero() {
             className="group relative block h-[46vh] min-h-[320px] overflow-hidden rounded-2xl lg:h-full lg:rounded-none lg:transition-[flex-basis] lg:duration-[600ms] lg:ease-[cubic-bezier(.2,.8,.2,1)] motion-reduce:!basis-1/2"
             style={{ flexBasis: basis(i as 0 | 1) }}
           >
-            <ResponsiveImage id={p.heroMediaId} priority sizes="(min-width:1024px) 60vw, 100vw" label labelClass={i === 0 ? "right-3 top-3 lg:top-auto lg:bottom-4 lg:right-4" : "right-3 top-3 lg:right-auto lg:top-auto lg:bottom-4 lg:left-4"}
+            <ResponsiveImage id={p.heroMediaId} priority sizes="(min-width:1024px) 60vw, 100vw"
               className="absolute inset-0" imgClassName="transition-transform duration-[1200ms] group-hover:scale-[1.03]" />
             <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/15" aria-hidden="true" />
             <div className={`absolute inset-x-0 bottom-0 p-6 sm:p-8 lg:p-12 ${i === 1 ? "lg:text-right" : ""}`}>

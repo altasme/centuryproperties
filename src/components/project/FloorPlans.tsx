@@ -55,7 +55,7 @@ export function FloorPlans({ project: p }: { project: PublicProject }) {
                   <li key={f.mediaId} className="rounded-lg bg-white p-4 ring-1 ring-line">
                     <button onClick={() => { setZoom({ ids: plans.map((x) => x.mediaId), i }); track("floorplan_view", { project: p.slug, component: f.c.slug }); }}
                       className="group relative block w-full" aria-label={`${f.c.name}, ${f.label}`}>
-                      <ResponsiveImage id={f.mediaId} sizes="(min-width:1024px) 30vw, 100vw" fit="contain" label={false} className="aspect-[4/5] bg-white" />
+                      <ResponsiveImage id={f.mediaId} sizes="(min-width:1024px) 30vw, 100vw" fit="contain" className="aspect-[4/5] bg-white" />
                       <span className="absolute bottom-2 right-2 inline-flex h-10 w-10 items-center justify-center rounded-md bg-white text-ink shadow ring-1 ring-black/10 transition group-hover:scale-105"><ZoomIn className="h-5 w-5" aria-hidden="true" /></span>
                     </button>
                     <p className="mt-3 text-[15px] font-semibold text-ink">{f.c.name}, {f.label}</p>

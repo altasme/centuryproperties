@@ -14,7 +14,7 @@ export function LifestylePillars({ project: p }: { project: PublicProject }) {
         <ul className="mt-10 grid grid-cols-2 gap-x-4 gap-y-10 lg:grid-cols-4 lg:gap-6">
           {p.pillars.map((pl, i) => (
             <Reveal as="li" key={pl.key} delay={i * 80} className="flex flex-col">
-              <ResponsiveImage id={pl.mediaId} sizes="(min-width:1024px) 25vw, 50vw" className="aspect-[3/4] rounded-[16px]" label="top-left" />
+              <ResponsiveImage id={pl.mediaId} sizes="(min-width:1024px) 25vw, 50vw" className="aspect-[3/4] rounded-[16px]" />
               <div className="mt-4 flex items-center gap-2">
                 <p className="font-display text-[28px] uppercase tracking-[0.04em] lg:text-[34px]">{pl.title}</p>
               </div>

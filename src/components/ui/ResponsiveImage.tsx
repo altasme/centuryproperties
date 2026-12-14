@@ -1,4 +1,4 @@
-// Responsive image. Only actual photos carry a label; the render label was removed at the client's request.
+// Responsive image. Image labels (artist's render, actual photo) were removed at the client's request.
 import type { CSSProperties } from "react";
 import { getContent, getMedia } from "../../content/getContent";
 import type { MediaCategory } from "../../content/types";
@@ -12,11 +12,9 @@ interface Props {
   className?: string;
   imgClassName?: string;
   priority?: boolean;
-  label?: boolean | "top-left" | "bottom-left" | "bottom-right";
   fit?: "cover" | "contain";
   style?: CSSProperties;
   altOverride?: string;
-  labelClass?: string;
 }
 
 export function srcSet(id: string): string {
@@ -30,19 +28,7 @@ export function src(id: string, max = 1200): string {
   return `/images/${id}-${w}.webp`;
 }
 
-export function MediaLabel({ category, position = "bottom-left", posClass }: { category: MediaCategory; position?: "top-left" | "bottom-left" | "bottom-right"; posClass?: string }) {
-  const t = getContent().project;
-  const text = category === "actual_photo" ? t.photoLabel : null;
-  if (!text) return null;
-  const pos = posClass ?? { "top-left": "left-3 top-3", "bottom-left": "left-3 bottom-3", "bottom-right": "right-3 bottom-3" }[position];
-  return (
-    <span className={`pointer-events-none absolute ${pos} z-[1] rounded bg-black/60 px-2 py-1 text-[11.5px] font-medium text-white`}>
-      {text}
-    </span>
-  );
-}
-
-export function ResponsiveImage({ id, sizes = "100vw", className = "", imgClassName = "", priority, label = true, fit = "cover", style, altOverride, labelClass }: Props) {
+export function ResponsiveImage({ id, sizes = "100vw", className = "", imgClassName = "", priority, fit = "cover", style, altOverride }: Props) {
   const m = getMedia(id);
   if (!m || !id) return null;
   return (
@@ -59,7 +45,6 @@ export function ResponsiveImage({ id, sizes = "100vw", className = "", imgClassN
         {...(priority ? { fetchpriority: "high" } : {})}
         className={`h-full w-full ${fit === "cover" ? "object-cover" : "object-contain"} ${imgClassName}`}
       />
-      {label && <MediaLabel category={m.category} position={label === true ? "bottom-left" : label} posClass={labelClass} />}
     </div>
   );
 }

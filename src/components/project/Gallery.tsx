@@ -42,7 +42,7 @@ export function Gallery({ project: p }: { project: PublicProject }) {
               <li key={id} className="mb-3 break-inside-avoid lg:mb-4">
                 <button onClick={() => { setOpen(list.indexOf(id)); track("gallery_open", { project: p.slug, category: m.category }); }}
                   className="group block w-full overflow-hidden rounded-[14px] focus-visible:ring-[3px] focus-visible:ring-[color:var(--focus)]" aria-label={m.alt}>
-                  <ResponsiveImage id={id} sizes="(min-width:1024px) 33vw, 50vw" style={{ aspectRatio: `${m.width} / ${m.height}` }} imgClassName="transition-transform duration-700 group-hover:scale-[1.03]" label="top-left" />
+                  <ResponsiveImage id={id} sizes="(min-width:1024px) 33vw, 50vw" style={{ aspectRatio: `${m.width} / ${m.height}` }} imgClassName="transition-transform duration-700 group-hover:scale-[1.03]" />
                 </button>
               </li>
             );

@@ -43,7 +43,7 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
           {getFlagships().map((p) => (
             <li key={p.slug}>
               <Link to={`/projects/${p.slug}`} onClick={onClose} className="flex items-center gap-4 rounded-lg p-2 hover:bg-stone">
-                <ResponsiveImage id={p.thumbMediaId} sizes="96px" label={false} className="h-20 w-24 shrink-0 rounded-md" />
+                <ResponsiveImage id={p.thumbMediaId} sizes="96px" className="h-20 w-24 shrink-0 rounded-md" />
                 <span>
                   <span className="block font-display text-[24px] leading-tight">{p.name}</span>
                   <span className="text-[14px] text-muted">{p.locationShort}</span>

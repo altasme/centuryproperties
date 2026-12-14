@@ -19,7 +19,7 @@ export default function Projects() {
           {list.map((p, i) => (
             <Reveal as="li" key={p.slug} delay={i * 100}>
               <Link to={`/projects/${p.slug}`} data-theme={p.theme} className="group block overflow-hidden rounded-lg bg-stone ring-1 ring-line">
-                <ResponsiveImage id={p.heroMediaId} sizes="(min-width:1024px) 50vw, 100vw" className="aspect-[16/10]" imgClassName="transition-transform duration-[1200ms] group-hover:scale-[1.02]" label="top-left" />
+                <ResponsiveImage id={p.heroMediaId} sizes="(min-width:1024px) 50vw, 100vw" className="aspect-[16/10]" imgClassName="transition-transform duration-[1200ms] group-hover:scale-[1.02]" />
                 <div className="p-7 lg:p-9">
                   <h2 className="text-[36px] leading-none lg:text-[44px]">{p.name}</h2>
                   <p className="mt-2 text-[15px] font-semibold text-[color:var(--p-accent)]">{p.locationShort}</p>

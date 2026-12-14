@@ -15,7 +15,7 @@ export function AlsoFromCentury({ current }: { current: string }) {
         <h2 id="also-h" className="text-[15px] font-semibold text-teal">{t.project.alsoHeading}</h2>
         <Reveal>
           <Link to={`/projects/${other.slug}`} className="group relative mt-6 block overflow-hidden rounded-lg">
-            <ResponsiveImage id={other.heroMediaId} sizes="(min-width:1280px) 1200px, 100vw" className="aspect-[4/5] sm:aspect-[16/9] lg:aspect-[21/9]" imgClassName="transition-transform duration-[1200ms] group-hover:scale-[1.03]" label="top-left" />
+            <ResponsiveImage id={other.heroMediaId} sizes="(min-width:1280px) 1200px, 100vw" className="aspect-[4/5] sm:aspect-[16/9] lg:aspect-[21/9]" imgClassName="transition-transform duration-[1200ms] group-hover:scale-[1.03]" />
             <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/50 to-black/5" aria-hidden="true" />
             <div className="absolute inset-x-0 bottom-0 p-6 text-white sm:p-10">
               <p className="text-[15px] text-white [text-shadow:0_1px_8px_rgba(0,0,0,0.55)]">{other.locationShort}</p>

@@ -501,7 +501,6 @@ export const content: SiteContent = {
     floorPlanPlaceholder: "Current floor plans are shared by our specialists, as layouts are updated per release.",
     floorPlanDisclaimer: "Typical floor plan for reference only. Actual layout, dimensions, and availability are confirmed through the current Century inventory and official offer documents.",
     masterplanDisclaimer: "Illustrative masterplan, subject to change.",
-    photoLabel: "Actual photo",
     statusChips: { available: "Available", upcoming: "Upcoming", phase_dependent: "Planned" },
     upcomingNote: "An upcoming amenity, per the developer.",
     plannedNote: "Planned amenities. Availability is confirmed with each phase.",

@@ -16,8 +16,8 @@ export default function About() {
           <div className="mt-6 space-y-5 text-[17px] leading-relaxed text-ink/80">{a.intro.map((p) => <p key={p.slice(0, 20)}>{p}</p>)}</div>
         </div>
         <div className="grid grid-cols-2 gap-4 lg:col-span-6">
-          {x && <ResponsiveImage id={x.thumbMediaId} sizes="25vw" className="aspect-[3/4] rounded-lg" label="top-left" />}
-          {y && <ResponsiveImage id={y.thumbMediaId} sizes="25vw" className="mt-12 aspect-[3/4] rounded-lg" label="top-left" />}
+          {x && <ResponsiveImage id={x.thumbMediaId} sizes="25vw" className="aspect-[3/4] rounded-lg" />}
+          {y && <ResponsiveImage id={y.thumbMediaId} sizes="25vw" className="mt-12 aspect-[3/4] rounded-lg" />}
         </div>
       </section>
       <section className="bg-stone section-y" aria-labelledby="steps-h">

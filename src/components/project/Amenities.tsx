@@ -44,7 +44,7 @@ export function Amenities({ project: p }: { project: PublicProject }) {
                   <ul className={`mt-6 grid gap-5 sm:grid-cols-2 ${withImg.length % 3 === 0 ? "lg:grid-cols-3" : "lg:grid-cols-2"}`}>
                     {withImg.map((a, i) => (
                       <Reveal as="li" key={a.id} delay={i * 60} className="overflow-hidden rounded-lg bg-white ring-1 ring-line">
-                        <ResponsiveImage id={a.mediaId} sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" className="aspect-[3/2]" label="top-left" />
+                        <ResponsiveImage id={a.mediaId} sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" className="aspect-[3/2]" />
                         <div className="p-5">
                           <div className="flex items-start justify-between gap-3">
                             <p className="font-display text-[21px] leading-tight text-ink">{a.name}</p>

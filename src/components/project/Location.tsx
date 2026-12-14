@@ -21,7 +21,7 @@ export function Location({ project: p }: { project: PublicProject }) {
             {t.openMaps}<ExternalLink className="h-4 w-4" aria-hidden="true" />
           </a>
           {l.mapMediaId
-            ? <ResponsiveImage id={l.mapMediaId} sizes="(min-width:1024px) 40vw, 100vw" fit="contain" className="mt-8 aspect-square rounded-lg bg-white ring-1 ring-line" label={false} />
+            ? <ResponsiveImage id={l.mapMediaId} sizes="(min-width:1024px) 40vw, 100vw" fit="contain" className="mt-8 aspect-square rounded-lg bg-white ring-1 ring-line" />
             : <Placeholder id="PH-06" />}
         </Reveal>
         <Reveal className="lg:col-span-7" delay={100}>

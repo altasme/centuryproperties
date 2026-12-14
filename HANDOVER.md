@@ -43,7 +43,7 @@
 
 - Videos (supplied 2026-12-12, `AZN - Mykonos.zip`): three vertical developer ad reels (Barbados, Mykonos, Townvillas) play on request in the Azure North homes tabs, tied to each tab so they follow the same publish gate as the homes. Client to confirm before launch: the reels show people who appear to be AI generated (spec §12.8 bans fabricated people), burned-in sales captions (for example a rental-units line and "90 mins from Manila"), and a fine-print line on the end cards that should match the final LTS and AA numbers. Remove a reel by deleting its `video` entry in `src/content/seed.ts`.
 
-- Client decision (2026-12-14): the "Artist's perspective" image label and its footer and Terms sentences were removed everywhere on the client's instruction. Spec §6.4 and §12.4 required them; renders now carry no label (actual photos still show "Actual photo"). Confirm with Century legal or compliance before launch.
+- Client decision (2026-12-14): the "Artist's perspective" image label and its footer and Terms sentences were removed everywhere on the client's instruction. Spec §6.4 and §12.4 required them; the "Actual photo" label was removed too, so no image carries any label. Confirm with Century legal or compliance before launch.
 
 - Client decision (2026-12-14): the "Preview only. Registration numbers pending" banner on homes was removed everywhere. Production builds still hide any home that lacks LTS and AA numbers (`npm run build`); only the preview build (`build:preview`, used for the workers.dev site) shows them, now without a banner. Do not point a public domain at the preview build.
 

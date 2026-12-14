@@ -15,7 +15,7 @@ export default function NotFound() {
           {getFlagships().map((p) => (
             <li key={p.slug}>
               <Link to={`/projects/${p.slug}`} className="group block overflow-hidden rounded-lg ring-1 ring-black/8">
-                <ResponsiveImage id={p.heroMediaId} sizes="(min-width:768px) 50vw, 100vw" className="aspect-[16/10]" label="top-left" />
+                <ResponsiveImage id={p.heroMediaId} sizes="(min-width:768px) 50vw, 100vw" className="aspect-[16/10]" />
                 <p className="p-5 font-display text-[26px]">{p.name}<span className="ml-2 text-[15px] font-sans text-muted">{p.locationShort}</span></p>
               </Link>
             </li>

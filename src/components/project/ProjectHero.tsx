@@ -1,8 +1,8 @@
 import { ChevronDown } from "lucide-react";
 import type { PublicProject } from "../../content/getContent";
-import { getContent, getMedia } from "../../content/getContent";
+import { getContent } from "../../content/getContent";
 import { useInquiry } from "../../lib/inquiry/InquiryContext";
-import { ResponsiveImage, MediaLabel } from "../ui/ResponsiveImage";
+import { ResponsiveImage } from "../ui/ResponsiveImage";
 
 export function ProjectHero({ project: p }: { project: PublicProject }) {
   const t = getContent();
@@ -10,7 +10,7 @@ export function ProjectHero({ project: p }: { project: PublicProject }) {
   const hasHomes = p.components.length > 0;
   return (
     <section className="relative flex min-h-[78svh] items-end overflow-hidden bg-[color:var(--p-deep)] text-white" aria-labelledby="project-h1">
-      <ResponsiveImage id={p.heroMediaId} priority sizes="100vw" label={false} className="absolute inset-0" imgClassName="hero-zoom" />
+      <ResponsiveImage id={p.heroMediaId} priority sizes="100vw" className="absolute inset-0" imgClassName="hero-zoom" />
       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/5" aria-hidden="true" />
       <div className="container-x relative pb-10 pt-24 lg:pb-14">
         {p.headline && <p className="font-display text-[22px] text-white lg:text-[28px]">{p.headline}</p>}
@@ -29,7 +29,6 @@ export function ProjectHero({ project: p }: { project: PublicProject }) {
           )}
         </div>
       </div>
-      {getMedia(p.heroMediaId) && <MediaLabel category={getMedia(p.heroMediaId)!.category} position="bottom-right" />}
     </section>
   );
 }

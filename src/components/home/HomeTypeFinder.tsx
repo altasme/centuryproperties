@@ -29,7 +29,7 @@ export function HomeTypeFinder() {
           {tiles.map((t, i) => (
             <Reveal as="li" key={t.type} delay={i * 70} className="w-[72%] shrink-0 snap-start sm:w-auto">
               <Link to={t.href} data-theme={t.theme} className="group block h-full overflow-hidden rounded-lg bg-white ring-1 ring-line transition-colors hover:ring-cp-green">
-                <ResponsiveImage id={t.media} sizes="(min-width:1024px) 20vw, (min-width:640px) 50vw, 100vw" className="aspect-[4/3] sm:aspect-[4/5]" imgClassName="transition-transform duration-700 group-hover:scale-[1.02]" label="top-left" />
+                <ResponsiveImage id={t.media} sizes="(min-width:1024px) 20vw, (min-width:640px) 50vw, 100vw" className="aspect-[4/3] sm:aspect-[4/5]" imgClassName="transition-transform duration-700 group-hover:scale-[1.02]" />
                 <div className="flex items-start justify-between gap-3 p-5">
                   <div>
                     <p className="font-display text-[21px] leading-tight text-teal">{t.name}</p>

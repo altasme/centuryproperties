@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { getContent, getMedia } from "../../content/getContent";
 import { useInquiry } from "../../lib/inquiry/InquiryContext";
-import { MediaLabel, src, srcSet } from "../ui/ResponsiveImage";
+import { src, srcSet } from "../ui/ResponsiveImage";
 
 export function Lightbox({ ids, index, onIndex, onClose, zoomable }: { ids: string[]; index: number; onIndex: (i: number) => void; onClose: () => void; zoomable?: boolean }) {
   const t = getContent().project;
@@ -53,7 +53,6 @@ export function Lightbox({ ids, index, onIndex, onClose, zoomable }: { ids: stri
             onClick={() => zoomable && setZoom((z) => !z)}
             className={`${zoom ? "max-w-none cursor-zoom-out" : `max-h-[calc(100svh-180px)] max-w-full object-contain ${zoomable ? "cursor-zoom-in" : ""}`} ${m.category === "floor_plan" ? "bg-white" : ""}`}
             style={zoom ? { width: Math.min(m.width * 1.6, 2400) } : undefined} />
-          {!zoom && <MediaLabel category={m.category} />}
         </div>
         {many && <>
           <button onClick={() => go(-1)} aria-label={t.lightbox.prev} className="absolute left-2 top-1/2 hidden h-12 w-12 -translate-y-1/2 items-center justify-center rounded-md bg-white/10 hover:bg-white/20 sm:inline-flex"><ChevronLeft className="h-6 w-6" aria-hidden="true" /></button>
