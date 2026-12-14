@@ -170,7 +170,7 @@ export interface SiteContent {
     specialists: { name: string; role: string; channels: { kind: "call" | "viber" | "whatsapp" | "email" | "messenger" | "facebook"; label: string; value: string }[] }[];
   };
   welcome: { heading: string; body: string; planLink: string; otherLink: string; clear: string; homeBody: string;
-    hello: string; plansNote: string; visitNote: string; bandHeading: string; bandBody: string; bandLink: string; contactHeading: string; contactBody: string };
+    hello: string; plansNote: string; visitNote: string; visitReach: string; bandHeading: string; bandBody: string; bandLink: string; contactHeading: string; contactBody: string };
   home: {
     eyebrow: string; heading: string; support: string; explore: string;
     intro: string; introLink: string;

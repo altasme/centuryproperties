@@ -511,6 +511,7 @@ export const content: SiteContent = {
     hello: "Hello, {firstName}",
     plansNote: "We will share the current floor plans with you.",
     visitNote: "We will take it from here.",
+    visitReach: "Message or call whenever it suits you.",
     bandHeading: "You're in good hands, {firstName}.",
     bandBody: "We have your details and we will be in touch. Until then, take your time with both developments.",
     bandLink: "Explore {projectName}",

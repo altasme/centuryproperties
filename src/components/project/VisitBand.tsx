@@ -2,6 +2,7 @@ import { MapPin } from "lucide-react";
 import type { PublicProject } from "../../content/getContent";
 import { getContent, fill } from "../../content/getContent";
 import { useVisitor, useCaptured } from "../../lib/inquiry/useVisitor";
+import { ContactChannels } from "../inquiry/ContactChannels";
 import { InlineInquiry } from "../inquiry/InlineInquiry";
 import { ResponsiveImage } from "../ui/ResponsiveImage";
 import { Reveal } from "../ui/Reveal";
@@ -24,9 +25,19 @@ export function VisitBand({ project: p }: { project: PublicProject }) {
         </div>
         <div className="lg:col-span-7">
           {captured ? (
-            <p className="max-w-xl font-display text-[26px] leading-snug text-white lg:text-[32px]">
-              {visitor ? `${visitor.firstName}, ` : ""}{t.welcome.visitNote.charAt(0).toLowerCase() + t.welcome.visitNote.slice(1)}
-            </p>
+            <div className="max-w-xl lg:ml-auto">
+              <p className="font-display text-[30px] leading-tight text-white lg:text-[40px]">
+                {visitor ? `${visitor.firstName}, ` : ""}{t.welcome.visitNote.charAt(0).toLowerCase() + t.welcome.visitNote.slice(1)}
+              </p>
+              <p className="mt-4 text-[17px] leading-relaxed text-white/90">{t.welcome.visitReach}</p>
+              <div className="mt-6"><ContactChannels variant="dark" projectSlug={p.slug} /></div>
+              {p.visit.place && (
+                <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.visit.place)}`} target="_blank" rel="noopener noreferrer"
+                  className="mt-6 inline-flex min-h-11 items-center gap-2 text-[16px] font-semibold text-white underline underline-offset-4 hover:text-white/80">
+                  <MapPin className="h-4 w-4" aria-hidden="true" />{t.contact.openMaps}
+                </a>
+              )}
+            </div>
           ) : (
             <InlineInquiry trigger="cta_visit" projectSlug={p.slug} projectName={p.name}
               heading={fill(variant.heading, vars)} body={fill(variant.body, vars)} submitLabel={variant.button} />

@@ -23,8 +23,30 @@ export const shown = (kind: Kind, value: string) => (kind === "call" || kind ===
 
 
 /** The specialist contact channels as tappable rows. Used by the quote pop-up and the Contact page. */
-export function ContactChannels({ homeName, projectSlug, componentSlug, firstFocus }: { homeName?: string; projectSlug?: string; componentSlug?: string; firstFocus?: boolean }) {
+export function ContactChannels({ homeName, projectSlug, componentSlug, variant = "card" }: { homeName?: string; projectSlug?: string; componentSlug?: string; variant?: "card" | "dark" }) {
   const q = getContent().quote;
+  if (variant === "dark") {
+    return (
+      <>
+        {q.specialists.map((s) => (
+          <ul key={s.name} className="flex flex-wrap gap-3">
+            {s.channels.filter((c) => c.kind !== "facebook").map((c) => {
+              const Icon = ICON[c.kind];
+              return (
+                <li key={c.kind + c.value}>
+                  <a href={href(c.kind, c.value, homeName)} target={c.kind === "call" || c.kind === "viber" || c.kind === "email" ? undefined : "_blank"} rel="noopener noreferrer"
+                    onClick={() => track("quote_contact", { channel: c.kind, project: projectSlug, component: componentSlug })}
+                    className="inline-flex min-h-12 items-center gap-2.5 rounded-md border border-white/60 px-5 text-[16px] font-semibold text-white transition-colors hover:bg-white hover:text-[color:var(--p-deep)] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[color:var(--p-deep)]">
+                    <Icon className="h-5 w-5" aria-hidden="true" />{c.label}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        ))}
+      </>
+    );
+  }
   return (
     <>
       {q.specialists.map((s) => (
