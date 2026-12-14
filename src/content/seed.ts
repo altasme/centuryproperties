@@ -485,8 +485,20 @@ export const content: SiteContent = {
     bodyGeneral: "Pick whichever is easiest for you, and your specialist will take it from there.",
     close: "Close",
     footnote: "Prices and availability are confirmed by your specialist through official Century Properties documents.",
-    // Empty until the client confirms the specialist contact details. The "Get a quote" button stays hidden while this list is empty.
+    // Supplied by the client 2026-12-14 (corrected). Numbers are stored as typed; links are built in QuoteDialog.
     specialists: [
+      {
+        name: "Century Properties Sales Specialist",
+        role: "Sales Division",
+        channels: [
+          { kind: "viber", label: "Viber", value: "+63 951 160 9618" },
+          { kind: "whatsapp", label: "WhatsApp", value: "+63 951 160 9618" },
+          { kind: "call", label: "Call", value: "+63 977 483 0205" },
+          { kind: "messenger", label: "Messenger", value: "1ADqsM5oDH" },
+          { kind: "email", label: "Email", value: "airabuenaobra.century@gmail.com" },
+          { kind: "facebook", label: "Facebook page", value: "https://www.facebook.com/share/1ADqsM5oDH/" },
+        ],
+      },
     ],
   },
   welcome: {
