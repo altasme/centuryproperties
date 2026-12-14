@@ -9,6 +9,9 @@
 
 **v1 · 2026-12-12**: Initial locked spec, converted from the Altaventures draft "Full Website & Shared Admin System Build Specification". Restructured around two flagship projects on the homepage, each with its own landing page, and a redesigned 5-second inquiry prompt. Every change from that draft, and why, is logged in Appendix C. _(Bump + changelog line on every revision.)_
 
+
+> **CLIENT OVERRIDE 2026-12-14 (supersedes §0.3, §8.2, §8.4, §12.9 for the auto prompt on flagship project pages):** the prompt is now a required step. It opens 3 seconds after page load as a centered modal with no close button, no "Not now", no Esc and no backdrop dismiss, and the visitor must submit name and mobile to continue. Wording stays honest: it says why details are asked and that a specialist will contact them (`prompt.gate` copy, `PROMPT.required`, `noticeVersion` 2026-12-v2). Manual CTAs elsewhere remain dismissible. After submit the site greets the visitor by first name (`WelcomeStrip`), prefills their name, and offers "Clear my details". Only first name and project are kept on the device, never the mobile number. Do not revert without asking the client. Open risks for the client: RA 10173 consent must be freely given and proportionate; Google may treat a full-page gate as an intrusive interstitial; expect lower conversion and higher bounce. The `auto_5s` trigger key is kept for data continuity though the delay is now 3s.
+
 ---
 
 ## 0. Prime directives

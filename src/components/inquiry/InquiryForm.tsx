@@ -37,6 +37,8 @@ export function InquiryForm({ trigger, projectSlug, componentSlug, submitLabel, 
 
   useEffect(() => { setCountries(countryOptions()); }, []);
   useEffect(() => { if (autoFocus) firstRef.current?.focus(); }, [autoFocus]);
+  // A returning visitor does not retype their first name.
+  useEffect(() => { const v = store.visitor(); if (v) setValues((x) => x.firstName ? x : { ...x, firstName: v.firstName }); }, []);
 
   const projectName = flagships.find((p) => p.slug === (projectSlug ?? interest))?.name ?? null;
 
@@ -82,6 +84,7 @@ export function InquiryForm({ trigger, projectSlug, componentSlug, submitLabel, 
       const res = await fetch("/api/leads", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
       if (res.status === 201) {
         store.markSubmitted();
+        store.setVisitor(values.firstName.trim(), body.projectSlug ?? null);
         track("generate_lead", { trigger, project: body.projectSlug ?? "general", component: body.componentSlug });
         onSuccess(values.firstName.trim(), projectName);
         return;

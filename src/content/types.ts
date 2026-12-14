@@ -146,6 +146,7 @@ export interface Project {
 export interface PromptCopy {
   details: { heading: string; body: string; button: string };
   visit: { heading: string; body: string; button: string };
+  gate: { heading: string; body: string; note: string; button: string; continue: string };
   general: { heading: string; body: string; button: string; interestLabel: string; notSure: string };
   dismiss: string;
   close: string;
@@ -164,6 +165,7 @@ export interface PromptCopy {
 export interface SiteContent {
   brand: { name: string; division: string; descriptor: string };
   nav: { projects: string; about: string; contact: string; cta: string; menu: string; closeMenu: string; skip: string; home: string; allProjects: string };
+  welcome: { heading: string; body: string; planLink: string; otherLink: string; clear: string; homeBody: string };
   home: {
     eyebrow: string; heading: string; support: string; explore: string;
     intro: string; introLink: string;

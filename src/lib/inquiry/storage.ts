@@ -14,6 +14,19 @@ export const store = {
   markDismissed: () => safe(() => localStorage.setItem(key("prompt_dismissed"), new Date().toISOString()), undefined),
   shownThisSession: () => safe(() => sessionStorage.getItem("century_prompt_shown") === "1", false),
   markShown: () => safe(() => sessionStorage.setItem("century_prompt_shown", "1"), undefined),
+  // First name and the project viewed, so the site can greet the visitor. The mobile number is never kept on the device.
+  visitor: () => safe(() => {
+    const v = JSON.parse(localStorage.getItem(key("visitor")) || "null");
+    return v && typeof v.firstName === "string" ? (v as { firstName: string; projectSlug: string | null }) : null;
+  }, null),
+  setVisitor: (firstName: string, projectSlug: string | null) => safe(() => {
+    localStorage.setItem(key("visitor"), JSON.stringify({ firstName: firstName.slice(0, 60), projectSlug }));
+    window.dispatchEvent(new Event("cp-visitor"));
+  }, undefined),
+  clearVisitor: () => safe(() => {
+    localStorage.removeItem(key("visitor")); localStorage.removeItem(key("lead_submitted"));
+    window.dispatchEvent(new Event("cp-visitor"));
+  }, undefined),
   visitorId: () => safe(() => {
     let v = localStorage.getItem(key("vid"));
     if (!v) { v = crypto.randomUUID(); localStorage.setItem(key("vid"), v); }

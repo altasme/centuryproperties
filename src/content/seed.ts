@@ -478,6 +478,14 @@ export const projects: Project[] = [
 export const content: SiteContent = {
   brand: { name: "Century Properties", division: "Sales Division", descriptor: "The Century Properties Sales Division helps you explore Azure North and Cerulean Residences at your own pace." },
   nav: { projects: "Our projects", about: "About", contact: "Contact", cta: "Talk to a specialist", menu: "Menu", closeMenu: "Close menu", skip: "Skip to content", home: "Home", allProjects: "All developments" },
+  welcome: {
+    heading: "Welcome, {firstName}.",
+    body: "Your details for {projectName} have been passed to a Century Properties specialist, who will contact you using the number you gave. Everything on this page is open to you.",
+    homeBody: "Good to see you again. Pick up where you left off, or look at the other development.",
+    planLink: "Continue to {projectName}",
+    otherLink: "See {projectName}",
+    clear: "Not {firstName}? Clear my details from this device.",
+  },
   home: {
     eyebrow: "Century Properties, Sales Division",
     heading: "Find a place to call home.",
@@ -595,6 +603,13 @@ export const content: SiteContent = {
       heading: "Some details are better shared personally.",
       body: "Prices, open units, and the latest floor plans for {projectName} change often, so we don't post them here. Leave your name and number, and a Century Properties specialist will send you what's current.",
       button: "Send me the details",
+    },
+    gate: {
+      heading: "One step before you explore {projectName}",
+      body: "Prices, open units, and floor plans for {projectName} are shared personally by a Century Properties specialist, so we ask for your name and mobile number first. A specialist will contact you about {projectName}.",
+      note: "Your name and mobile number are needed to continue.",
+      button: "Continue to {projectName}",
+      continue: "Continue",
     },
     visit: {
       heading: "Would you like to see {projectName} in person?",

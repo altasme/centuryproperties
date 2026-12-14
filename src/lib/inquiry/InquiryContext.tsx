@@ -1,5 +1,5 @@
 // Prompt controller (spec §8.2). Manual triggers always work; the auto prompt opens only
-// on flagship pages after 5s of VISIBLE time, once per tab session, never after a
+// on flagship pages after 3s of VISIBLE time, once per tab session, never after a
 // submission on this domain, and not within 3 days of a dismissal.
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { PROMPT } from "../../config/inquiry";
@@ -105,7 +105,7 @@ export function useAutoPrompt(projectSlug: string) {
   }, [projectSlug, setPageProject, pageStart]);
 
   useEffect(() => {
-    if (store.submitted() || store.dismissedRecently() || store.shownThisSession()) return;
+    if (store.submitted() || (!PROMPT.required && (store.dismissedRecently() || store.shownThisSession()))) return;
     let visibleMs = 0;
     let last = performance.now();
     let blockedUntil = 0;
@@ -124,7 +124,7 @@ export function useAutoPrompt(projectSlug: string) {
       if (blocked) { wasBlocked = true; return; }
       if (wasBlocked) { wasBlocked = false; blockedUntil = Date.now() + PROMPT.reopenAfterBlockMs; return; }
       if (Date.now() < blockedUntil) return;
-      if (store.submitted() || store.dismissedRecently() || store.shownThisSession()) { stop(); return; }
+      if (store.submitted() || (!PROMPT.required && (store.dismissedRecently() || store.shownThisSession()))) { stop(); return; }
       store.markShown();
       openPrompt({ trigger: "auto_5s", projectSlug });
       stop();

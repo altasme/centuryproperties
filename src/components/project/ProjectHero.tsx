@@ -1,13 +1,15 @@
 import { ChevronDown } from "lucide-react";
 import type { PublicProject } from "../../content/getContent";
-import { getContent, fill } from "../../content/getContent";
+import { getContent, getProject, fill } from "../../content/getContent";
 import { InlineInquiry } from "../inquiry/InlineInquiry";
 import { useInquiry } from "../../lib/inquiry/InquiryContext";
+import { useVisitor } from "../../lib/inquiry/useVisitor";
 import { ResponsiveImage } from "../ui/ResponsiveImage";
 
 export function ProjectHero({ project: p }: { project: PublicProject }) {
   const t = getContent();
   const { openPrompt } = useInquiry();
+  const visitor = useVisitor();
   const hasHomes = p.components.length > 0;
   const variant = p.promptVariant === "visit" ? t.prompt.visit : t.prompt.details;
   const vars = { projectName: p.name };
@@ -39,8 +41,15 @@ export function ProjectHero({ project: p }: { project: PublicProject }) {
           )}
         </div>
         <div className="hidden lg:col-span-4 lg:col-start-9 lg:block">
-          <InlineInquiry trigger="cta_hero" projectSlug={p.slug} projectName={p.name}
-            heading={fill(variant.heading, vars)} body={fill(variant.body, vars)} submitLabel={variant.button} compact />
+          {visitor ? (
+            <div className="rounded-lg bg-white p-6 text-ink shadow-[0_18px_50px_rgba(0,0,0,0.28)]">
+              <p className="font-display text-[24px] leading-tight">{fill(t.welcome.heading, { firstName: visitor.firstName })}</p>
+              <p className="mt-2 text-[15.5px] leading-relaxed text-muted">{fill(t.welcome.body, { projectName: (visitor.projectSlug && getProject(visitor.projectSlug)?.name) || p.name })}</p>
+            </div>
+          ) : (
+            <InlineInquiry trigger="cta_hero" projectSlug={p.slug} projectName={p.name}
+              heading={fill(variant.heading, vars)} body={fill(variant.body, vars)} submitLabel={variant.button} compact />
+          )}
         </div>
       </div>
     </section>

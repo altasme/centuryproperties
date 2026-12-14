@@ -4,6 +4,7 @@ import { useAutoPrompt } from "../lib/inquiry/InquiryContext";
 import { Seo, breadcrumbs } from "../lib/seo";
 import { ProjectHero } from "../components/project/ProjectHero";
 import { SectionNav, type NavItem } from "../components/project/SectionNav";
+import { WelcomeStrip } from "../components/project/WelcomeStrip";
 import { KeyFacts } from "../components/project/KeyFacts";
 import { Overview } from "../components/project/Overview";
 import { LifestylePillars } from "../components/project/LifestylePillars";
@@ -46,6 +47,7 @@ function ProjectPage({ slug }: { slug: string }) {
       <Seo title={p.seoTitle} description={p.seoDescription} path={`/projects/${p.slug}`} imageId={p.heroMediaId}
         jsonLd={[breadcrumbs([{ name: t.nav.home, path: "/" }, { name: t.nav.allProjects, path: "/projects" }, { name: p.name, path: `/projects/${p.slug}` }])]} />
       <ProjectHero project={p} />
+      <WelcomeStrip projectSlug={p.slug} />
       <SectionNav items={nav} projectSlug={p.slug} />
       <KeyFacts facts={p.keyFacts} />
       <Overview project={p} />
