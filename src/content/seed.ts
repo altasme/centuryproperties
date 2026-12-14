@@ -578,8 +578,8 @@ export const content: SiteContent = {
   },
   projectsIndex: { heading: "Our developments", intro: "Two flagship developments by Century Properties, each with its own way of living." },
   about: {
-    heading: "Good to meet you.",
-    lede: "We're the Century Properties Sales Division. Tell us what you're looking for, and we'll walk you through Azure North and Cerulean Residences.",
+    heading: "Tell us what home looks like to you.",
+    lede: "We're the Century Properties Sales Division. Once we know, we'll walk you through Azure North and Cerulean Residences, one question at a time.",
     bannerMediaId: "cer-aerial-estate",
     developmentsHeading: "Two places, and we'd love to show you both",
     developmentsIntro: "Maybe you're picturing resort living in Pampanga. Maybe a beach-inspired estate in Cavite feels more like you. Tell us which, and we'll take it from there.",
