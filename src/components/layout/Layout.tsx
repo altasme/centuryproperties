@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import { InquiryProvider } from "../../lib/inquiry/InquiryContext";
+import { QuoteDialog } from "../inquiry/QuoteDialog";
 import { InquiryPrompt } from "../inquiry/InquiryPrompt";
 import { Header } from "./Header";
 import { Footer } from "./Footer";
@@ -31,6 +32,7 @@ export function Layout() {
       <Footer />
       <StickyCta />
       <InquiryPrompt />
+      <QuoteDialog />
     </InquiryProvider>
   );
 }

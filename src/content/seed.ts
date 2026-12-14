@@ -478,6 +478,29 @@ export const projects: Project[] = [
 export const content: SiteContent = {
   brand: { name: "Century Properties", division: "Sales Division", descriptor: "The Century Properties Sales Division helps you explore Azure North and Cerulean Residences at your own pace." },
   nav: { projects: "Our projects", about: "About", contact: "Contact", cta: "Talk to a specialist", menu: "Menu", closeMenu: "Close menu", skip: "Skip to content", home: "Home", allProjects: "All developments" },
+  quote: {
+    button: "Get a quote",
+    heading: "Choose how you'd like to reach us",
+    body: "Pick whichever is easiest for you. Mention {homeName} and your specialist will take it from there.",
+    bodyGeneral: "Pick whichever is easiest for you, and your specialist will take it from there.",
+    close: "Close",
+    footnote: "Prices and availability are confirmed by your specialist through official Century Properties documents.",
+    // Supplied by the client 2026-12-14. Numbers are stored as typed; links are built in QuoteDialog.
+    specialists: [
+      {
+        name: "Century Properties Sales Specialist",
+        role: "Sales Division",
+        channels: [
+          { kind: "viber", label: "Viber", value: "0927-129-2706" },
+          { kind: "whatsapp", label: "WhatsApp", value: "0927-129-2706" },
+          { kind: "call", label: "Call", value: "0924-164-2386" },
+          { kind: "messenger", label: "Messenger", value: "1ADqsM5oDH" },
+          { kind: "email", label: "Email", value: "romeoreyes.century@gmail.com" },
+          { kind: "facebook", label: "Facebook page", value: "https://www.facebook.com/share/1N1JnSU25E/" },
+        ],
+      },
+    ],
+  },
   welcome: {
     heading: "Good to have you, {firstName}.",
     body: "Thank you for sharing your details. A Century Properties specialist will be in touch about {projectName} on the number you gave. Until then, look around and take all the time you like.",

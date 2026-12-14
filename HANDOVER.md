@@ -79,3 +79,5 @@
 - Send the Advertisement Approval numbers and the Cerulean license validity date: without them no home can be shown on the live sites.
 - Turn on new-lead alerts after launch: the first reply within minutes matters more than any design choice.
 - Confirm which photos are actual photos and which are renderings, and which Azure North amenities are open today.
+
+- **Get a quote (2026-12-14):** every home card has a "Get a quote" button that opens `QuoteDialog` (`src/components/inquiry/QuoteDialog.tsx`, copy and contacts in `content.quote`). It lists the specialist contact channels supplied by the client (Viber and WhatsApp 0927-129-2706, call 0924-164-2386, Messenger, email, Facebook page), always shown, always closable, collects no data. The specialist is named generically until the client confirms a name and role. Contacts need Century approval (★C7, ★G1). The pop-up shows no prices.

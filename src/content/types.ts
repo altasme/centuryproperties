@@ -165,6 +165,10 @@ export interface PromptCopy {
 export interface SiteContent {
   brand: { name: string; division: string; descriptor: string };
   nav: { projects: string; about: string; contact: string; cta: string; menu: string; closeMenu: string; skip: string; home: string; allProjects: string };
+  quote: {
+    button: string; heading: string; body: string; bodyGeneral: string; close: string; footnote: string;
+    specialists: { name: string; role: string; channels: { kind: "call" | "viber" | "whatsapp" | "email" | "messenger" | "facebook"; label: string; value: string }[] }[];
+  };
   welcome: { heading: string; body: string; planLink: string; otherLink: string; clear: string; homeBody: string;
     hello: string; plansNote: string; visitNote: string; bandHeading: string; bandBody: string; bandLink: string; contactHeading: string; contactBody: string };
   home: {
