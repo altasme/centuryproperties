@@ -54,7 +54,7 @@ if (ONLY) {
   const existing = JSON.parse(await readFile("src/content/media.generated.json", "utf8"));
   const byId = new Map(existing.map((m) => [m.id, m]));
   for (const m of media) byId.set(m.id, m);
-  media.length = 0; media.push(...existing.map((m) => byId.get(m.id)));
+  media.length = 0; media.push(...byId.values()); // existing ids keep their order, new ids are appended
 }
 await writeFile("src/content/media.generated.json", JSON.stringify(media, null, 2) + "\n");
 console.log(`done: ${media.length} images`);

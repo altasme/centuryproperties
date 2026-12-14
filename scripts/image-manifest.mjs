@@ -86,6 +86,8 @@ export const IMAGES = [
   // ---------- Azure North ----------
   { id: "azn-hero", src: "custom/azn-hero.webp", source: "client-supplied hero render, ToWebP_5 upload, 2026-12-14 (previous hero: azn deck p3)", quality: 88, project: "azure-north", category: "exterior_render",
     alt: "Monaco, Bali, and Barbados towers lit at dusk above the beach lagoon at Azure North" },
+  { id: "azn-townvillas", src: "custom/azn-townvillas.png", source: "still from the developer Townvillas reel (AZN Townvillas.webm, 2026), cropped above the caption bar", quality: 86, project: "azure-north", category: "exterior_render",
+    alt: "A row of white three and four-storey Azure North townvillas with a tree in the foreground, under a blue sky" },
   { id: "azn-cove", src: "adeck/a-001-000.jpg", source: "azn deck p1", project: "azure-north", category: "aerial",
     alt: "The man-made beach cove at Azure North seen from above, with white sand around clear water" },
   { id: "azn-towers-day", src: "adeck/a-004-004.jpg", source: "azn deck p4", project: "azure-north", category: "actual_photo",

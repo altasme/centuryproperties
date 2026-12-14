@@ -932,5 +932,20 @@
       768,
       1026
     ]
+  },
+  {
+    "id": "azn-townvillas",
+    "project": "azure-north",
+    "category": "exterior_render",
+    "alt": "A row of white three and four-storey Azure North townvillas with a tree in the foreground, under a blue sky",
+    "caption": null,
+    "source": "still from the developer Townvillas reel (AZN Townvillas.webm, 2026), cropped above the caption bar",
+    "width": 1080,
+    "height": 1130,
+    "widths": [
+      480,
+      768,
+      1080
+    ]
   }
 ]

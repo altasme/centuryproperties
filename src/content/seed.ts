@@ -140,7 +140,7 @@ export const projects: Project[] = [
         features: ["Three-storey and four-storey homes"], rooms: null, unitCountText: "A limited collection of 49 homes",
         specRows: [], floorPlans: [],
         regulatoryScope: "own", regulatory: { ...PENDING }, completionText: null,
-        coverMediaId: null, isPublished: true, displayOrder: 5,
+        coverMediaId: "azn-townvillas", isPublished: true, displayOrder: 5,
       },
     ],
     pillars: [],
