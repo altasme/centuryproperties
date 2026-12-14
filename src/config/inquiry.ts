@@ -5,7 +5,7 @@ export const PROMPT = {
   dismissCooldownDays: 3,
   reopenAfterBlockMs: 1500,
   successAutoCloseMs: 6000,
-  noticeVersion: "2026-12-v2", // bump whenever the privacy line changes
+  noticeVersion: "2026-12-v3", // bump whenever the privacy line changes
   storagePrefix: "century",
 } as const;
 export const LEAD_ALERTS = "off"; // Phase 2 (§16.1)

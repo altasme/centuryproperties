@@ -26,14 +26,14 @@ export const projects: Project[] = [
     completionText: null,
     regulatory: { ...PENDING },
     headline: null,
-    tagline: "A hidden beach cove and resort-style living in the heart of San Fernando.",
+    tagline: "Come home to a hidden beach cove, right in the heart of San Fernando.",
     shortDescription:
-      "A tropical, resort-inspired estate at the NLEX San Fernando exit, with its own man-made beach and wave pool, three resort towers, and the new Mykonos mid-rise.",
+      "Picture coming home to a man-made beach and a wave pool. Azure North sits at the NLEX San Fernando exit, with three resort towers and the new Mykonos mid-rise.",
     overviewHeading: "Every day, a resort holiday.",
     overview: [
-      "Azure North brings the feeling of a resort holiday into everyday life. The estate is built around a man-made beach, a wave pool, and a beach pool and bar, with a tropical clubhouse that residents already use and enjoy.",
-      "Three high-rise towers, Monaco, Bali, and Barbados, wrap around the beach lagoon. A second phase adds a 12-storey mid-rise enclave, beginning with Mykonos Tower, along with the Azure North Waterpark and Playpark.",
-      "The estate sits right at the San Fernando exit of the North Luzon Expressway, close to SM City Pampanga and Robinsons Starmills, and about 90 minutes from Makati via Skyway 3, as described by the developer.",
+      "Imagine the feeling of a resort holiday, every single day. Azure North is built around a man-made beach, a wave pool, and a beach pool and bar, with a tropical clubhouse that residents already use and enjoy.",
+      "Three high-rise towers, Monaco, Bali, and Barbados, wrap around the beach lagoon. The second phase brings a 12-storey mid-rise enclave, starting with Mykonos Tower, along with the Azure North Waterpark and Playpark.",
+      "You are right at the San Fernando exit of the North Luzon Expressway, close to SM City Pampanga and Robinsons Starmills, and about 90 minutes from Makati via Skyway 3, as described by the developer.",
     ],
     keyFacts: [
       { value: "NLEX", label: "Right at the San Fernando exit" },
@@ -47,7 +47,7 @@ export const projects: Project[] = [
     thumbMediaId: "azn-towers-day",
     homes: {
       heading: "Three ways to live at Azure North",
-      intro: "Resort towers on the lagoon, a new mid-rise enclave beside the waterpark, and a limited collection of townvillas, all sharing the beach and clubhouse.",
+      intro: "Pick the way you would like to live: a resort tower on the lagoon, the new mid-rise enclave beside the waterpark, or a townvilla with space of its own. Everyone shares the beach and clubhouse.",
       compare: false,
       tabs: [
         {
@@ -146,7 +146,7 @@ export const projects: Project[] = [
     pillars: [],
     amenities: {
       heading: "Resort amenities",
-      intro: "The beach, wave pool, and clubhouse are already open to residents. Phase 2 adds a waterpark and a playpark at the heart of the mid-rise enclave.",
+      intro: "The beach, wave pool, and clubhouse are already open to residents. Phase 2 will add a waterpark and a playpark at the heart of the mid-rise enclave.",
       groups: [
         { category: "Resort", intro: "Open to residents today." },
         { category: "Phase 2", intro: "Upcoming amenities, per the developer." },
@@ -169,7 +169,7 @@ export const projects: Project[] = [
     location: {
       heading: "At the center of San Fernando",
       body: [
-        "Azure North sits right at the San Fernando exit of the North Luzon Expressway, at the corner of Jose Abad Santos Avenue, across SM City Pampanga and Robinsons Starmills.",
+        "You will find Azure North right at the San Fernando exit of the North Luzon Expressway, at the corner of Jose Abad Santos Avenue, across SM City Pampanga and Robinsons Starmills.",
         "Clark, Subic Bay, and the Philippine Arena are within easy reach, and Metro Manila is about 90 minutes away via Skyway 3.",
       ],
       mapMediaId: "azn-location-map",
@@ -197,7 +197,7 @@ export const projects: Project[] = [
     features: {
       heading: "The Azure North Waterpark",
       status: "Upcoming",
-      body: "The Azure North Waterpark is planned as the centerpiece of Phase 2: slides, rides, and a water playground among coconut, katmon, banaba, and molave trees, with cabanas, wood-tile walkways, a lifeguard watchtower, changing rooms with lockers and showers, and a convenience store at its end.",
+      body: "The Azure North Waterpark is planned as the centerpiece of Phase 2. Picture slides, rides, and a water playground among coconut, katmon, banaba, and molave trees, with cabanas, wood-tile walkways, a lifeguard watchtower, changing rooms with lockers and showers, and a convenience store at its end.",
       points: ["Slides and rides for kids and adults", "Water playground", "Lifeguard watchtower", "Changing rooms, lockers, and showers"],
       mediaId: "azn-waterpark-top",
     },
@@ -231,7 +231,7 @@ export const projects: Project[] = [
     },
     interiors: {
       heading: "A blank slate, with a little inspiration",
-      body: "Mykonos units are delivered standard bare, ready for your own design. These interiors show one tropical take on what a studio or one-bedroom could become.",
+      body: "Mykonos units are delivered standard bare, so the design is yours to decide. These interiors show one tropical take on what a studio or one-bedroom could become.",
       mediaIds: ["azn-int-studio", "azn-int-1br-living", "azn-int-1br-bedroom"],
     },
     galleryMediaIds: [
@@ -241,7 +241,7 @@ export const projects: Project[] = [
       "azn-court", "azn-petpark", "azn-playground", "azn-gazebo",
       "azn-int-studio", "azn-int-1br-living", "azn-int-1br-bedroom", "azn-masterplan",
     ],
-    visit: { heading: "See Azure North for yourself.", body: "A specialist can walk you through the towers, the new mid-rise, and the beach.", place: null, mediaId: "azn-towers-day" },
+    visit: { heading: "See Azure North for yourself.", body: "A specialist will walk you through the towers, the new mid-rise, and the beach, and answer everything you would like to know.", place: null, mediaId: "azn-towers-day" },
     promptVariant: "details",
     seoTitle: "Azure North, San Fernando, Pampanga | Resort-Inspired Homes by Century Properties",
     seoDescription: "A resort-inspired estate at the NLEX San Fernando exit with a man-made beach, wave pool, resort towers, and the new Mykonos mid-rise. Talk to a Century Properties specialist.",
@@ -265,14 +265,14 @@ export const projects: Project[] = [
     completionText: "Target completion: January 30, 2030 (per DHSUD License to Sell)",
     regulatory: { ltsNumber: "Region 4A - TLTS - 116", ltsType: "temporary", ltsValidUntil: null, aaNumber: null },
     headline: "Move up, live better.",
-    tagline: "A beach-inspired lifestyle estate in General Trias, Cavite.",
+    tagline: "A beach-inspired estate in General Trias, Cavite, where your next home has room to grow.",
     shortDescription:
-      "A new house-and-lot community within a 25-hectare estate, with townvillas and houses designed for everyday comfort, and a beach-inspired amenity area at its heart.",
+      "Looking for more room? Cerulean Residences is a new house-and-lot community on a 25-hectare estate, with townvillas and houses made for everyday comfort and a beach-inspired amenity area at its heart.",
     overviewHeading: "The calm blue of the sea, brought home.",
     overview: [
-      "Cerulean Residences takes its name from the calm blue of the sea. Century Properties brings together the beach amenities of its Azure developments and the garden landscapes of Acqua to create a new house-and-lot community in General Trias, Cavite.",
-      "Across a 25-hectare master-planned estate, contemporary homes sit beside a beach-inspired amenity area, an indoor multisport court within the clubhouse, landscaped parks, and green walks, with a commercial park planned just outside the village gate.",
-      "Designed for professionals and growing families ready to move from condo living to a house in a village, with more room to breathe and grow.",
+      "Cerulean Residences is named for the calm blue of the sea. Century Properties brings together the beach amenities of its Azure developments and the garden landscapes of Acqua to create a new house-and-lot community in General Trias, Cavite.",
+      "Across a 25-hectare master-planned estate, you will find contemporary homes beside a beach-inspired amenity area, an indoor multisport court within the clubhouse, landscaped parks, and green walks, with a commercial park planned just outside the village gate.",
+      "It is made for professionals and growing families ready to move from condo living to a house in a village, with more room to breathe and grow.",
     ],
     keyFacts: [
       { value: "25", label: "Hectare master-planned estate" },
@@ -286,7 +286,7 @@ export const projects: Project[] = [
     thumbMediaId: "cer-isla",
     homes: {
       heading: "Homes designed for everyday living",
-      intro: "Choose from homes named for their design: The Marina, a collection of townvillas; The Coral, a single-attached home; and The Isla, a single-detached home that stands on its own.",
+      intro: "Take your pick of three homes named for their design: The Marina, a collection of townvillas; The Coral, a single-attached home; and The Isla, a single-detached home that stands on its own.",
       compare: true,
       tabs: [
         { key: "models", label: "House models", intro: null, componentIds: ["marina", "coral", "isla"], notes: ["All house models come with provision for expansion areas and EV charging."] },
@@ -349,12 +349,12 @@ export const projects: Project[] = [
       { key: "shop", title: "Shop", body: "A retail and commercial park, Century Lifepark, just outside the village gate.", ownershipNote: "Shop is a Century commercial and leasing asset. It is not part of the Cerulean Residences Home Owners Association amenities.", chip: "Commercial park", mediaId: "cer-show-village" },
     ],
     amenities: {
-      heading: "Curated amenities, intentional lifestyle",
-      intro: "A central amenity area in three moods: Active areas for sport and fitness, Meditative spaces for quiet, and Immersive zones that bring the beach home.",
+      heading: "Amenities for how you like to spend your time",
+      intro: "A central amenity area in three moods: Active areas for sport and fitness, Meditative spaces for quiet moments, and Immersive zones that bring the beach home.",
       groups: [
-        { category: "Active", intro: "Areas for sports, fitness, and energetic pursuits." },
-        { category: "Meditative", intro: "Spaces for quiet contemplation and relaxation." },
-        { category: "Immersive", intro: "Zones designed to transport you to a tropical paradise." },
+        { category: "Active", intro: "For sport, fitness, and anything that gets you moving." },
+        { category: "Meditative", intro: "For quiet moments and unwinding." },
+        { category: "Immersive", intro: "Zones that bring a tropical beach feeling home." },
       ],
       items: [
         { id: "cer-court", name: "Indoor multisport court", description: "Basketball, pickleball, volleyball, and table tennis.", category: "Active", availabilityStatus: "phase_dependent", isHoaAmenity: true, mediaId: "cer-clubhouse" },
@@ -376,9 +376,9 @@ export const projects: Project[] = [
       highlightMediaIds: ["cer-aerial-estate"],
     },
     location: {
-      heading: "Progressive location, at the heart of General Trias",
+      heading: "Right in the heart of General Trias",
       body: [
-        "Cerulean Residences sits along Arnaldo Highway in Barangay San Francisco, General Trias, where urban convenience meets suburban calm.",
+        "You will find Cerulean Residences along Arnaldo Highway in Barangay San Francisco, General Trias, where urban convenience meets suburban calm.",
         "The future CALAX Governor's Drive toll plaza is a short drive away, opening routes to the towns of Cavite, Laguna, and Muntinlupa, and Makati is about 90 minutes away via CAVITEX, as described by the developer.",
       ],
       mapMediaId: null,
@@ -408,7 +408,7 @@ export const projects: Project[] = [
     },
     architecture: {
       heading: "From high-rise to the horizon",
-      body: "For anyone ready to trade the high-rise for the horizon: a house and lot with more space to breathe, room for a growing family, and an active life close to home.",
+      body: "If you are ready to trade the high-rise for the horizon, this is a house and lot with more space to breathe, room for a growing family, and an active life close to home.",
       points: ["Bold contemporary design", "Single-slope asymmetrical roof", "Modern minimalist lines with soothing color palettes"],
       mediaId: "cer-architecture",
     },
@@ -463,7 +463,7 @@ export const projects: Project[] = [
     ],
     visit: {
       heading: "See Cerulean Residences for yourself.",
-      body: "Visit the Cerulean Info Center along Arnaldo Highway. A specialist can walk you through the house models and the estate.",
+      body: "Drop by the Cerulean Info Center along Arnaldo Highway. A specialist will walk you through the house models and the estate.",
       place: "Cerulean Info Center, Arnaldo Highway, General Trias, Cavite",
       mediaId: "cer-aerial-estate",
     },
@@ -476,15 +476,15 @@ export const projects: Project[] = [
 ];
 
 export const content: SiteContent = {
-  brand: { name: "Century Properties", division: "Sales Division", descriptor: "The Century Properties Sales Division helps you explore Azure North and Cerulean Residences at your own pace." },
-  nav: { projects: "Our projects", about: "About", contact: "Contact", cta: "Talk to a specialist", menu: "Menu", closeMenu: "Close menu", skip: "Skip to content", home: "Home", allProjects: "All developments" },
+  brand: { name: "Century Properties", division: "Sales Division", descriptor: "We are the Century Properties Sales Division. We will help you explore Azure North and Cerulean Residences at your own pace." },
+  nav: { projects: "Our projects", about: "About", contact: "Contact", cta: "Talk to us", menu: "Menu", closeMenu: "Close menu", skip: "Skip to content", home: "Home", allProjects: "All developments" },
   quote: {
     button: "Get a quote",
-    heading: "Choose how you'd like to reach us",
-    body: "Pick whichever is easiest for you. Mention {homeName} and your specialist will take it from there.",
-    bodyGeneral: "Pick whichever is easiest for you, and your specialist will take it from there.",
+    heading: "How would you like to reach us?",
+    body: "Use whatever is easiest for you. Just mention {homeName} and we will take it from there.",
+    bodyGeneral: "Use whatever is easiest for you, and we will take it from there.",
     close: "Close",
-    footnote: "Prices and availability are confirmed by your specialist through official Century Properties documents.",
+    footnote: "We will confirm prices and availability with you through official Century Properties documents.",
     // Supplied by the client 2026-12-14 (corrected). Numbers are stored as typed; links are built in QuoteDialog.
     specialists: [
       {
@@ -503,33 +503,33 @@ export const content: SiteContent = {
   },
   welcome: {
     heading: "Good to have you, {firstName}.",
-    body: "Thank you for sharing your details. A Century Properties specialist will be in touch about {projectName} on the number you gave. Until then, look around and take all the time you like.",
+    body: "Thanks for sharing your details. One of us will be in touch about {projectName} on the number you gave. Until then, make yourself at home and look around as long as you like.",
     homeBody: "Good to see you again. Pick up where you left off, or have a look at the other development.",
     planLink: "Continue to {projectName}",
     otherLink: "Have a look at {projectName} too",
     clear: "Not {firstName}? Clear details from this device",
     hello: "Hello, {firstName}",
-    plansNote: "Your specialist will share the current floor plans with you.",
-    visitNote: "Your specialist will take it from here.",
+    plansNote: "We will share the current floor plans with you.",
+    visitNote: "We will take it from here.",
     bandHeading: "You're in good hands, {firstName}.",
-    bandBody: "A Century Properties specialist has your details and will be in touch. Until then, take your time with both developments.",
+    bandBody: "We have your details and we will be in touch. Until then, take your time with both developments.",
     bandLink: "Explore {projectName}",
-    contactHeading: "Your specialist has your details.",
-    contactBody: "There is nothing more to fill in, {firstName}. A specialist will contact you using the number you gave.",
+    contactHeading: "We have your details.",
+    contactBody: "There is nothing more to fill in, {firstName}. We will reach you on the number you gave.",
   },
   home: {
     eyebrow: "Century Properties, Sales Division",
     heading: "Find a place to call home.",
-    support: "Two very different ways to live, one trusted developer. Explore resort living in Pampanga and a beach-inspired estate in Cavite.",
+    support: "Two very different ways to live. Come and explore resort living in Pampanga and a beach-inspired estate in Cavite.",
     explore: "Explore",
-    intro: "We're the Century Properties Sales Division. Our specialists help you explore each development, understand your options, and take the next step at your own pace.",
+    intro: "We're the Century Properties Sales Division, and we're here to help. Explore each development, ask us anything, and take the next step whenever you're ready.",
     introLink: "About us",
     typeFinderHeading: "Find your kind of home",
     typeFinderIntro: "From a resort studio to a single-detached house, start with the home that fits how you live.",
-    band: { heading: "Let's find the right home for you.", body: "Tell us what you're looking for, and a specialist will help you compare your options.", button: "Start a conversation" },
+    band: { heading: "Let's find the right home for you.", body: "Tell us what you're looking for and we'll help you compare your options.", button: "Start a conversation" },
     whyCentury: null,
     featureCta: "Explore",
-    featureLink: "Talk to a specialist",
+    featureLink: "Talk to us",
     typeNames: { tower: "Resort condominiums", midrise: "Mid-rise residences", townvilla: "Townvillas", single_attached: "Single-attached homes", single_detached: "Single-detached homes" },
   },
   project: {
@@ -537,7 +537,7 @@ export const content: SiteContent = {
     seeHomes: "See the homes",
     askAbout: "Ask about",
     askFloorPlans: "Ask for floor plans",
-    floorPlanPlaceholder: "Current floor plans are shared by our specialists, as layouts are updated per release.",
+    floorPlanPlaceholder: "We share the current floor plans personally, since layouts are updated with each release.",
     floorPlanDisclaimer: "Typical floor plan for reference only. Actual layout, dimensions, and availability are confirmed through the current Century inventory and official offer documents.",
     masterplanDisclaimer: "Illustrative masterplan, subject to change.",
     statusChips: { available: "Available", upcoming: "Upcoming", phase_dependent: "Planned" },
@@ -562,34 +562,34 @@ export const content: SiteContent = {
   projectsIndex: { heading: "Our developments", intro: "Two flagship developments by Century Properties, each with its own way of living." },
   about: {
     heading: "About the Sales Division",
-    lede: "Specialists for Azure North and Cerulean Residences, working with the developer's own materials.",
+    lede: "We know Azure North and Cerulean Residences inside and out, and we work from the developer's own materials.",
     bannerMediaId: "cer-aerial-estate",
     developmentsHeading: "Two developments, one team",
-    developmentsIntro: "Whether you are drawn to resort living in Pampanga or a beach-inspired estate in Cavite, the same specialists can walk you through both.",
+    developmentsIntro: "Whether you are drawn to resort living in Pampanga or a beach-inspired estate in Cavite, we can walk you through both.",
     intro: [
       "We're the Century Properties Sales Division. We help families and professionals explore Azure North in San Fernando, Pampanga and Cerulean Residences in General Trias, Cavite.",
-      "Prices, open units, and the latest floor plans change with each release, so our specialists share them personally, along with official documents from the developer.",
+      "Prices, open units, and the latest floor plans change with each release, so we share them with you personally, along with official documents from the developer.",
     ],
     stepsHeading: "How a specialist helps",
     steps: [
       { title: "Explore a development", body: "Browse the homes, amenities, and location at your own pace." },
-      { title: "Talk to a specialist", body: "Ask about prices, open units, and visits. We'll send you what's current." },
-      { title: "Decide at your own pace", body: "Take your time, with documents from the developer." },
+      { title: "Talk to us", body: "Ask us about prices, open units, and visits. We'll send you what's current." },
+      { title: "Decide at your own pace", body: "Take all the time you need. We'll be here, with documents from the developer." },
     ],
     sellerHeading: "Who you're dealing with",
-    sellerBody: "We are the sales division for these developments. Our specialists share information and documents from the developer, and prices and availability are always confirmed in the official offer documents.",
+    sellerBody: "We are the sales division for these developments. We share information and documents from the developer, and we always confirm prices and availability through the official offer documents.",
     sellerPending: "Seller identity and licensed broker details are being finalized.",
   },
   contact: {
     heading: "Contact us",
-    intro: "Leave your details and a Century Properties specialist will get in touch about the development you're interested in.",
+    intro: "Leave your details and we'll get in touch about the development you're interested in.",
     formHeading: "Send us a message",
     rowsPending: "",
     mediaId: "cer-aerial-village",
-    helpHeading: "What a specialist can share",
+    helpHeading: "What we can share with you",
     help: [
       { title: "Current prices and open units", body: "These change with each release, so we send what is current." },
-      { title: "The latest floor plans", body: "Layouts are updated per release and shared directly." },
+      { title: "The latest floor plans", body: "Layouts are updated with each release, and we'll share them with you directly." },
       { title: "Official developer documents", body: "Offer documents, and the registration details for each home." },
     ],
     visitHeading: "Visit in person",
@@ -628,38 +628,38 @@ export const content: SiteContent = {
       ],
     },
   },
-  notFound: { heading: "We couldn't find that page.", body: "It may have moved. Here are our two developments." },
+  notFound: { heading: "We couldn't find that page.", body: "It may have moved. Let's get you back on track with our two developments." },
   prompt: {
     details: {
       heading: "Some details are better shared personally.",
-      body: "Prices, open units, and the latest floor plans for {projectName} change often, so we don't post them here. Leave your name and number, and a Century Properties specialist will send you what's current.",
+      body: "Prices, open units, and the latest floor plans for {projectName} change often, so we don't post them here. Leave your name and number and we'll send you what's current.",
       button: "Send me the details",
     },
     gate: {
       heading: "Welcome to {projectName}.",
-      body: "We'd love to help you find the right home. Prices, open units, and floor plans are shared personally by a Century Properties specialist, so please tell us your name and number and they'll be in touch about {projectName}. After that, the whole site is yours to explore.",
+      body: "We'd love to help you find the right home. Prices, open units, and floor plans are something we share with you personally, so please tell us your name and number and we'll be in touch about {projectName}. After that, the whole site is yours to explore.",
       note: "Your name and number are needed to continue. It only takes a moment.",
       button: "Continue to {projectName}",
       continue: "Continue",
     },
     visit: {
       heading: "Would you like to see {projectName} in person?",
-      body: "A Century Properties specialist can help you plan a visit to the showroom and model homes at a time that suits you.",
+      body: "We can help you plan a visit to the showroom and model homes at a time that suits you.",
       button: "Help me plan a visit",
     },
     general: {
       heading: "Tell us what you're looking for.",
-      body: "Share a few details and a Century Properties specialist will help you compare Azure North and Cerulean Residences, or answer anything else on your mind.",
+      body: "Share a few details and we'll help you compare Azure North and Cerulean Residences, or answer anything else on your mind.",
       button: "Send",
       interestLabel: "I'm interested in",
       notSure: "Not sure yet",
     },
     dismiss: "Not now, keep exploring",
     close: "Close",
-    privacyLine: "A specialist will reach you using these details about {projectName} only.",
+    privacyLine: "We'll use these details to reach you about {projectName} only.",
     privacyLinkText: "Privacy Policy",
-    success: "Thank you, {firstName}. A specialist will be in touch soon. Enjoy exploring {projectName}.",
-    successGeneral: "Thank you, {firstName}. A specialist will be in touch soon.",
+    success: "Thank you, {firstName}. We'll be in touch soon. Enjoy exploring {projectName}.",
+    successGeneral: "Thank you, {firstName}. We'll be in touch soon.",
     error: "That didn't go through. Please try again in a moment.",
     rateLimited: "We've received a few requests from this connection. Please try again in a minute.",
     sending: "Sending...",

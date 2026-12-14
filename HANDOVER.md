@@ -81,3 +81,5 @@
 - Confirm which photos are actual photos and which are renderings, and which Azure North amenities are open today.
 
 - **Get a quote (2026-12-14):** every home card has a "Get a quote" button that opens `QuoteDialog` (`src/components/inquiry/QuoteDialog.tsx`, copy and contacts in `content.quote`). It lists the specialist contact channels supplied by the client (corrected set: Viber and WhatsApp on one number, call on another, Messenger, email, Facebook page; see `content.quote.specialists`), always shown, always closable, collects no data. The specialist is named generically until the client confirms a name and role. Contacts need Century approval (★C7, ★G1). The pop-up shows no prices.
+
+- **Voice (2026-12-14):** site copy now speaks directly to the visitor ("we", "you", "talk to us"), not in corporate third person. The home hero headline "Find a place to call home." is fixed by the client and must not change. Facts, specs, travel times, attributions and legal text were not altered. The privacy line was reworded ("We'll use these details to reach you about {projectName} only."), so `noticeVersion` is now 2026-12-v3.
