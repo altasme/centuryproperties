@@ -3,11 +3,17 @@ import { store } from "./storage";
 
 export type Visitor = { firstName: string; projectSlug: string | null };
 
+// "VAN" or "van" typed in capitals or lowercase reads as a name again: "Van".
+function tidy(n: string): string {
+  const t = n.trim();
+  return t === t.toUpperCase() || t === t.toLowerCase() ? t.toLowerCase().replace(/(^|[\s\-'])(\p{L})/gu, (_m, a, b) => a + b.toUpperCase()) : t;
+}
+
 // Read after mount so the prerendered HTML stays identical for everyone (no hydration mismatch).
 export function useVisitor(): Visitor | null {
   const [v, setV] = useState<Visitor | null>(null);
   useEffect(() => {
-    const read = () => setV(store.visitor());
+    const read = () => { const x = store.visitor(); setV(x && { ...x, firstName: tidy(x.firstName) }); };
     read();
     window.addEventListener("cp-visitor", read);
     window.addEventListener("storage", read);
