@@ -346,7 +346,7 @@ export const projects: Project[] = [
       { key: "sleep", title: "Sleep", body: "A home in a serene village setting.", ownershipNote: "Part of the Cerulean Residences Home Owners Association.", chip: "HOA", mediaId: "cer-architecture" },
       { key: "swim", title: "Swim", body: "A beach-inspired amenity area.", ownershipNote: "Part of the Cerulean Residences Home Owners Association.", chip: "HOA", mediaId: "cer-beach" },
       { key: "sports", title: "Sports", body: "An indoor multisport court within the clubhouse.", ownershipNote: "Part of the Cerulean Residences Home Owners Association.", chip: "HOA", mediaId: "cer-clubhouse" },
-      { key: "shop", title: "Shop", body: "A retail and commercial park, Century Lifepark, just outside the village gate.", ownershipNote: "Shop is a Century commercial and leasing asset. It is not part of the Cerulean Residences Home Owners Association amenities.", chip: "Commercial park", mediaId: "cer-clubhouse" },
+      { key: "shop", title: "Shop", body: "A retail and commercial park, Century Lifepark, just outside the village gate.", ownershipNote: "Shop is a Century commercial and leasing asset. It is not part of the Cerulean Residences Home Owners Association amenities.", chip: "Commercial park", mediaId: "cer-show-village-pool" },
     ],
     amenities: {
       heading: "Amenities for how you like to spend your time",
