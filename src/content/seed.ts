@@ -346,7 +346,7 @@ export const projects: Project[] = [
       { key: "sleep", title: "Sleep", body: "A home in a serene village setting.", ownershipNote: "Part of the Cerulean Residences Home Owners Association.", chip: "HOA", mediaId: "cer-architecture" },
       { key: "swim", title: "Swim", body: "A beach-inspired amenity area.", ownershipNote: "Part of the Cerulean Residences Home Owners Association.", chip: "HOA", mediaId: "cer-beach" },
       { key: "sports", title: "Sports", body: "An indoor multisport court within the clubhouse.", ownershipNote: "Part of the Cerulean Residences Home Owners Association.", chip: "HOA", mediaId: "cer-clubhouse" },
-      { key: "shop", title: "Shop", body: "A retail and commercial park, Century Lifepark, just outside the village gate.", ownershipNote: "Shop is a Century commercial and leasing asset. It is not part of the Cerulean Residences Home Owners Association amenities.", chip: "Commercial park", mediaId: "cer-show-village" },
+      { key: "shop", title: "Shop", body: "A retail and commercial park, Century Lifepark, just outside the village gate.", ownershipNote: "Shop is a Century commercial and leasing asset. It is not part of the Cerulean Residences Home Owners Association amenities.", chip: "Commercial park", mediaId: "cer-clubhouse" },
     ],
     amenities: {
       heading: "Amenities for how you like to spend your time",
@@ -478,6 +478,14 @@ export const projects: Project[] = [
 export const content: SiteContent = {
   brand: { name: "Century Properties", division: "Sales Division", descriptor: "We are the Century Properties Sales Division. We will help you explore Azure North and Cerulean Residences at your own pace." },
   nav: { projects: "Our projects", about: "About", contact: "Contact", cta: "Talk to us", menu: "Menu", closeMenu: "Close menu", skip: "Skip to content", home: "Home", allProjects: "All developments" },
+  chat: {
+    open: "Chat with us",
+    heading: "Chat with us",
+    body: "Pick the app you like best and say hello. We are happy to help.",
+    close: "Close chat",
+    message: "Hello, I'd like to know more about {projectName}.",
+    messageGeneral: "Hello, I'd like to know more about your homes.",
+  },
   quote: {
     button: "Get a quote",
     heading: "How would you like to reach us?",

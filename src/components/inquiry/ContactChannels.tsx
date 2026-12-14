@@ -2,18 +2,18 @@ import { Globe, Mail, MessageCircle, MessageSquare, Phone, type LucideIcon } fro
 import { getContent } from "../../content/getContent";
 import { track } from "../../lib/analytics";
 
-type Kind = "call" | "viber" | "whatsapp" | "email" | "messenger" | "facebook";
-const ICON: Record<Kind, LucideIcon> = { call: Phone, viber: MessageCircle, whatsapp: MessageCircle, email: Mail, messenger: MessageSquare, facebook: Globe };
+export type Kind = "call" | "viber" | "whatsapp" | "email" | "messenger" | "facebook";
+export const ICON: Record<Kind, LucideIcon> = { call: Phone, viber: MessageCircle, whatsapp: MessageCircle, email: Mail, messenger: MessageSquare, facebook: Globe };
 const digits = (v: string) => v.replace(/[^\d]/g, "");
 /** 09xx numbers to international form without the plus (639xx...). */
 const intl = (v: string) => { const d = digits(v); return d.startsWith("0") ? "63" + d.slice(1) : d; };
 
-function href(kind: Kind, value: string, home?: string): string {
+export function href(kind: Kind, value: string, home?: string, text?: string): string {
   const subject = home ? `Quote request: ${home}` : "Quote request";
   switch (kind) {
     case "call": return `tel:+${intl(value)}`;
     case "viber": return `viber://chat?number=%2B${intl(value)}`;
-    case "whatsapp": return `https://wa.me/${intl(value)}?text=${encodeURIComponent(home ? `Hello, I'd like a quote for ${home}.` : "Hello, I'd like a quote.")}`;
+    case "whatsapp": return `https://wa.me/${intl(value)}?text=${encodeURIComponent(text ?? (home ? `Hello, I'd like a quote for ${home}.` : "Hello, I'd like a quote."))}`;
     case "email": return `mailto:${value}?subject=${encodeURIComponent(subject)}`;
     case "messenger": return `https://m.me/${value}`;
     default: return value;

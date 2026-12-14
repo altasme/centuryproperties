@@ -7,6 +7,7 @@ import { Header } from "./Header";
 import { Footer } from "./Footer";
 import { SkipLinks } from "./SkipLinks";
 import { StickyCta } from "./StickyCta";
+import { ChatWidget } from "../inquiry/ChatWidget";
 
 function ScrollManager() {
   const { pathname, hash } = useLocation();
@@ -33,6 +34,7 @@ export function Layout() {
       </main>
       <Footer />
       <StickyCta />
+      <ChatWidget />
       <InquiryPrompt />
       <QuoteDialog />
     </InquiryProvider>

@@ -169,6 +169,7 @@ export interface SiteContent {
     button: string; heading: string; body: string; bodyGeneral: string; close: string; footnote: string;
     specialists: { name: string; role: string; channels: { kind: "call" | "viber" | "whatsapp" | "email" | "messenger" | "facebook"; label: string; value: string }[] }[];
   };
+  chat: { open: string; heading: string; body: string; close: string; message: string; messageGeneral: string };
   welcome: { heading: string; body: string; planLink: string; otherLink: string; clear: string; homeBody: string;
     hello: string; plansNote: string; visitNote: string; visitReach: string; bandHeading: string; bandBody: string; bandLink: string; contactHeading: string; contactBody: string };
   home: {
