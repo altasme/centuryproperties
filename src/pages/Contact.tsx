@@ -1,8 +1,8 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, ExternalLink, FileText, LayoutPanelLeft, MapPin, Tag } from "lucide-react";
-import { getContent, getFlagships, fill } from "../content/getContent";
+import { getContent, getFlagships } from "../content/getContent";
 import { Seo } from "../lib/seo";
-import { useVisitor, useCaptured } from "../lib/inquiry/useVisitor";
+import { useCaptured } from "../lib/inquiry/useVisitor";
 import { ContactChannels } from "../components/inquiry/ContactChannels";
 import { InlineInquiry } from "../components/inquiry/InlineInquiry";
 import { ResponsiveImage } from "../components/ui/ResponsiveImage";
@@ -15,7 +15,6 @@ export default function Contact() {
   const t = getContent();
   const c = t.contact;
   const captured = useCaptured();
-  const visitor = useVisitor();
   const projects = getFlagships();
   const visits = projects.filter((p) => p.visit.place);
   return (
