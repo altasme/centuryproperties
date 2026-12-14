@@ -485,20 +485,8 @@ export const content: SiteContent = {
     bodyGeneral: "Pick whichever is easiest for you, and your specialist will take it from there.",
     close: "Close",
     footnote: "Prices and availability are confirmed by your specialist through official Century Properties documents.",
-    // Supplied by the client 2026-12-14. Numbers are stored as typed; links are built in QuoteDialog.
+    // Empty until the client confirms the specialist contact details. The "Get a quote" button stays hidden while this list is empty.
     specialists: [
-      {
-        name: "Century Properties Sales Specialist",
-        role: "Sales Division",
-        channels: [
-          { kind: "viber", label: "Viber", value: "0927-129-2706" },
-          { kind: "whatsapp", label: "WhatsApp", value: "0927-129-2706" },
-          { kind: "call", label: "Call", value: "0924-164-2386" },
-          { kind: "messenger", label: "Messenger", value: "1ADqsM5oDH" },
-          { kind: "email", label: "Email", value: "romeoreyes.century@gmail.com" },
-          { kind: "facebook", label: "Facebook page", value: "https://www.facebook.com/share/1N1JnSU25E/" },
-        ],
-      },
     ],
   },
   welcome: {
