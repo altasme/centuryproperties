@@ -40,7 +40,9 @@ export const onRequest: PagesFunction<Env> = async (ctx) => {
 
   // 4. Turnstile.
   const token = typeof b.turnstileToken === "string" ? b.turnstileToken : "";
-  if (env.TURNSTILE_SECRET) {
+  if (siteId === "preview" && env.ALLOW_UNVERIFIED_PREVIEW === "1") {
+    // Preview hosts (workers.dev, localhost) are not on the Turnstile widget, so the honeypot and rate limit are the only checks there.
+  } else if (env.TURNSTILE_SECRET) {
     const form = new FormData();
     form.append("secret", env.TURNSTILE_SECRET);
     form.append("response", token);
@@ -49,7 +51,7 @@ export const onRequest: PagesFunction<Env> = async (ctx) => {
     const vr = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", { method: "POST", body: form });
     const vj = (await vr.json().catch(() => ({}))) as { success?: boolean };
     if (!vj.success) { log(400, { site: siteId, reason: "turnstile" }); return json(400, { ok: false, errors: { turnstile: "failed" } }); }
-  } else if (!(siteId === "preview" && env.ALLOW_UNVERIFIED_PREVIEW === "1")) {
+  } else {
     log(503, { site: siteId, reason: "turnstile_unconfigured" });
     return json(503, { ok: false });
   }

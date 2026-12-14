@@ -6,6 +6,7 @@ import { track } from "../../lib/analytics";
 import { PROMPT } from "../../config/inquiry";
 import { useInquiry } from "../../lib/inquiry/InquiryContext";
 import { useCaptured } from "../../lib/inquiry/useVisitor";
+import { useSpecialists } from "../../lib/useSpecialists";
 import { href, ICON, shown, type Kind } from "./ContactChannels";
 
 const KINDS: Kind[] = ["messenger", "viber", "whatsapp", "call"];
@@ -16,6 +17,7 @@ export function ChatWidget() {
   const { pathname } = useLocation();
   const { state, pageContext } = useInquiry();
   const captured = useCaptured();
+  const specialists = useSpecialists();
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const onProject = pathname.startsWith("/projects/");
@@ -35,7 +37,7 @@ export function ChatWidget() {
   if (pathname.startsWith("/admin") || state.open || (PROMPT.required && onProject && !captured)) return null;
 
   const s = c.chat;
-  const spec = c.quote.specialists[0];
+  const spec = specialists[0];
   const channels = spec ? KINDS.map((k) => spec.channels.find((ch) => ch.kind === k)).filter((x): x is NonNullable<typeof x> => !!x) : [];
   if (!channels.length) return null;
   const text = project ? fill(s.message, { projectName: project.name }) : s.messageGeneral;

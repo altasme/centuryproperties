@@ -1,6 +1,6 @@
 import { Globe, Mail, MessageCircle, MessageSquare, Phone, type LucideIcon } from "lucide-react";
-import { getContent } from "../../content/getContent";
 import { track } from "../../lib/analytics";
+import { useSpecialists } from "../../lib/useSpecialists";
 
 export type Kind = "call" | "viber" | "whatsapp" | "email" | "messenger" | "facebook";
 export const ICON: Record<Kind, LucideIcon> = { call: Phone, viber: MessageCircle, whatsapp: MessageCircle, email: Mail, messenger: MessageSquare, facebook: Globe };
@@ -24,11 +24,11 @@ export const shown = (kind: Kind, value: string) => (kind === "call" || kind ===
 
 /** The specialist contact channels as tappable rows. Used by the quote pop-up and the Contact page. */
 export function ContactChannels({ homeName, projectSlug, componentSlug, variant = "card" }: { homeName?: string; projectSlug?: string; componentSlug?: string; variant?: "card" | "dark" }) {
-  const q = getContent().quote;
+  const specialists = useSpecialists();
   if (variant === "dark") {
     return (
       <>
-        {q.specialists.map((s) => (
+        {specialists.map((s) => (
           <ul key={s.name} className="flex flex-wrap gap-3">
             {s.channels.filter((c) => c.kind !== "facebook").map((c) => {
               const Icon = ICON[c.kind];
@@ -49,7 +49,7 @@ export function ContactChannels({ homeName, projectSlug, componentSlug, variant 
   }
   return (
     <>
-      {q.specialists.map((s) => (
+      {specialists.map((s) => (
         <div key={s.name} className="mt-5">
           <p className="text-[16px] font-semibold text-ink">{s.name}</p>
           <p className="text-[14.5px] text-muted">{s.role}</p>

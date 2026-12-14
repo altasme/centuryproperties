@@ -3,6 +3,7 @@ import { Bath, BedDouble, CarFront, ChevronDown, Ruler } from "lucide-react";
 import type { PublicComponent, PublicProject } from "../../content/getContent";
 import { getContent } from "../../content/getContent";
 import { openQuote } from "../inquiry/QuoteDialog";
+import { useSpecialists } from "../../lib/useSpecialists";
 import { Chip } from "../ui/Chip";
 import { Reveal } from "../ui/Reveal";
 import { ResponsiveImage } from "../ui/ResponsiveImage";
@@ -45,6 +46,7 @@ function Rooms({ rooms }: { rooms: Record<string, string[]> }) {
 
 export function ComponentCard({ project, c, wide, anchorId }: { project: PublicProject; c: PublicComponent; wide?: boolean; anchorId?: string }) {
   const t = getContent().project;
+  const specialists = useSpecialists();
   const rows = specRowsFor(c);
   return (
     <article id={anchorId} className={`relative flex h-full flex-col overflow-hidden rounded-lg bg-white ring-1 ring-line ${wide ? "lg:grid lg:grid-cols-2" : ""}`}>
@@ -90,7 +92,7 @@ export function ComponentCard({ project, c, wide, anchorId }: { project: PublicP
         )}
         {c.rooms && <Rooms rooms={c.rooms} />}
         <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-2 pt-6">
-          {getContent().quote.specialists.length > 0 && (
+          {specialists.length > 0 && (
           <button onClick={(e) => openQuote({ homeName: c.name, projectSlug: project.slug, componentSlug: c.slug, opener: e.currentTarget })}
             className="inline-flex min-h-12 items-center rounded-md border-2 border-cp-green px-5 text-[15px] font-semibold text-cp-green transition-colors hover:bg-cp-green hover:text-white">
             {getContent().quote.button}

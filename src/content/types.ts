@@ -162,12 +162,14 @@ export interface PromptCopy {
   errors: { firstName: string; mobile: string; email: string };
 }
 
+export interface Specialist { name: string; role: string; channels: { kind: "call" | "viber" | "whatsapp" | "email" | "messenger" | "facebook"; label: string; value: string }[] }
+
 export interface SiteContent {
   brand: { name: string; division: string; descriptor: string };
   nav: { projects: string; about: string; contact: string; cta: string; menu: string; closeMenu: string; skip: string; home: string; allProjects: string };
   quote: {
     button: string; heading: string; body: string; bodyGeneral: string; close: string; footnote: string;
-    specialists: { name: string; role: string; channels: { kind: "call" | "viber" | "whatsapp" | "email" | "messenger" | "facebook"; label: string; value: string }[] }[];
+    specialists: Specialist[];
   };
   chat: { open: string; heading: string; body: string; close: string; message: string; messageGeneral: string };
   welcome: { heading: string; body: string; planLink: string; otherLink: string; clear: string; homeBody: string;

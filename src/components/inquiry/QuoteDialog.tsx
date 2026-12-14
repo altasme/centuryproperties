@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { X } from "lucide-react";
 import { ContactChannels } from "./ContactChannels";
 import { getContent, fill } from "../../content/getContent";
+import { useSpecialists } from "../../lib/useSpecialists";
 import { track } from "../../lib/analytics";
 
 export type QuoteRequest = { homeName?: string; projectSlug?: string; componentSlug?: string; opener?: HTMLElement | null };
@@ -11,6 +12,7 @@ export const openQuote = (r: QuoteRequest) => window.dispatchEvent(new CustomEve
 /** "Get a quote" contact pop-up: the visitor picks how to reach a specialist. Always closable; no form, no data collected. */
 export function QuoteDialog() {
   const q = getContent().quote;
+  const specialists = useSpecialists();
   const [req, setReq] = useState<QuoteRequest | null>(null);
   const panel = useRef<HTMLDivElement>(null);
   const opener = useRef<HTMLElement | null>(null);
@@ -40,7 +42,7 @@ export function QuoteDialog() {
     return () => { document.body.style.overflow = prev; document.removeEventListener("keydown", key); };
   }, [req]);
 
-  if (!req || !q.specialists.length) return null;
+  if (!req || !specialists.length) return null;
   return (
     <div className="fixed inset-0 z-[70] flex items-end justify-center sm:items-center sm:p-4">
       <button aria-label={q.close} tabIndex={-1} onClick={close} className="absolute inset-0 cursor-default bg-teal/70 motion-safe:animate-[fade_250ms_ease-out]" />

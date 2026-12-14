@@ -1,5 +1,6 @@
 // Cloudflare Turnstile (managed mode). Renders nothing until VITE_TURNSTILE_SITE_KEY is set.
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { siteId } from "../../lib/site";
 
 declare global { interface Window { turnstile?: { render: (el: HTMLElement, o: Record<string, unknown>) => string; remove: (id: string) => void } } }
 const SITE_KEY = import.meta.env.VITE_TURNSTILE_SITE_KEY as string | undefined;
@@ -18,13 +19,16 @@ function load(): Promise<void> {
 
 export function Turnstile({ onToken }: { onToken: (t: string) => void }) {
   const ref = useRef<HTMLDivElement>(null);
+  const [on, setOn] = useState(false);
+  // Preview hosts are not on the widget's domain list, so no widget there. Decided after mount to keep hydration stable.
+  useEffect(() => { setOn(!!SITE_KEY && siteId() !== "preview"); }, []);
   useEffect(() => {
-    if (!SITE_KEY) { onToken("unconfigured"); return; }
+    if (!on) { onToken("unconfigured"); return; }
     let id: string | undefined;
     load().then(() => {
       if (ref.current && window.turnstile) id = window.turnstile.render(ref.current, { sitekey: SITE_KEY, appearance: "interaction-only", callback: onToken, "expired-callback": () => onToken("") });
     }).catch(() => onToken(""));
     return () => { if (id) window.turnstile?.remove(id); };
-  }, [onToken]);
-  return SITE_KEY ? <div ref={ref} /> : null;
+  }, [onToken, on]);
+  return on ? <div ref={ref} /> : null;
 }

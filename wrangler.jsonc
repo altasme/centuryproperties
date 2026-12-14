@@ -8,5 +8,10 @@
   "d1_databases": [
     { "binding": "DB", "database_name": "century-sales", "database_id": "e3cbadf0-5789-457e-98f2-da707301cb78", "migrations_dir": "migrations" }
   ],
+  "workers_dev": true,
+  "routes": [
+    { "pattern": "cpwebsite1.altasme.com", "custom_domain": true },
+    { "pattern": "cpwebsite2.altasme.com", "custom_domain": true }
+  ],
   "vars": { "ALLOW_UNVERIFIED_PREVIEW": "1" }
 }

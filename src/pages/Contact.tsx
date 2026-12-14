@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, ExternalLink, FileText, LayoutPanelLeft, MapPin, Tag } from "lucide-react";
 import { getContent, getFlagships } from "../content/getContent";
 import { Seo } from "../lib/seo";
+import { useSpecialists } from "../lib/useSpecialists";
 import { useCaptured } from "../lib/inquiry/useVisitor";
 import { ContactChannels } from "../components/inquiry/ContactChannels";
 import { InlineInquiry } from "../components/inquiry/InlineInquiry";
@@ -13,6 +14,7 @@ const ICONS = [Tag, LayoutPanelLeft, FileText];
 
 export default function Contact() {
   const t = getContent();
+  const specialists = useSpecialists();
   const c = t.contact;
   const captured = useCaptured();
   const projects = getFlagships();
@@ -72,7 +74,7 @@ export default function Contact() {
 
           <div className="order-first lg:order-2 lg:col-span-7">
             <div>
-              {t.quote.specialists.length > 0 && (
+              {specialists.length > 0 && (
                 <div className="mb-8 rounded-lg bg-white p-6 ring-1 ring-line lg:p-7">
                   <h2 className="text-[26px] leading-tight lg:text-[30px]">{c.directHeading}</h2>
                   <p className="mt-2 text-[16px] leading-relaxed text-muted">{c.directBody}</p>

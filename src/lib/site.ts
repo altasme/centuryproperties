@@ -5,10 +5,12 @@ export function siteId(): string {
   return document.querySelector('meta[name="cp-site"]')?.getAttribute("content") || "preview";
 }
 
+import type { Specialist } from "../content/types";
+
 export interface RuntimeConfig {
   ga4: string | null;
   pixel: string | null;
-  contact: { phone?: string; email?: string; address?: string; hours?: string; socials?: { label: string; url: string }[] } | null;
+  contact: { phone?: string; email?: string; address?: string; hours?: string; socials?: { label: string; url: string }[]; specialists?: Specialist[] } | null;
 }
 
 /** Per-host values injected by the edge middleware as <script id="cp-runtime">. Null before ★C7 / ★C8. */
