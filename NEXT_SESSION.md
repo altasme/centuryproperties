@@ -119,6 +119,8 @@ Excluded on purpose (see `docs/source-notes.md` §2): images marked "Image creat
 
 - Videos: `public/video/*.mp4` (compressed from the client zip), `HomeVideo` component, `tab.video` in the seed. The Worker serves `video/` with byte ranges (needed by Safari). See HANDOVER section 5 for the client questions.
 
+- Render labels removed on the user's instruction (2026-12-14), overriding CLAUDE.md §6.4 and §12.4. Do not re-add without asking. Home hero copy was made more readable (stronger scrim, larger support text).
+
 ## 8. Open work, in suggested order
 
 1. Done: build committed and pushed. Keep committing as you go (push needs user approval when the safety check blocks it).

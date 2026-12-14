@@ -1,4 +1,4 @@
-// Responsive image with automatic "Artist's perspective" / "Actual photo" labels (spec §6.4, §12.4).
+// Responsive image. Only actual photos carry a label; the render label was removed at the client's request.
 import type { CSSProperties } from "react";
 import { getContent, getMedia } from "../../content/getContent";
 import type { MediaCategory } from "../../content/types";
@@ -32,7 +32,7 @@ export function src(id: string, max = 1200): string {
 
 export function MediaLabel({ category, position = "bottom-left", posClass }: { category: MediaCategory; position?: "top-left" | "bottom-left" | "bottom-right"; posClass?: string }) {
   const t = getContent().project;
-  const text = isRendering(category) ? t.artistLabel : category === "actual_photo" ? t.photoLabel : null;
+  const text = category === "actual_photo" ? t.photoLabel : null;
   if (!text) return null;
   const pos = posClass ?? { "top-left": "left-3 top-3", "bottom-left": "left-3 bottom-3", "bottom-right": "right-3 bottom-3" }[position];
   return (

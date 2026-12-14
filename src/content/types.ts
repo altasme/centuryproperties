@@ -176,7 +176,7 @@ export interface SiteContent {
   project: {
     sectionNav: Record<"overview" | "homes" | "amenities" | "location" | "gallery" | "plans" | "visit", string>;
     seeHomes: string; askAbout: string; askFloorPlans: string; floorPlanPlaceholder: string;
-    floorPlanDisclaimer: string; masterplanDisclaimer: string; artistLabel: string; photoLabel: string;
+    floorPlanDisclaimer: string; masterplanDisclaimer: string; photoLabel: string;
     statusChips: Record<"available" | "upcoming" | "phase_dependent", string>;
     upcomingNote: string; plannedNote: string;
     regulatoryHeading: string; regulatoryPending: string; openMaps: string;

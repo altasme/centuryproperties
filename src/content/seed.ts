@@ -501,7 +501,6 @@ export const content: SiteContent = {
     floorPlanPlaceholder: "Current floor plans are shared by our specialists, as layouts are updated per release.",
     floorPlanDisclaimer: "Typical floor plan for reference only. Actual layout, dimensions, and availability are confirmed through the current Century inventory and official offer documents.",
     masterplanDisclaimer: "Illustrative masterplan, subject to change.",
-    artistLabel: "Artist's perspective",
     photoLabel: "Actual photo",
     statusChips: { available: "Available", upcoming: "Upcoming", phase_dependent: "Planned" },
     upcomingNote: "An upcoming amenity, per the developer.",
@@ -548,7 +547,7 @@ export const content: SiteContent = {
   },
   footer: {
     operatedBy: "This website is operated by the Century Properties Sales Division.",
-    reference: "Project details, images, floor plans, and specifications are for reference only and may change without prior notice. Images labelled 'Artist's perspective' are illustrations. Prices and availability are confirmed only through official Century Properties offer documents.",
+    reference: "Project details, images, floor plans, and specifications are for reference only and may change without prior notice. Prices and availability are confirmed only through official Century Properties offer documents.",
     copyright: "© {year} Century Properties Group. Used with permission.",
     privacy: "Privacy Policy",
     terms: "Terms",
@@ -575,7 +574,6 @@ export const content: SiteContent = {
       sections: [
         { heading: "Reference only", body: "Project details, images, floor plans, and specifications on this website are for reference only and may change without prior notice." },
         { heading: "Offers", body: "Prices, availability, and terms are confirmed only through official Century Properties offer documents." },
-        { heading: "Images", body: "Images labelled 'Artist's perspective' are illustrations." },
       ],
     },
   },
