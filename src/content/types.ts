@@ -171,7 +171,7 @@ export interface SiteContent {
   };
   chat: { open: string; heading: string; body: string; close: string; message: string; messageGeneral: string };
   welcome: { heading: string; body: string; planLink: string; otherLink: string; clear: string; homeBody: string;
-    hello: string; plansNote: string; visitNote: string; visitReach: string; bandHeading: string; bandBody: string; bandLink: string; contactHeading: string; contactBody: string };
+    hello: string; plansNote: string; visitNote: string; visitReach: string; bandHeading: string; bandBody: string; bandLink: string; };
   home: {
     eyebrow: string; heading: string; support: string; explore: string;
     intro: string; introLink: string;

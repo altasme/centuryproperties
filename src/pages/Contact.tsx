@@ -80,12 +80,7 @@ export default function Contact() {
                   <ContactChannels />
                 </div>
               )}
-              {captured ? (
-                <div className="rounded-lg bg-white p-7 ring-1 ring-line">
-                  <h2 className="font-display text-[28px] leading-tight text-ink">{t.welcome.contactHeading}</h2>
-                  <p className="mt-3 text-[17px] leading-relaxed text-muted">{visitor ? fill(t.welcome.contactBody, { firstName: visitor.firstName }) : t.welcome.visitNote}</p>
-                </div>
-              ) : (
+              {!captured && (
                 <InlineInquiry id="contact-form" trigger="contact" projectSlug={null} heading={t.prompt.general.heading} body={t.prompt.general.body} submitLabel={t.prompt.general.button} />
               )}
             </div>

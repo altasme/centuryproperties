@@ -523,8 +523,6 @@ export const content: SiteContent = {
     bandHeading: "You're in good hands, {firstName}.",
     bandBody: "We have your details and we will be in touch. Until then, take your time with both developments.",
     bandLink: "Explore {projectName}",
-    contactHeading: "We have your details.",
-    contactBody: "There is nothing more to fill in, {firstName}. We will reach you on the number you gave.",
   },
   home: {
     eyebrow: "Century Properties, Sales Division",
