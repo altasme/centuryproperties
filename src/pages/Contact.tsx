@@ -7,7 +7,6 @@ import { useCaptured } from "../lib/inquiry/useVisitor";
 import { ContactChannels } from "../components/inquiry/ContactChannels";
 import { InlineInquiry } from "../components/inquiry/InlineInquiry";
 import { ResponsiveImage } from "../components/ui/ResponsiveImage";
-import { ContactRows } from "../components/layout/ContactRows";
 import { Reveal } from "../components/ui/Reveal";
 
 const ICONS = [Tag, LayoutPanelLeft, FileText];
@@ -49,7 +48,6 @@ export default function Contact() {
                   );
                 })}
               </ul>
-              <ContactRows />
             </Reveal>
 
             {visits.length > 0 && (
