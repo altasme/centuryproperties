@@ -49,7 +49,6 @@ export function ComponentCard({ project, c, wide, anchorId }: { project: PublicP
   const rows = specRowsFor(c);
   return (
     <article id={anchorId} className={`relative flex h-full flex-col overflow-hidden rounded-lg bg-white ring-1 ring-line ${wide ? "lg:grid lg:grid-cols-2" : ""}`}>
-      {c.unverified && <p className="absolute left-0 right-0 top-0 z-[2] bg-[#7A4A06] px-3 py-1 text-center text-[12px] font-semibold text-white">{t.previewBanner}</p>}
       {c.coverMediaId
         ? <ResponsiveImage id={c.coverMediaId} sizes={wide ? "(min-width:1024px) 50vw, 100vw" : "(min-width:1024px) 33vw, 100vw"} className={wide ? "aspect-[4/3] lg:aspect-auto lg:min-h-[420px]" : "aspect-[4/3]"} label="top-left" />
         : <div className="flex aspect-[4/3] items-end bg-[linear-gradient(135deg,var(--p-tint),color-mix(in_srgb,var(--p-accent)_18%,white))] p-6" aria-hidden="true"><span className="font-display text-[34px] leading-none text-[color:var(--p-deep)]/70">{c.name}</span></div>}

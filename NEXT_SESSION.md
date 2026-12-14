@@ -121,6 +121,8 @@ Excluded on purpose (see `docs/source-notes.md` §2): images marked "Image creat
 
 - Render labels removed on the user's instruction (2026-12-14), overriding CLAUDE.md §6.4 and §12.4. Do not re-add without asking. Home hero copy was made more readable (stronger scrim, larger support text).
 
+- The "Preview only" banner was removed on the user's instruction (2026-12-14). Preview deploys show unverified homes with no banner, so keep the workers.dev site noindex and private.
+
 ## 8. Open work, in suggested order
 
 1. Done: build committed and pushed. Keep committing as you go (push needs user approval when the safety check blocks it).

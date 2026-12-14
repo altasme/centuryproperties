@@ -45,6 +45,8 @@
 
 - Client decision (2026-12-14): the "Artist's perspective" image label and its footer and Terms sentences were removed everywhere on the client's instruction. Spec §6.4 and §12.4 required them; renders now carry no label (actual photos still show "Actual photo"). Confirm with Century legal or compliance before launch.
 
+- Client decision (2026-12-14): the "Preview only. Registration numbers pending" banner on homes was removed everywhere. Production builds still hide any home that lacks LTS and AA numbers (`npm run build`); only the preview build (`build:preview`, used for the workers.dev site) shows them, now without a banner. Do not point a public domain at the preview build.
+
 ## 6. Launch-integrity status
 - [ ] ★G1 brand authorization: not received
 - [ ] ★G2 broker name and PRC license: not received

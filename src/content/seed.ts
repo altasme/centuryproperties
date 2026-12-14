@@ -519,7 +519,6 @@ export const content: SiteContent = {
     lightbox: { close: "Close", prev: "Previous image", next: "Next image" },
     roomsHeading: "Rooms",
     unitTypes: "Unit types",
-    previewBanner: "Preview only. Registration numbers pending; not for public release.",
     video: { play: "Play video", note: "Developer video. Starts with sound when played." },
   },
   projectsIndex: { heading: "Our developments", intro: "Two flagship developments by Century Properties, each with its own way of living." },

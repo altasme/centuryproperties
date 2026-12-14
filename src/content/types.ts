@@ -183,7 +183,7 @@ export interface SiteContent {
     galleryFilters: Record<string, string>; galleryAll: string; showMore: string;
     compareShow: string; compareHide: string; specLabels: Record<string, string>;
     alsoHeading: string; pillarsHeading: string; lightbox: { close: string; prev: string; next: string };
-    roomsHeading: string; unitTypes: string; previewBanner: string;
+    roomsHeading: string; unitTypes: string;
     video: { play: string; note: string };
   };
   projectsIndex: { heading: string; intro: string };
