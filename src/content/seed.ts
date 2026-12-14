@@ -551,7 +551,6 @@ export const content: SiteContent = {
     upcomingNote: "An upcoming amenity, per the developer.",
     plannedNote: "Planned amenities. Availability is confirmed with each phase.",
     regulatoryHeading: "Project registration details",
-    regulatoryPending: "Registration details pending",
     openMaps: "Open in Google Maps",
     galleryFilters: { aerial: "Aerial", exterior_render: "Exteriors", interior_render: "Interiors", actual_photo: "Actual photos", amenity: "Amenities", masterplan: "Masterplan" },
     galleryAll: "All",

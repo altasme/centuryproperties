@@ -9,7 +9,7 @@
     "preview": "vite preview",
     "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p functions/tsconfig.json",
     "images": "node scripts/process-images.mjs",
-    "build:preview": "VITE_PREVIEW_UNVERIFIED=1 vite-react-ssg build && node scripts/postbuild.mjs",
+    "build:preview": "vite-react-ssg build && node scripts/postbuild.mjs",
     "audit": "node --experimental-strip-types scripts/audit-copy.mjs",
     "deploy": "npm run build:preview && node scripts/upload-kv.mjs && wrangler deploy"
   },

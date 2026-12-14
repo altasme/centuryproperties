@@ -189,7 +189,7 @@ export interface SiteContent {
     floorPlanDisclaimer: string; masterplanDisclaimer: string;
     statusChips: Record<"available" | "upcoming" | "phase_dependent", string>;
     upcomingNote: string; plannedNote: string;
-    regulatoryHeading: string; regulatoryPending: string; openMaps: string;
+    regulatoryHeading: string; openMaps: string;
     galleryFilters: Record<string, string>; galleryAll: string; showMore: string;
     compareShow: string; compareHide: string; specLabels: Record<string, string>;
     alsoHeading: string; pillarsHeading: string; lightbox: { close: string; prev: string; next: string };

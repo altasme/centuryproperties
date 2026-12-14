@@ -1,13 +1,11 @@
 // The only way public components read content (spec §5).
 // Build order: published.json snapshot (from R2, when present at build) then seed.ts fallback.
-// Publish rules (§12): components without LTS and AA numbers are hidden in production builds.
-// Preview builds (VITE_PREVIEW_UNVERIFIED=1) show them with a visible "preview only" marker.
+// Client override 2026-12-14: homes are shown whether or not their LTS and AA numbers are on file (spec §0.5, §12.1 relaxed).
+// Numbers that are on file still render through lib/regulatory.ts; nothing is shown for numbers that are not.
 import { projects as seedProjects, content as seedContent } from "./seed";
 import mediaList from "./media.generated.json";
 import type { Media, Project, ProjectComponent, SiteContent } from "./types";
 import { checkComponent, checkProject } from "./validate";
-
-export const PREVIEW_UNVERIFIED = import.meta.env.VITE_PREVIEW_UNVERIFIED === "1";
 
 export interface PublicComponent extends ProjectComponent { unverified: boolean }
 export interface PublicProject extends Omit<Project, "components"> { components: PublicComponent[] }
@@ -19,7 +17,6 @@ function publish(p: Project): PublicProject | null {
   const components = p.components
     .filter((c) => c.isPublished)
     .map((c) => ({ ...c, unverified: !checkComponent(p, c).ok }))
-    .filter((c) => PREVIEW_UNVERIFIED || !c.unverified)
     .sort((a, b) => a.displayOrder - b.displayOrder);
   return { ...p, components };
 }
