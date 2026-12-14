@@ -613,9 +613,9 @@ export const content: SiteContent = {
       button: "Send me the details",
     },
     gate: {
-      heading: "One step before you explore {projectName}",
-      body: "Prices, open units, and floor plans for {projectName} are shared personally by a Century Properties specialist, so we ask for your name and mobile number first. A specialist will contact you about {projectName}.",
-      note: "Your name and mobile number are needed to continue.",
+      heading: "Welcome to {projectName}.",
+      body: "We'd love to help you find the right home. Prices, open units, and floor plans are shared personally by a Century Properties specialist, so please tell us your name and number and they'll be in touch about {projectName}. After that, the whole site is yours to explore.",
+      note: "Your name and number are needed to continue. It only takes a moment.",
       button: "Continue to {projectName}",
       continue: "Continue",
     },
