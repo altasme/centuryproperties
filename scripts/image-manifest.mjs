@@ -84,7 +84,7 @@ export const IMAGES = [
     alt: "The Isla second floor plan with master bedroom, two bedrooms, two baths, and balcony" },
 
   // ---------- Azure North ----------
-  { id: "azn-hero", src: "adeck/a-003-002.jpg", source: "azn deck p3", project: "azure-north", category: "exterior_render",
+  { id: "azn-hero", src: "custom/azn-hero.webp", source: "client-supplied hero render, ToWebP_5 upload, 2026-12-14 (previous hero: azn deck p3)", quality: 88, project: "azure-north", category: "exterior_render",
     alt: "Monaco, Bali, and Barbados towers lit at dusk above the beach lagoon at Azure North" },
   { id: "azn-cove", src: "adeck/a-001-000.jpg", source: "azn deck p1", project: "azure-north", category: "aerial",
     alt: "The man-made beach cove at Azure North seen from above, with white sand around clear water" },

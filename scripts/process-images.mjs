@@ -1,5 +1,6 @@
 // Builds responsive WebP images in public/images and src/content/media.generated.json.
-// Usage: IMG_SRC=<extraction folder> node scripts/process-images.mjs
+// Usage: IMG_SRC=<extraction folder> [ONLY=id1,id2] node scripts/process-images.mjs
+// ONLY rebuilds just those ids and merges them into the existing media.generated.json.
 import sharp from "sharp";
 import { mkdir, writeFile, access } from "node:fs/promises";
 import path from "node:path";
@@ -11,8 +12,10 @@ const OUT = "public/images";
 const WIDTHS = [480, 768, 1200, 1920];
 await mkdir(OUT, { recursive: true });
 
+const ONLY = process.env.ONLY ? new Set(process.env.ONLY.split(",")) : null;
 const media = [];
 for (const img of IMAGES) {
+  if (ONLY && !ONLY.has(img.id)) continue;
   const file = path.join(SRC, img.src);
   await access(file);
   let pipeline = sharp(file).rotate().toColourspace("srgb");
@@ -35,7 +38,7 @@ for (const img of IMAGES) {
   const uniq = [...new Set(widths)].sort((a, b) => a - b);
   for (const w of uniq) {
     await sharp(base.data).resize({ width: w, withoutEnlargement: true })
-      .webp({ quality: img.category === "floor_plan" ? 86 : 74, effort: 5 })
+      .webp({ quality: img.quality ?? (img.category === "floor_plan" ? 86 : 74), effort: 5 })
       .toFile(path.join(OUT, `${img.id}-${w}.webp`));
   }
   const ratio = height / width;
@@ -45,6 +48,13 @@ for (const img of IMAGES) {
     width: uniq.at(-1), height: Math.round(uniq.at(-1) * ratio), widths: uniq,
   });
   console.log(img.id, uniq.join(","));
+}
+if (ONLY) {
+  const { readFile } = await import("node:fs/promises");
+  const existing = JSON.parse(await readFile("src/content/media.generated.json", "utf8"));
+  const byId = new Map(existing.map((m) => [m.id, m]));
+  for (const m of media) byId.set(m.id, m);
+  media.length = 0; media.push(...existing.map((m) => byId.get(m.id)));
 }
 await writeFile("src/content/media.generated.json", JSON.stringify(media, null, 2) + "\n");
 console.log(`done: ${media.length} images`);
