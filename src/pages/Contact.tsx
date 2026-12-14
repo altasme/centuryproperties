@@ -3,6 +3,7 @@ import { ArrowRight, ExternalLink, FileText, LayoutPanelLeft, MapPin, Tag } from
 import { getContent, getFlagships, fill } from "../content/getContent";
 import { Seo } from "../lib/seo";
 import { useVisitor, useCaptured } from "../lib/inquiry/useVisitor";
+import { ContactChannels } from "../components/inquiry/ContactChannels";
 import { InlineInquiry } from "../components/inquiry/InlineInquiry";
 import { ResponsiveImage } from "../components/ui/ResponsiveImage";
 import { ContactRows } from "../components/layout/ContactRows";
@@ -71,7 +72,14 @@ export default function Contact() {
           </div>
 
           <div className="order-first lg:order-2 lg:col-span-7">
-            <div className="lg:sticky lg:top-[calc(var(--header-h)+24px)]">
+            <div>
+              {t.quote.specialists.length > 0 && (
+                <div className="mb-8 rounded-lg bg-white p-6 ring-1 ring-line lg:p-7">
+                  <h2 className="text-[26px] leading-tight lg:text-[30px]">{c.directHeading}</h2>
+                  <p className="mt-2 text-[16px] leading-relaxed text-muted">{c.directBody}</p>
+                  <ContactChannels />
+                </div>
+              )}
               {captured ? (
                 <div className="rounded-lg bg-white p-7 ring-1 ring-line">
                   <h2 className="font-display text-[28px] leading-tight text-ink">{t.welcome.contactHeading}</h2>

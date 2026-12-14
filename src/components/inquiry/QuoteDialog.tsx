@@ -1,30 +1,12 @@
 import { useEffect, useRef, useState } from "react";
-import { Globe, Mail, MessageCircle, MessageSquare, Phone, X, type LucideIcon } from "lucide-react";
+import { X } from "lucide-react";
+import { ContactChannels } from "./ContactChannels";
 import { getContent, fill } from "../../content/getContent";
 import { track } from "../../lib/analytics";
 
 export type QuoteRequest = { homeName?: string; projectSlug?: string; componentSlug?: string; opener?: HTMLElement | null };
 export const QUOTE_EVENT = "cp-quote";
 export const openQuote = (r: QuoteRequest) => window.dispatchEvent(new CustomEvent(QUOTE_EVENT, { detail: r }));
-
-type Kind = "call" | "viber" | "whatsapp" | "email" | "messenger" | "facebook";
-const ICON: Record<Kind, LucideIcon> = { call: Phone, viber: MessageCircle, whatsapp: MessageCircle, email: Mail, messenger: MessageSquare, facebook: Globe };
-const digits = (v: string) => v.replace(/[^\d]/g, "");
-/** 09xx numbers to international form without the plus (639xx...). */
-const intl = (v: string) => { const d = digits(v); return d.startsWith("0") ? "63" + d.slice(1) : d; };
-
-function href(kind: Kind, value: string, home?: string): string {
-  const subject = home ? `Quote request: ${home}` : "Quote request";
-  switch (kind) {
-    case "call": return `tel:+${intl(value)}`;
-    case "viber": return `viber://chat?number=%2B${intl(value)}`;
-    case "whatsapp": return `https://wa.me/${intl(value)}?text=${encodeURIComponent(home ? `Hello, I'd like a quote for ${home}.` : "Hello, I'd like a quote.")}`;
-    case "email": return `mailto:${value}?subject=${encodeURIComponent(subject)}`;
-    case "messenger": return `https://m.me/${value}`;
-    default: return value;
-  }
-}
-const shown = (kind: Kind, value: string) => (kind === "call" || kind === "viber" || kind === "whatsapp" || kind === "email") ? value : "";
 
 /** "Get a quote" contact pop-up: the visitor picks how to reach a specialist. Always closable; no form, no data collected. */
 export function QuoteDialog() {
@@ -69,30 +51,7 @@ export function QuoteDialog() {
         </button>
         <h2 id="quote-h" className="pr-10 font-display text-[26px] leading-[1.15] text-ink">{q.heading}</h2>
         <p className="mt-3 text-[15.5px] leading-relaxed text-muted">{req.homeName ? fill(q.body, { homeName: req.homeName }) : q.bodyGeneral}</p>
-        {q.specialists.map((s) => (
-          <div key={s.name} className="mt-5">
-            <p className="text-[16px] font-semibold text-ink">{s.name}</p>
-            <p className="text-[14.5px] text-muted">{s.role}</p>
-            <ul className="mt-3 grid gap-2.5">
-              {s.channels.map((c) => {
-                const Icon = ICON[c.kind];
-                return (
-                  <li key={c.kind + c.value}>
-                    <a href={href(c.kind, c.value, req.homeName)} target={c.kind === "call" || c.kind === "viber" || c.kind === "email" ? undefined : "_blank"} rel="noopener noreferrer"
-                      onClick={() => track("quote_contact", { channel: c.kind, project: req.projectSlug, component: req.componentSlug })}
-                      className="flex min-h-14 items-center gap-3 rounded-md border border-line px-4 text-ink transition-colors hover:border-cp-green hover:bg-[color:var(--p-tint,#EEF5F4)] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[color:var(--cp-green)]">
-                      <Icon className="h-5 w-5 shrink-0 text-cp-green" aria-hidden="true" />
-                      <span className="flex flex-col leading-tight">
-                        <span className="text-[16px] font-semibold">{c.label}</span>
-                        {shown(c.kind, c.value) && <span className="text-[14px] text-muted">{shown(c.kind, c.value)}</span>}
-                      </span>
-                    </a>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        ))}
+        <ContactChannels homeName={req.homeName} projectSlug={req.projectSlug} componentSlug={req.componentSlug} />
         <p className="mt-5 text-[13.5px] leading-relaxed text-muted">{q.footnote}</p>
       </div>
     </div>

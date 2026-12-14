@@ -582,10 +582,12 @@ export const content: SiteContent = {
   },
   contact: {
     heading: "Contact us",
-    intro: "Leave your details and we'll get in touch about the development you're interested in.",
+    intro: "Reach us directly, or leave your details and we'll get in touch about the development you're interested in.",
     formHeading: "Send us a message",
     rowsPending: "",
     mediaId: "cer-aerial-village",
+    directHeading: "Reach us directly",
+    directBody: "Would you rather talk right now? Use whatever is easiest for you.",
     helpHeading: "What we can share with you",
     help: [
       { title: "Current prices and open units", body: "These change with each release, so we send what is current." },
