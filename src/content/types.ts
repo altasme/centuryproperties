@@ -128,6 +128,7 @@ export interface Project {
   homes: { heading: string; intro: string; tabs: HomesTab[]; compare: boolean };
   components: ProjectComponent[];
   pillars: Pillar[];
+  positioning?: { heading: string; lead: string; attribution: string; items: { letter: string; text: string }[] };
   amenities: { heading: string; intro: string; groups: { category: string; intro: string | null }[]; items: Amenity[]; highlightMediaIds: string[] };
   location: { heading: string; body: string[]; mapMediaId: string | null; travelTimes: TravelTime[]; travelNote: string };
   architecture: { heading: string; body: string; points: string[]; mediaId: string | null } | null;

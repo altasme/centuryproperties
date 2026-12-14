@@ -1047,5 +1047,162 @@
       1200,
       1920
     ]
+  },
+  {
+    "id": "cer-act-jog",
+    "project": "cerulean-residences",
+    "category": "amenity",
+    "alt": "A runner on a tree-lined jogging track",
+    "caption": null,
+    "source": "century-properties.com/residences/cerulean-residences",
+    "width": 1920,
+    "height": 1898,
+    "widths": [
+      480,
+      768,
+      1200,
+      1920
+    ]
+  },
+  {
+    "id": "cer-act-gym",
+    "project": "cerulean-residences",
+    "category": "amenity",
+    "alt": "A man lifting dumbbells in a bright fitness gym",
+    "caption": null,
+    "source": "century-properties.com/residences/cerulean-residences",
+    "width": 1920,
+    "height": 1920,
+    "widths": [
+      480,
+      768,
+      1200,
+      1920
+    ]
+  },
+  {
+    "id": "cer-act-rec",
+    "project": "cerulean-residences",
+    "category": "amenity",
+    "alt": "Friends playing billiards in a recreation hall",
+    "caption": null,
+    "source": "century-properties.com/residences/cerulean-residences",
+    "width": 1024,
+    "height": 1024,
+    "widths": [
+      480,
+      768,
+      1024
+    ]
+  },
+  {
+    "id": "cer-act-archery",
+    "project": "cerulean-residences",
+    "category": "amenity",
+    "alt": "A bow, arrows and a target for indoor archery",
+    "caption": null,
+    "source": "century-properties.com/residences/cerulean-residences",
+    "width": 1024,
+    "height": 1024,
+    "widths": [
+      480,
+      768,
+      1024
+    ]
+  },
+  {
+    "id": "cer-med-lawn",
+    "project": "cerulean-residences",
+    "category": "amenity",
+    "alt": "A woman meditating on an open lawn",
+    "caption": null,
+    "source": "century-properties.com/residences/cerulean-residences",
+    "width": 1882,
+    "height": 1400,
+    "widths": [
+      480,
+      768,
+      1200,
+      1882
+    ]
+  },
+  {
+    "id": "cer-med-pebble",
+    "project": "cerulean-residences",
+    "category": "amenity",
+    "alt": "Barefoot steps on a pebble walk beside flowering plants",
+    "caption": null,
+    "source": "century-properties.com/residences/cerulean-residences",
+    "width": 1920,
+    "height": 1493,
+    "widths": [
+      480,
+      768,
+      1200,
+      1920
+    ]
+  },
+  {
+    "id": "cer-imm-wave",
+    "project": "cerulean-residences",
+    "category": "amenity",
+    "alt": "A wave pool with swimmers and a palm-lined deck",
+    "caption": null,
+    "source": "century-properties.com/residences/cerulean-residences",
+    "width": 1920,
+    "height": 1920,
+    "widths": [
+      480,
+      768,
+      1200,
+      1920
+    ]
+  },
+  {
+    "id": "cer-imm-splash",
+    "project": "cerulean-residences",
+    "category": "amenity",
+    "alt": "Children splashing in a shallow play pool",
+    "caption": null,
+    "source": "century-properties.com/residences/cerulean-residences",
+    "width": 1920,
+    "height": 1920,
+    "widths": [
+      480,
+      768,
+      1200,
+      1920
+    ]
+  },
+  {
+    "id": "cer-imm-slides",
+    "project": "cerulean-residences",
+    "category": "amenity",
+    "alt": "Children on colorful waterslides",
+    "caption": null,
+    "source": "century-properties.com/residences/cerulean-residences",
+    "width": 1920,
+    "height": 1920,
+    "widths": [
+      480,
+      768,
+      1200,
+      1920
+    ]
+  },
+  {
+    "id": "cer-location-map",
+    "project": "cerulean-residences",
+    "category": "location_map",
+    "alt": "Map of Cerulean Residences along Arnaldo Highway in General Trias, Cavite, with nearby roads",
+    "caption": null,
+    "source": "century-properties.com/residences/cerulean-residences",
+    "width": 1063,
+    "height": 1009,
+    "widths": [
+      480,
+      768,
+      1063
+    ]
   }
 ]

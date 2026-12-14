@@ -10,6 +10,7 @@ import { KeyFacts } from "../components/project/KeyFacts";
 import { Overview } from "../components/project/Overview";
 import { LifestylePillars } from "../components/project/LifestylePillars";
 import { FeatureBlock } from "../components/project/FeatureBlock";
+import { Positioning } from "../components/project/Positioning";
 import { Homes } from "../components/project/Homes";
 import { Amenities } from "../components/project/Amenities";
 import { Location } from "../components/project/Location";
@@ -59,6 +60,7 @@ function ProjectPage({ slug }: { slug: string }) {
       <FeatureBlock block={p.architecture} />
       <Homes project={p} />
       <FeatureBlock block={p.features} flip />
+      <Positioning project={p} />
       <Amenities project={p} />
       <Location project={p} />
       <Gallery project={p} />
