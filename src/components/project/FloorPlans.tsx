@@ -3,6 +3,7 @@ import { ZoomIn } from "lucide-react";
 import type { PublicProject } from "../../content/getContent";
 import { getContent } from "../../content/getContent";
 import { track } from "../../lib/analytics";
+import { useCaptured } from "../../lib/inquiry/useVisitor";
 import { useInquiry } from "../../lib/inquiry/InquiryContext";
 import { ResponsiveImage } from "../ui/ResponsiveImage";
 import { Placeholder } from "../ui/Placeholder";
@@ -13,6 +14,7 @@ import { specRowsFor } from "./Homes";
 export function FloorPlans({ project: p }: { project: PublicProject }) {
   const t = getContent().project;
   const { openPrompt } = useInquiry();
+  const captured = useCaptured();
   // Group towers that share one anchor (the Resort Residences) into a single tab.
   const tabs: { key: string; label: string; comps: typeof p.components }[] = [];
   for (const c of p.components) {
@@ -65,8 +67,10 @@ export function FloorPlans({ project: p }: { project: PublicProject }) {
             ) : (
               <Placeholder id="PH-03" className="flex min-h-[260px] flex-col items-start justify-center rounded-lg border border-dashed border-[color:var(--p-accent)]/40 bg-white p-8">
                 <p className="max-w-md text-[17px] leading-relaxed text-ink">{t.floorPlanPlaceholder}</p>
-                <button onClick={(e) => openPrompt({ trigger: "cta_floorplan", projectSlug: p.slug, componentSlug: tab.comps[0].slug, opener: e.currentTarget })}
-                  className="mt-5 inline-flex min-h-12 items-center rounded-md bg-cp-green px-6 text-[15px] font-semibold text-white hover:bg-cp-green-hover">{t.askFloorPlans}</button>
+                {captured
+                  ? <p className="mt-4 text-[16px] font-semibold text-ink">{getContent().welcome.plansNote}</p>
+                  : <button onClick={(e) => openPrompt({ trigger: "cta_floorplan", projectSlug: p.slug, componentSlug: tab.comps[0].slug, opener: e.currentTarget })}
+                  className="mt-5 inline-flex min-h-12 items-center rounded-md bg-cp-green px-6 text-[15px] font-semibold text-white hover:bg-cp-green-hover">{t.askFloorPlans}</button>}
               </Placeholder>
             )}
             <p className="mt-4 text-[14px] leading-relaxed text-muted">{t.floorPlanDisclaimer}</p>
@@ -81,7 +85,7 @@ export function FloorPlans({ project: p }: { project: PublicProject }) {
                 </dl>
               )}
               {tab.comps[0].unitTypes && <p className="mt-4 text-[15px] text-ink">{t.unitTypes}: {tab.comps[0].unitTypes.join(" · ")}</p>}
-              {plans.length > 0 && (
+              {plans.length > 0 && !captured && (
                 <button onClick={(e) => openPrompt({ trigger: "cta_floorplan", projectSlug: p.slug, componentSlug: tab.comps[0].slug, opener: e.currentTarget })}
                   className="mt-6 inline-flex min-h-11 items-center text-[15px] font-semibold text-[color:var(--p-accent)] underline-offset-4 hover:underline">{t.askAbout} {tab.label}</button>
               )}

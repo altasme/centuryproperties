@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { getContent } from "../../content/getContent";
+import { useCaptured } from "../../lib/inquiry/useVisitor";
 import { useInquiry } from "../../lib/inquiry/InquiryContext";
 
 export interface NavItem { id: string; label: string }
@@ -7,6 +8,7 @@ export interface NavItem { id: string; label: string }
 export function SectionNav({ items, projectSlug }: { items: NavItem[]; projectSlug: string }) {
   const t = getContent();
   const { openPrompt } = useInquiry();
+  const captured = useCaptured();
   const [active, setActive] = useState(items[0]?.id);
   const listRef = useRef<HTMLUListElement>(null);
 
@@ -38,10 +40,12 @@ export function SectionNav({ items, projectSlug }: { items: NavItem[]; projectSl
             </li>
           ))}
         </ul>
+        {!captured && (
         <button onClick={(e) => openPrompt({ trigger: "cta_nav", projectSlug, opener: e.currentTarget })}
           className="hidden min-h-11 shrink-0 items-center rounded-md bg-cp-green px-5 text-[14.5px] font-semibold text-white transition hover:bg-cp-green-hover md:inline-flex">
           {t.nav.cta}
         </button>
+        )}
       </div>
     </nav>
   );

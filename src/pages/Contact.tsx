@@ -1,7 +1,8 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, ExternalLink, FileText, LayoutPanelLeft, MapPin, Tag } from "lucide-react";
-import { getContent, getFlagships } from "../content/getContent";
+import { getContent, getFlagships, fill } from "../content/getContent";
 import { Seo } from "../lib/seo";
+import { useVisitor, useCaptured } from "../lib/inquiry/useVisitor";
 import { InlineInquiry } from "../components/inquiry/InlineInquiry";
 import { ResponsiveImage } from "../components/ui/ResponsiveImage";
 import { ContactRows } from "../components/layout/ContactRows";
@@ -12,6 +13,8 @@ const ICONS = [Tag, LayoutPanelLeft, FileText];
 export default function Contact() {
   const t = getContent();
   const c = t.contact;
+  const captured = useCaptured();
+  const visitor = useVisitor();
   const projects = getFlagships();
   const visits = projects.filter((p) => p.visit.place);
   return (
@@ -69,7 +72,14 @@ export default function Contact() {
 
           <div className="order-first lg:order-2 lg:col-span-7">
             <div className="lg:sticky lg:top-[calc(var(--header-h)+24px)]">
-              <InlineInquiry id="contact-form" trigger="contact" projectSlug={null} heading={t.prompt.general.heading} body={t.prompt.general.body} submitLabel={t.prompt.general.button} />
+              {captured ? (
+                <div className="rounded-lg bg-white p-7 ring-1 ring-line">
+                  <h2 className="font-display text-[28px] leading-tight text-ink">{t.welcome.contactHeading}</h2>
+                  <p className="mt-3 text-[17px] leading-relaxed text-muted">{visitor ? fill(t.welcome.contactBody, { firstName: visitor.firstName }) : t.welcome.visitNote}</p>
+                </div>
+              ) : (
+                <InlineInquiry id="contact-form" trigger="contact" projectSlug={null} heading={t.prompt.general.heading} body={t.prompt.general.body} submitLabel={t.prompt.general.button} />
+              )}
             </div>
           </div>
         </div>

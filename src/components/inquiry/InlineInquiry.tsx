@@ -14,23 +14,22 @@ interface Props {
   body: string;
   submitLabel: string;
   id?: string;
-  compact?: boolean;
 }
 
-export function InlineInquiry({ trigger, projectSlug, componentSlug, projectName, heading, body, submitLabel, id, compact }: Props) {
+export function InlineInquiry({ trigger, projectSlug, componentSlug, projectName, heading, body, submitLabel, id }: Props) {
   const c = getContent();
   const [done, setDone] = useState<string | null>(null);
   return (
-    <div id={id} className={`rounded-lg bg-white text-ink shadow-[0_18px_40px_-24px_rgba(4,71,63,0.45)] ${compact ? "p-5" : "p-6 sm:p-8"}`}>
+    <div id={id} className="rounded-lg bg-white p-6 text-ink shadow-[0_18px_40px_-24px_rgba(4,71,63,0.45)] sm:p-8">
       {done ? (
         <div role="status" aria-live="polite">
           <p className="font-display text-[26px] leading-snug text-teal">{done}</p>
         </div>
       ) : (
         <>
-          <h3 className={compact ? "text-[22px] leading-tight" : "text-[26px] leading-tight sm:text-[30px]"}>{heading}</h3>
-          {!compact && <p className="mt-3 text-[16px] leading-relaxed text-muted">{body}</p>}
-          <div className={compact ? "mt-4 min-h-[300px]" : "mt-6 min-h-[330px]"}>
+          <h3 className="text-[26px] leading-tight sm:text-[30px]">{heading}</h3>
+          <p className="mt-3 text-[16px] leading-relaxed text-muted">{body}</p>
+          <div className="mt-6 min-h-[330px]">
             <Suspense fallback={null}>
               <InquiryForm trigger={trigger} projectSlug={projectSlug} componentSlug={componentSlug} submitLabel={submitLabel}
                 onSuccess={(firstName, pName) => setDone(

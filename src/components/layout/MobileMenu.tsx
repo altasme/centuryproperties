@@ -4,11 +4,15 @@ import { X, ArrowRight } from "lucide-react";
 import { getContent, getFlagships } from "../../content/getContent";
 import { useInquiry } from "../../lib/inquiry/InquiryContext";
 import { ResponsiveImage } from "../ui/ResponsiveImage";
+import { useVisitor, useCaptured } from "../../lib/inquiry/useVisitor";
+import { fill } from "../../content/getContent";
 import { Logo } from "./Logo";
 
 export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
   const c = getContent().nav;
   const { openPrompt, pageContext, block } = useInquiry();
+  const captured = useCaptured();
+  const visitor = useVisitor();
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -61,11 +65,15 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
         </ul>
       </nav>
       <div className="container-x pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-2">
+        {captured
+          ? (visitor && <p className="py-3 text-center text-[16px] font-semibold text-teal">{fill(getContent().welcome.hello, { firstName: visitor.firstName })}</p>)
+          : (
         <button
           onClick={(e) => { onClose(); openPrompt({ trigger: "cta_nav", projectSlug: pageContext.projectSlug, opener: e.currentTarget }); }}
           className="inline-flex min-h-12 w-full items-center justify-center rounded-md bg-cp-green px-6 text-[16px] font-semibold text-white">
           {c.cta}
         </button>
+          )}
       </div>
     </div>
   );

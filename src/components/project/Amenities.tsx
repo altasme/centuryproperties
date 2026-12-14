@@ -42,21 +42,18 @@ export function Amenities({ project: p }: { project: PublicProject }) {
                 </div>
                 {withImg.length > 0 && (
                   <ul className={`mt-6 grid gap-5 sm:grid-cols-2 ${withImg.length % 3 === 0 ? "lg:grid-cols-3" : "lg:grid-cols-2"}`}>
-                    {withImg.map((a, i) => {
-                      const featured = withImg.length % 2 === 1 && withImg.length % 3 !== 0 && i === 0;
-                      return (
-                        <Reveal as="li" key={a.id} delay={i * 60} className={`overflow-hidden rounded-lg bg-white ring-1 ring-line ${featured ? "sm:col-span-2 lg:grid lg:grid-cols-5" : ""}`}>
-                          <ResponsiveImage id={a.mediaId} sizes={featured ? "(min-width:1024px) 60vw, 100vw" : "(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw"} className={featured ? "aspect-[3/2] lg:col-span-3 lg:aspect-auto lg:h-[360px]" : "aspect-[3/2]"} />
-                          <div className={`p-5 ${featured ? "lg:col-span-2 lg:flex lg:flex-col lg:justify-center lg:p-8" : ""}`}>
-                            <div className="flex items-start justify-between gap-3">
-                              <p className={`font-display leading-tight text-ink ${featured ? "text-[26px] lg:text-[30px]" : "text-[21px]"}`}>{a.name}</p>
-                              <StatusChip a={a} />
-                            </div>
-                            {a.description && <p className={`mt-2 leading-relaxed text-muted ${featured ? "text-[16px]" : "text-[14.5px]"}`}>{a.description}</p>}
+                    {withImg.map((a, i) => (
+                      <Reveal as="li" key={a.id} delay={i * 60} className="overflow-hidden rounded-lg bg-white ring-1 ring-line">
+                        <ResponsiveImage id={a.mediaId} sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" className="aspect-[3/2]" />
+                        <div className="p-5">
+                          <div className="flex items-start justify-between gap-3">
+                            <p className="font-display text-[21px] leading-tight text-ink">{a.name}</p>
+                            <StatusChip a={a} />
                           </div>
-                        </Reveal>
-                      );
-                    })}
+                          {a.description && <p className="mt-2 text-[14.5px] leading-relaxed text-muted">{a.description}</p>}
+                        </div>
+                      </Reveal>
+                    ))}
                   </ul>
                 )}
                 {plain.length > 0 && (

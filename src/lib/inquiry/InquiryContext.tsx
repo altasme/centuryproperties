@@ -40,6 +40,7 @@ export function InquiryProvider({ children }: { children: ReactNode }) {
   useEffect(() => { captureAttribution(); store.visitorId(); }, []);
 
   const openPrompt = useCallback((r: PromptRequest) => {
+    if (store.submitted()) return; // details already given on this device: never ask again
     setState({ ...r, open: true, auto: r.trigger === "auto_5s", openedAt: Date.now() });
     track("inquiry_prompt_shown", { trigger: r.trigger, project: r.projectSlug ?? "general", component: r.componentSlug ?? undefined });
   }, []);

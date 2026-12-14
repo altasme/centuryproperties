@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import type { PublicProject } from "../../content/getContent";
 import { getContent } from "../../content/getContent";
+import { useCaptured } from "../../lib/inquiry/useVisitor";
 import { useInquiry } from "../../lib/inquiry/InquiryContext";
 import { ResponsiveImage } from "../ui/ResponsiveImage";
 import { ButtonLink } from "../ui/Button";
@@ -10,6 +11,7 @@ import { Reveal } from "../ui/Reveal";
 export function FlagshipFeature({ project: p, flip }: { project: PublicProject; flip?: boolean }) {
   const h = getContent().home;
   const { openPrompt } = useInquiry();
+  const captured = useCaptured();
   const rows: Array<[string, string]> = p.keyFacts.slice(0, 4).map((f) => [f.label, f.value]);
   return (
     <section data-theme={p.theme} className={`${flip ? "bg-white" : "bg-stone"} section-y`} aria-labelledby={`feature-${p.slug}`}>
@@ -32,8 +34,8 @@ export function FlagshipFeature({ project: p, flip }: { project: PublicProject; 
           <p className="mt-5 text-[15.5px] text-ink">{p.componentHighlights}</p>
           <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
             <ButtonLink to={`/projects/${p.slug}`}>{h.featureCta} {p.name}<ArrowRight className="h-4 w-4" aria-hidden="true" /></ButtonLink>
-            <button onClick={(e) => openPrompt({ trigger: "cta_nav", projectSlug: p.slug, opener: e.currentTarget })}
-              className="min-h-12 text-[16px] font-semibold text-cp-green underline underline-offset-4 hover:text-cp-green-hover">{h.featureLink}</button>
+            {!captured && <button onClick={(e) => openPrompt({ trigger: "cta_nav", projectSlug: p.slug, opener: e.currentTarget })}
+              className="min-h-12 text-[16px] font-semibold text-cp-green underline underline-offset-4 hover:text-cp-green-hover">{h.featureLink}</button>}
           </div>
           <Link to={`/projects/${p.slug}`} className="sr-only">{p.name}</Link>
         </Reveal>

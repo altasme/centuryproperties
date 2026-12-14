@@ -4,6 +4,8 @@ import { Menu } from "lucide-react";
 import { getContent, getFlagships, getProjects, getProject } from "../../content/getContent";
 import { NAV_MODE, NAV_PROJECTS_THRESHOLD } from "../../config/flags";
 import { useInquiry } from "../../lib/inquiry/InquiryContext";
+import { useVisitor, useCaptured } from "../../lib/inquiry/useVisitor";
+import { fill } from "../../content/getContent";
 import { Logo } from "./Logo";
 import { MobileMenu } from "./MobileMenu";
 
@@ -11,6 +13,8 @@ export function Header() {
   const { pathname } = useLocation();
   const c = getContent().nav;
   const { openPrompt, pageContext } = useInquiry();
+  const captured = useCaptured();
+  const visitor = useVisitor();
   const [pastHero, setPastHero] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const menuBtn = useRef<HTMLButtonElement>(null);
@@ -42,12 +46,16 @@ export function Header() {
             : getFlagships().map((p) => <NavLink key={p.slug} to={`/projects/${p.slug}`} className={link}>{p.name}</NavLink>)}
           <NavLink to="/about" className={link}>{c.about}</NavLink>
           <NavLink to="/contact" className={link}>{c.contact}</NavLink>
+          {captured
+            ? (visitor && <span className="text-[15px] font-semibold text-teal">{fill(getContent().welcome.hello, { firstName: visitor.firstName })}</span>)
+            : (
           <button
             onClick={(e) => openPrompt({ trigger: "cta_nav", projectSlug: pageContext.projectSlug, opener: e.currentTarget })}
             className="inline-flex min-h-11 items-center rounded-md bg-cp-green px-5 text-[15px] font-semibold text-white transition-colors hover:bg-cp-green-hover focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[color:var(--focus)] focus-visible:ring-offset-2"
           >
             {c.cta}
           </button>
+            )}
         </nav>
         <button ref={menuBtn} onClick={() => setMenuOpen(true)} aria-expanded={menuOpen} aria-controls="mobile-menu"
           className="-mr-2 inline-flex h-12 items-center gap-2 rounded-md px-3 text-[15px] font-semibold text-teal lg:hidden">
