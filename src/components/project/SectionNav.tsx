@@ -23,7 +23,13 @@ export function SectionNav({ items, projectSlug }: { items: NavItem[]; projectSl
   }, [items]);
 
   useEffect(() => {
-    listRef.current?.querySelector<HTMLElement>(`[data-id="${active}"]`)?.scrollIntoView({ inline: "center", block: "nearest" });
+    // Centre the active chip inside the chip row only. scrollIntoView would also move the page itself
+    // (it honours the page's scroll padding), which nudged the page back up while the visitor scrolled.
+    const list = listRef.current;
+    const chip = list?.querySelector<HTMLElement>(`[data-id="${active}"]`);
+    if (!list || !chip) return;
+    const l = list.getBoundingClientRect(), c = chip.getBoundingClientRect();
+    list.scrollTo({ left: list.scrollLeft + (c.left - l.left) - (l.width - c.width) / 2, behavior: "auto" });
   }, [active]);
 
   return (
