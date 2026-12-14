@@ -523,6 +523,10 @@ export const content: SiteContent = {
   projectsIndex: { heading: "Our developments", intro: "Two flagship developments by Century Properties, each with its own way of living." },
   about: {
     heading: "About the Sales Division",
+    lede: "Specialists for Azure North and Cerulean Residences, working with the developer's own materials.",
+    bannerMediaId: "cer-aerial-estate",
+    developmentsHeading: "Two developments, one team",
+    developmentsIntro: "Whether you are drawn to resort living in Pampanga or a beach-inspired estate in Cavite, the same specialists can walk you through both.",
     intro: [
       "We're the Century Properties Sales Division. We help families and professionals explore Azure North in San Fernando, Pampanga and Cerulean Residences in General Trias, Cavite.",
       "Prices, open units, and the latest floor plans change with each release, so our specialists share them personally, along with official documents from the developer.",
@@ -534,6 +538,7 @@ export const content: SiteContent = {
       { title: "Decide at your own pace", body: "Take your time, with documents from the developer." },
     ],
     sellerHeading: "Who you're dealing with",
+    sellerBody: "We are the sales division for these developments. Our specialists share information and documents from the developer, and prices and availability are always confirmed in the official offer documents.",
     sellerPending: "Seller identity and licensed broker details are being finalized.",
   },
   contact: {
@@ -542,6 +547,15 @@ export const content: SiteContent = {
     formHeading: "Send us a message",
     rowsPending: "",
     mediaId: "cer-aerial-village",
+    helpHeading: "What a specialist can share",
+    help: [
+      { title: "Current prices and open units", body: "These change with each release, so we send what is current." },
+      { title: "The latest floor plans", body: "Layouts are updated per release and shared directly." },
+      { title: "Official developer documents", body: "Offer documents, and the registration details for each home." },
+    ],
+    visitHeading: "Visit in person",
+    projectsHeading: "Prefer to start with a development?",
+    openMaps: "Open in Google Maps",
   },
   footer: {
     operatedBy: "This website is operated by the Century Properties Sales Division.",
