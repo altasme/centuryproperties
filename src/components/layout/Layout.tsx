@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useLayoutEffect } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import { InquiryProvider } from "../../lib/inquiry/InquiryContext";
 import { QuoteDialog } from "../inquiry/QuoteDialog";
@@ -10,12 +10,14 @@ import { StickyCta } from "./StickyCta";
 
 function ScrollManager() {
   const { pathname, hash } = useLocation();
-  useEffect(() => {
+  // Always land at the top of a new page; the browser must not restore the previous page's scroll position.
+  useEffect(() => { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; }, []);
+  useLayoutEffect(() => {
     if (hash) {
       const el = document.getElementById(decodeURIComponent(hash.slice(1)));
-      if (el) { requestAnimationFrame(() => el.scrollIntoView()); return; }
+      if (el) { requestAnimationFrame(() => el.scrollIntoView({ behavior: "instant" })); return; }
     }
-    window.scrollTo(0, 0);
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
   }, [pathname, hash]);
   return null;
 }

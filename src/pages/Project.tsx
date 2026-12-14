@@ -1,4 +1,5 @@
-import { useParams } from "react-router-dom";
+import { useLayoutEffect } from "react";
+import { useLocation, useParams } from "react-router-dom";
 import { getContent, getProject } from "../content/getContent";
 import { useAutoPrompt } from "../lib/inquiry/InquiryContext";
 import { Seo, breadcrumbs } from "../lib/seo";
@@ -32,6 +33,9 @@ function ProjectPage({ slug }: { slug: string }) {
   const p = getProject(slug)!;
   const t = getContent();
   useAutoPrompt(p.slug);
+  const { hash } = useLocation();
+  // Arriving from the other project (or anywhere) starts at the top of this page.
+  useLayoutEffect(() => { if (!hash) window.scrollTo({ top: 0, left: 0, behavior: "instant" }); }, [slug]); // eslint-disable-line react-hooks/exhaustive-deps
   const s = t.project.sectionNav;
   const nav: NavItem[] = [
     { id: "overview", label: s.overview },
