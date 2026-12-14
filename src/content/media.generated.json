@@ -101,9 +101,9 @@
     "category": "exterior_render",
     "alt": "The Marina townvillas, a row of connected two-storey homes with carports",
     "caption": null,
-    "source": "deck p22",
+    "source": "century-properties.com/residences/cerulean-residences",
     "width": 1920,
-    "height": 2272,
+    "height": 1080,
     "widths": [
       480,
       768,
@@ -117,9 +117,9 @@
     "category": "exterior_render",
     "alt": "The Coral, a two-storey single-attached home with a balcony and carport",
     "caption": null,
-    "source": "deck p23",
+    "source": "century-properties.com/residences/cerulean-residences",
     "width": 1920,
-    "height": 2273,
+    "height": 1080,
     "widths": [
       480,
       768,
@@ -133,14 +133,14 @@
     "category": "exterior_render",
     "alt": "The Isla, a two-storey single-detached home with a single-slope roof",
     "caption": null,
-    "source": "deck p24",
-    "width": 1483,
-    "height": 1755,
+    "source": "century-properties.com/residences/cerulean-residences",
+    "width": 1920,
+    "height": 1080,
     "widths": [
       480,
       768,
       1200,
-      1483
+      1920
     ]
   },
   {
@@ -195,12 +195,14 @@
     "category": "amenity",
     "alt": "Lap pool with loungers beside the clubhouse",
     "caption": null,
-    "source": "deck p16",
-    "width": 612,
-    "height": 607,
+    "source": "century-properties.com/residences/cerulean-residences",
+    "width": 1920,
+    "height": 1200,
     "widths": [
       480,
-      612
+      768,
+      1200,
+      1920
     ]
   },
   {
@@ -209,13 +211,14 @@
     "category": "amenity",
     "alt": "Landscaped park with shade trees and walking paths",
     "caption": null,
-    "source": "deck p17",
-    "width": 1107,
-    "height": 522,
+    "source": "century-properties.com/residences/cerulean-residences",
+    "width": 1920,
+    "height": 1200,
     "widths": [
       480,
       768,
-      1107
+      1200,
+      1920
     ]
   },
   {
@@ -1027,6 +1030,22 @@
       768,
       1200,
       1600
+    ]
+  },
+  {
+    "id": "cer-central-aerial",
+    "project": "cerulean-residences",
+    "category": "aerial",
+    "alt": "Aerial view of the Cerulean Residences central amenity area with the lagoon, the clubhouse and the surrounding homes",
+    "caption": null,
+    "source": "century-properties.com/residences/cerulean-residences (banner)",
+    "width": 1920,
+    "height": 1080,
+    "widths": [
+      480,
+      768,
+      1200,
+      1920
     ]
   }
 ]
