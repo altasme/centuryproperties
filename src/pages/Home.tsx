@@ -13,7 +13,7 @@ export default function Home() {
   const org = { "@context": "https://schema.org", "@type": "Organization", name: c.seo.siteName };
   return (
     <>
-      <Seo title={c.seo.homeTitle} description={c.seo.homeDescription} path="/" imageId={getFlagships()[0]?.heroMediaId} jsonLd={[org]} />
+      <Seo title={c.seo.homeTitle} description={c.seo.homeDescription} path="/" jsonLd={[org]} />
       <IntroDoors />
       <DiptychHero />
       <WelcomeStrip />

@@ -58,6 +58,7 @@ export const onRequest: PagesFunction<Env> = async (ctx) => {
   return new HTMLRewriter()
     .on('meta[name="cp-site"]', { element(e) { e.setAttribute("content", siteId); } })
     .on("link[data-cp-canonical]", { element(e) { if (canon) e.setAttribute("href", canon); else e.remove(); } })
+    .on("meta[data-cp-ogimg]", { element(e) { const c = e.getAttribute("content") ?? ""; if (c.startsWith("/")) e.setAttribute("content", `${url.origin}${c}`); } })
     .on("meta[data-cp-ogurl]", { element(e) { if (canon) e.setAttribute("content", canon); else e.remove(); } })
     .on("head", {
       element(e) {

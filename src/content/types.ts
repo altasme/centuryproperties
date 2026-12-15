@@ -204,5 +204,5 @@ export interface SiteContent {
   legal: { draftBanner: string; privacy: { heading: string; sections: { heading: string; body: string }[] }; terms: { heading: string; sections: { heading: string; body: string }[] } };
   notFound: { heading: string; body: string };
   prompt: PromptCopy;
-  seo: { homeTitle: string; homeDescription: string; siteName: string };
+  seo: { homeTitle: string; homeDescription: string; siteName: string; ogImage: string; ogAlt: string };
 }

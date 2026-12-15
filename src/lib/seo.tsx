@@ -2,11 +2,14 @@
 // canonical, og:url, and robots per host; these are the defaults for Website A.
 import { Head } from "vite-react-ssg";
 import { getContent } from "../content/getContent";
-import { src } from "../components/ui/ResponsiveImage";
 
-export function Seo({ title, description, path, imageId, jsonLd }: { title: string; description: string; path: string; imageId?: string; jsonLd?: object[] }) {
-  const site = getContent().seo.siteName;
-  const image = imageId ? src(imageId, 1200) : undefined;
+// image: a 1200 x 630 JPG in /og (built by scripts/make-og.mjs). Pages without their own share image use the home one.
+// The edge middleware turns the path into an absolute URL on the host the crawler used.
+export function Seo({ title, description, path, image, imageAlt, jsonLd }: { title: string; description: string; path: string; image?: string; imageAlt?: string; jsonLd?: object[] }) {
+  const seo = getContent().seo;
+  const site = seo.siteName;
+  const img = image ?? seo.ogImage;
+  const alt = imageAlt ?? seo.ogAlt;
   return (
     <Head>
       <title>{title}</title>
@@ -17,8 +20,14 @@ export function Seo({ title, description, path, imageId, jsonLd }: { title: stri
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
       <meta property="og:url" content={path} data-cp-ogurl="" />
-      {image && <meta property="og:image" content={image} />}
-      <meta name="twitter:card" content={image ? "summary_large_image" : "summary"} />
+      <meta property="og:image" content={img} data-cp-ogimg="" />
+      <meta property="og:image:type" content="image/jpeg" />
+      <meta property="og:image:width" content="1200" />
+      <meta property="og:image:height" content="630" />
+      <meta property="og:image:alt" content={alt} />
+      <meta name="twitter:card" content="summary_large_image" />
+      <meta name="twitter:image" content={img} data-cp-ogimg="" />
+      <meta name="twitter:image:alt" content={alt} />
       {(jsonLd ?? []).map((j, i) => <script key={i} type="application/ld+json">{JSON.stringify(j)}</script>)}
     </Head>
   );

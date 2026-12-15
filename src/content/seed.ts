@@ -692,6 +692,8 @@ export const content: SiteContent = {
   },
   seo: {
     siteName: "Century Properties Sales Division",
+    ogImage: "/og/home.jpg",
+    ogAlt: "Azure North and Cerulean Residences, two developments by Century Properties, side by side",
     homeTitle: "Century Properties Sales Division | Azure North and Cerulean Residences",
     homeDescription: "Explore Azure North in San Fernando, Pampanga and Cerulean Residences in General Trias, Cavite, with a Century Properties specialist.",
   },

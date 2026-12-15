@@ -49,7 +49,7 @@ function ProjectPage({ slug }: { slug: string }) {
   ];
   return (
     <div data-theme={p.theme}>
-      <Seo title={p.seoTitle} description={p.seoDescription} path={`/projects/${p.slug}`} imageId={p.heroMediaId}
+      <Seo title={p.seoTitle} description={p.seoDescription} path={`/projects/${p.slug}`} image={`/og/${p.slug}.jpg`} imageAlt={`${p.name}, ${p.locationShort}`}
         jsonLd={[breadcrumbs([{ name: t.nav.home, path: "/" }, { name: t.nav.allProjects, path: "/projects" }, { name: p.name, path: `/projects/${p.slug}` }])]} />
       <ProjectHero project={p} />
       <WelcomeStrip projectSlug={p.slug} />
