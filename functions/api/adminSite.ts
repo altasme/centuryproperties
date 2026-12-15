@@ -141,10 +141,12 @@ async function snapshotVersion(env: Env, site: SiteRow, admin: Admin, summary: s
 }
 
 async function publish(req: Request, env: Env, admin: Admin) {
-  const input = await body<{ site?: string }>(req);
+  const input = await body<{ site?: string; paths?: string[] }>(req);
   const site = await siteFor(env, admin, input.site ?? null);
   const draft = await draftFor(env, site.id);
-  const paths = Object.keys(draft);
+  // Save-and-publish names the changes it just saved, so other people's waiting drafts are left alone.
+  const only = Array.isArray(input.paths) ? new Set(input.paths.map(String)) : null;
+  const paths = Object.keys(draft).filter((p) => !only || only.has(p));
   if (!paths.length) throw fail(400, "nothing_to_publish");
   const now = new Date().toISOString();
   const stmts: D1PreparedStatement[] = [];
@@ -153,7 +155,7 @@ async function publish(req: Request, env: Env, admin: Admin) {
     if (v === null) stmts.push(env.DB.prepare("DELETE FROM site_content WHERE site_id = ?1 AND path = ?2").bind(site.id, path));
     else stmts.push(env.DB.prepare("INSERT INTO site_content (site_id, path, value, updated_by, updated_at) VALUES (?1, ?2, ?3, ?4, ?5) ON CONFLICT(site_id, path) DO UPDATE SET value = ?3, updated_by = ?4, updated_at = ?5").bind(site.id, path, v, admin.username, now));
   }
-  stmts.push(env.DB.prepare("DELETE FROM site_content_draft WHERE site_id = ?1").bind(site.id));
+  for (const path of paths) stmts.push(env.DB.prepare("DELETE FROM site_content_draft WHERE site_id = ?1 AND path = ?2").bind(site.id, path));
   await env.DB.batch(stmts);
   const titles = pageTitles(paths);
   const summary = `${paths.length} change${paths.length === 1 ? "" : "s"}${titles.length ? ` on ${titles.join(", ")}` : ""}`;

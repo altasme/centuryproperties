@@ -2,14 +2,14 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft, ArrowLeftToLine, ArrowRight, Check, ExternalLink, Plus, RotateCcw, Rocket, Upload, X } from "lucide-react";
 import { api, ApiError, friendly, type Site } from "../api";
-import { useAuth } from "../auth";
+import { useAuth, can } from "../auth";
 import { Button, Card, Modal, PageHeader, Pill, Spinner, inputCls, useToast } from "../ui";
 import { SiteSwitch } from "../SiteSwitch";
 import { EDITABLE_IMAGES, GALLERY_MAX, GALLERY_TYPES, defaultFor, galleryPath, parseGallery } from "../../content/editable";
 import { content } from "../../content/seed";
 import { mediaBase } from "../../content/mediaUrl";
 import builtIn from "../../content/media.generated.json";
-import { prepareImage, prepareMessage, uploadPrepared, type Prepared } from "../imageTools";
+import { GALLERY_RECOMMENDED, MAX_PHOTO_MB, galleryFit, prepareImage, prepareMessage, uploadPrepared, type Prepared } from "../imageTools";
 
 interface Loaded { site: Site; live: Record<string, string>; draft: Record<string, string | null> }
 interface Uploaded { id: string; alt: string; category: string | null }
@@ -90,6 +90,17 @@ function AddModal({ site, slug, name, current, uploaded, onClose, onAdd }: {
           {tab("existing", "Choose from photos we have")}{tab("upload", "Upload a new photo")}
         </div>
         {room <= 0 && <p className="rounded-lg bg-amber-50 px-4 py-3 text-[14px] text-amber-900">This gallery is full. Remove a photo to make room for another.</p>}
+        {mode === "upload" && (
+          <div className="rounded-xl border border-line bg-ground px-4 py-3.5">
+            <h3 className="text-[14px] font-semibold text-ink">Best results</h3>
+            <ul className="mt-1.5 space-y-1 text-[13.5px] text-muted">
+              <li><strong className="font-semibold text-ink">Size:</strong> {GALLERY_RECOMMENDED.width} by {GALLERY_RECOMMENDED.height} pixels (at least {GALLERY_RECOMMENDED.minWidth} pixels across)</li>
+              <li><strong className="font-semibold text-ink">Shape:</strong> landscape, {GALLERY_RECOMMENDED.shape} (three wide to two tall)</li>
+              <li><strong className="font-semibold text-ink">File:</strong> JPG, PNG or WebP, up to {MAX_PHOTO_MB} MB</li>
+            </ul>
+            <p className="mt-2 text-[13px] text-muted">Other shapes still work and show in full. Photos that match sit most neatly beside the others.</p>
+          </div>
+        )}
         {mode === "existing" ? (
           <div className="space-y-6">
             {original.length > 0 && (
@@ -114,7 +125,7 @@ function AddModal({ site, slug, name, current, uploaded, onClose, onAdd }: {
                 className="flex w-full flex-col items-center gap-2 rounded-xl border-2 border-dashed border-line bg-ground px-6 py-10 text-center transition hover:border-brand hover:bg-white">
                 <Upload className="h-6 w-6 text-brand" aria-hidden="true" />
                 <span className="text-[15px] font-semibold text-ink">Choose a photo from your computer</span>
-                <span className="text-[13px] text-muted">JPG, PNG or WebP, at least 600 pixels wide. Larger photos look sharper.</span>
+                <span className="text-[13px] text-muted">JPG, PNG or WebP, up to {MAX_PHOTO_MB} MB.</span>
               </button>
             ) : (
               <div className="space-y-4">
@@ -123,6 +134,14 @@ function AddModal({ site, slug, name, current, uploaded, onClose, onAdd }: {
                   <span>{prepared.width} by {prepared.height} pixels</span>
                   <button type="button" onClick={() => setPrepared(null)} className="font-semibold text-brand hover:underline">Choose a different photo</button>
                 </div>
+                {(() => {
+                  const fit = galleryFit(prepared.width, prepared.height);
+                  return (
+                    <div role="status" className={`rounded-lg px-4 py-3 text-[13.5px] ${fit.good ? "bg-leaf/10 text-teal-dark" : "bg-amber-50 text-amber-900"}`}>
+                      {fit.notes.map((n) => <p key={n}>{n}</p>)}
+                    </div>
+                  );
+                })()}
                 <div>
                   <label htmlFor="g-alt" className="mb-1.5 block text-[14px] font-semibold text-ink">What does the photo show?</label>
                   <input id="g-alt" value={alt} onChange={(e) => setAlt(e.target.value)} maxLength={200} className={inputCls} placeholder="For example: Pool and clubhouse at dusk" />
@@ -148,9 +167,11 @@ export function Gallery() {
   const { me } = useAuth();
   const toast = useToast();
   const owner = me!.admin.role === "owner";
+  const mayPublish = can(me!, "publish");
   const sites = me!.sites;
   const [siteId, setSiteId] = useState(sites[0]?.id ?? "");
   const [data, setData] = useState<Loaded | null>(null);
+  const [publishing, setPublishing] = useState<string | null>(null);
   const [uploaded, setUploaded] = useState<Uploaded[]>([]);
   const [adding, setAdding] = useState<{ slug: string; name: string } | null>(null);
   const [drag, setDrag] = useState<{ slug: string; from: number } | null>(null);
@@ -189,13 +210,23 @@ export function Gallery() {
     } catch (e) { toast(friendly(e), "error"); load(siteId); }
   };
 
+  // One click puts this gallery live. Only this gallery's change is published; other waiting changes are left alone.
+  const publishGallery = async (slug: string) => {
+    setPublishing(slug);
+    try {
+      const r = await api<Loaded>("/content/publish", { method: "POST", body: { site: siteId, paths: [galleryPath(slug)] } });
+      setData({ site: r.site, live: r.live, draft: r.draft });
+      toast(`Gallery is live on ${r.site.host}.`, "ok");
+    } catch (e) { toast(friendly(e), "error"); } finally { setPublishing(null); }
+  };
+
   const waitingCount = data ? Object.keys(data.draft).length : 0;
   const host = data?.site.host;
   const groups = EDITABLE_IMAGES.filter((g) => defaultFor(galleryPath(g.key)) !== undefined);
 
   return (
     <div>
-      <PageHeader title="Gallery" subtitle="Choose which photos show in each development's gallery and the order they appear in. Changes wait for you to publish them." />
+      <PageHeader title="Gallery" subtitle={mayPublish ? "Choose which photos show in each development's gallery and the order they appear in. When you are happy, press Publish changes." : "Choose which photos show in each development's gallery and the order they appear in. The main admin publishes your changes."} />
       {owner && <SiteSwitch sites={sites} value={siteId} onChange={setSiteId} />}
       {!owner && host && <p className="mb-5 text-[14px] text-muted">You're editing <strong className="font-semibold text-ink">{host}</strong>.</p>}
       {waitingCount > 0 && (
@@ -218,12 +249,13 @@ export function Gallery() {
                   </div>
                   <div className="flex flex-wrap items-center gap-2">
                     {(custom(g.key) || waiting(g.key)) && (
-                      <Button variant="ghost" onClick={() => void save(g.key, null, "Back to the original gallery. Publish when you're ready.")}><RotateCcw className="h-4 w-4" aria-hidden="true" /> Restore original</Button>
+                      <Button variant="ghost" onClick={() => void save(g.key, null, "Back to the original gallery.")}><RotateCcw className="h-4 w-4" aria-hidden="true" /> Restore original</Button>
                     )}
                     <a href={`https://${host}${g.href}?cp-preview=1#gallery`} target="_blank" rel="noreferrer" className="inline-flex h-10 items-center gap-1.5 px-2 text-[13.5px] font-semibold text-brand hover:underline">
                       Preview <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                     </a>
-                    <Button onClick={() => setAdding({ slug: g.key, name: g.title })} disabled={ids.length >= GALLERY_MAX}><Plus className="h-4 w-4" aria-hidden="true" /> Add photos</Button>
+                    <Button variant={waiting(g.key) && mayPublish ? "secondary" : "primary"} onClick={() => setAdding({ slug: g.key, name: g.title })} disabled={ids.length >= GALLERY_MAX}><Plus className="h-4 w-4" aria-hidden="true" /> Add photos</Button>
+                    {waiting(g.key) && mayPublish && <Button onClick={() => void publishGallery(g.key)} busy={publishing === g.key}><Rocket className="h-4 w-4" aria-hidden="true" /> Publish changes</Button>}
                   </div>
                 </div>
                 {ids.length > 0 && ids.length < 3 && (
@@ -256,7 +288,7 @@ export function Gallery() {
                                 className="grid h-9 w-9 place-items-center rounded-lg border border-line text-muted transition hover:border-brand hover:text-brand disabled:opacity-35"><ArrowLeft className="h-4 w-4" aria-hidden="true" /></button>
                               <button type="button" onClick={() => void save(g.key, move(ids, i, i + 1))} disabled={i === ids.length - 1} aria-label={`Move photo ${i + 1} later`} title="Move later"
                                 className="grid h-9 w-9 place-items-center rounded-lg border border-line text-muted transition hover:border-brand hover:text-brand disabled:opacity-35"><ArrowRight className="h-4 w-4" aria-hidden="true" /></button>
-                              <button type="button" onClick={() => void save(g.key, ids.filter((x) => x !== id), "Photo removed. Publish when you're ready.")} aria-label={`Remove photo ${i + 1} from the gallery`} title="Remove from the gallery"
+                              <button type="button" onClick={() => void save(g.key, ids.filter((x) => x !== id), "Photo removed.")} aria-label={`Remove photo ${i + 1} from the gallery`} title="Remove from the gallery"
                                 className="ml-auto grid h-9 w-9 place-items-center rounded-lg border border-line text-muted transition hover:border-red-300 hover:bg-red-50 hover:text-red-700"><X className="h-4 w-4" aria-hidden="true" /></button>
                             </div>
                           </div>
@@ -274,7 +306,7 @@ export function Gallery() {
         <AddModal site={siteId} slug={adding.slug} name={adding.name} current={effective(adding.slug)} uploaded={uploaded} onClose={() => setAdding(null)}
           onAdd={async (add, now) => {
             if (now) setUploaded((u) => [now, ...u]);
-            await save(adding.slug, [...effective(adding.slug), ...add], add.length > 1 ? "Photos added. Publish when you're ready." : "Photo added. Publish when you're ready.");
+            await save(adding.slug, [...effective(adding.slug), ...add], add.length > 1 ? "Photos added." : "Photo added.");
             setAdding(null);
           }} />
       )}

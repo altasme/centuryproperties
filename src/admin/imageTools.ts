@@ -4,10 +4,29 @@ export interface Prepared { width: number; height: number; files: { w: number; b
 
 const TYPES = ["image/jpeg", "image/png", "image/webp", "image/avif"];
 
+/** The largest photo a person can choose, in megabytes. */
+export const MAX_PHOTO_MB = 5;
+
+/** What the gallery looks best with: landscape, 3 wide to 2 tall. */
+export const GALLERY_RECOMMENDED = { width: 1920, height: 1280, shape: "3:2", minWidth: 1200 } as const;
+
+/** Plain-language feedback about a chosen photo against the gallery recommendation. */
+export function galleryFit(width: number, height: number): { good: boolean; notes: string[] } {
+  const notes: string[] = [];
+  const ratio = width / height;
+  const closeShape = Math.abs(ratio - 1.5) <= 0.12;
+  if (width < GALLERY_RECOMMENDED.minWidth) notes.push(`A little small. ${GALLERY_RECOMMENDED.minWidth} pixels across or more keeps it sharp on large screens.`);
+  if (closeShape) { if (!notes.length) return { good: true, notes: ["A great fit: the shape and size match what the gallery looks best with."] }; }
+  else if (ratio > 1.5) notes.push("This photo is wider than 3:2. It will show in full, though 3:2 sits neatly beside the other photos.");
+  else if (ratio >= 1) notes.push("This photo is a little squarer than 3:2. It will show in full, though 3:2 sits neatly beside the other photos.");
+  else notes.push("This is a tall photo. It will show in full, though landscape 3:2 sits neatly beside the other photos.");
+  return { good: false, notes };
+}
+
 /** Turns a chosen photo into the sizes the website uses, right in the browser. Nothing leaves the computer until saving. */
 export async function prepareImage(file: File): Promise<Prepared> {
   if (!TYPES.includes(file.type)) throw new Error("type");
-  if (file.size > 15 * 1024 * 1024) throw new Error("size");
+  if (file.size > MAX_PHOTO_MB * 1024 * 1024) throw new Error("size");
   const bmp = await createImageBitmap(file);
   const { width, height } = bmp;
   if (width < 600 || height < 300) throw new Error("small");
@@ -36,7 +55,7 @@ export async function prepareImage(file: File): Promise<Prepared> {
 export const prepareMessage = (e: unknown): string => {
   const m = e instanceof Error ? e.message : "";
   if (m === "type") return "Please choose a JPG, PNG or WebP photo.";
-  if (m === "size") return "That photo is over 15 MB. Please choose a smaller one.";
+  if (m === "size") return `That photo is over ${MAX_PHOTO_MB} MB. Please choose a smaller one.`;
   if (m === "small") return "That photo is a little small. Please choose one that is at least 600 pixels wide.";
   if (m === "webp") return "This browser can't prepare photos. Please use Chrome, Edge or Firefox.";
   return "We couldn't open that photo. Please try another one.";

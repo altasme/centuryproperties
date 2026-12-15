@@ -2,7 +2,8 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { ExternalLink, RotateCcw, Copy, Check, FileText, Rocket } from "lucide-react";
 import { api, ApiError, friendly, type Site } from "../api";
-import { useAuth } from "../auth";
+import { useAuth, can } from "../auth";
+import { saveChanges } from "../saveFlow";
 import { Button, Card, Modal, PageHeader, Pill, Spinner, inputCls, useToast } from "../ui";
 import { SiteSwitch } from "../SiteSwitch";
 import { EDITABLE_PAGES, defaultFor, editableField, textProblem, type EditablePage } from "../../content/editable";
@@ -13,6 +14,7 @@ export function Content() {
   const { me } = useAuth();
   const toast = useToast();
   const owner = me!.admin.role === "owner";
+  const mayPublish = can(me!, "publish");
   const sites = me!.sites;
   const [siteId, setSiteId] = useState(sites[0]?.id ?? "");
   const [data, setData] = useState<Loaded | null>(null);
@@ -73,10 +75,10 @@ export function Content() {
     if (Object.keys(local).length) { setProblems(local); toast("Some of the text needs a change before it can be saved.", "error"); return; }
     setSaving(true);
     try {
-      const r = await api<Loaded>("/content", { method: "PUT", body: { site: siteId, changes: draft } });
+      const { loaded: r, published } = await saveChanges(siteId, draft, mayPublish);
       setData({ site: r.site, live: r.live, draft: r.draft });
       setDraft({}); setProblems({});
-      toast("Saved. When you're ready, publish it from the Publish page.", "ok");
+      toast(published ? `Saved and live on ${data?.site.host ?? "your website"}.` : mayPublish ? "Saved. Nothing new to publish." : "Saved. The main admin will publish it.", "ok");
     } catch (e) {
       if (e instanceof ApiError && e.code === "invalid_text") setProblems((e.data.problems as Record<string, string>) ?? {});
       toast(friendly(e), "error");
@@ -102,7 +104,7 @@ export function Content() {
     <div className="pb-28">
       <PageHeader
         title="Website text"
-        subtitle="Change the words on your website, one page at a time. Save as you go, then publish when you are happy."
+        subtitle={mayPublish ? "Change the words on your website, one page at a time. When you save, your changes go live." : "Change the words on your website, one page at a time. When you save, the main admin publishes them."}
         actions={host ? (
           <a href={`https://${host}${page.href}?cp-preview=1`} target="_blank" rel="noreferrer" className="inline-flex h-10 items-center gap-2 rounded-lg border border-line bg-white px-3.5 text-[14px] font-semibold text-ink shadow-sm hover:bg-ground">
             Preview this page <ExternalLink className="h-4 w-4" aria-hidden="true" />
@@ -205,7 +207,7 @@ export function Content() {
             <p className="text-[14px] text-ink"><strong className="font-semibold">{dirtyCount}</strong> change{dirtyCount === 1 ? "" : "s"} not saved yet</p>
             <div className="flex gap-2">
               <Button variant="secondary" onClick={() => { setDraft({}); setProblems({}); }} disabled={saving}>Discard</Button>
-              <Button onClick={save} busy={saving}><Check className="h-4 w-4" aria-hidden="true" /> Save changes</Button>
+              <Button onClick={save} busy={saving}><Check className="h-4 w-4" aria-hidden="true" /> {mayPublish ? "Save and publish" : "Save changes"}</Button>
             </div>
           </div>
         </div>

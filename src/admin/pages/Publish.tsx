@@ -37,7 +37,7 @@ export function Publish() {
   const [data, setData] = useState<Loaded | null>(null);
   const [versions, setVersions] = useState<Version[] | null>(null);
   const [busy, setBusy] = useState(false);
-  const [confirm, setConfirm] = useState<null | "publish" | "discard" | { restore: number | "original"; label: string }>(null);
+  const [confirm, setConfirm] = useState<null | "discard" | { restore: number | "original"; label: string }>(null);
 
   const load = useCallback((id: string) => {
     setData(null); setVersions(null);
@@ -83,7 +83,7 @@ export function Publish() {
                 </div>
                 <div className="flex flex-wrap gap-2">
                   <Button variant="secondary" onClick={() => setConfirm("discard")}><Trash2 className="h-4 w-4" aria-hidden="true" /> Discard all</Button>
-                  {mayPublish && <Button onClick={() => setConfirm("publish")}><Rocket className="h-4 w-4" aria-hidden="true" /> Publish to {host}</Button>}
+                  {mayPublish && <Button busy={busy} onClick={() => run("/content/publish", { site: siteId }, `Published. Your changes are live on ${host}.`)}><Rocket className="h-4 w-4" aria-hidden="true" /> Publish to {host}</Button>}
                 </div>
               </Card>
               {[...groups.entries()].map(([title, g]) => (
@@ -152,12 +152,6 @@ export function Publish() {
         </div>
       )}
 
-      {confirm === "publish" && (
-        <Modal title={`Publish to ${host}?`} onClose={() => setConfirm(null)} width="max-w-md"
-          footer={<><Button variant="secondary" onClick={() => setConfirm(null)} disabled={busy}>Not yet</Button><Button busy={busy} onClick={() => run("/content/publish", { site: siteId }, `Published. Your changes are live on ${host}.`)}>Publish now</Button></>}>
-          <p className="text-[14.5px] text-ink">{paths.length === 1 ? "This 1 change" : `These ${paths.length} changes`} will go live on {host} straight away. You can go back to an earlier version at any time.</p>
-        </Modal>
-      )}
       {confirm === "discard" && (
         <Modal title="Discard all waiting changes?" onClose={() => setConfirm(null)} width="max-w-md"
           footer={<><Button variant="secondary" onClick={() => setConfirm(null)} disabled={busy}>Keep them</Button><Button variant="danger" busy={busy} onClick={() => run("/content/discard", { site: siteId }, "Changes discarded.")}>Discard</Button></>}>

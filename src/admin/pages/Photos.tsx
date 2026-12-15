@@ -2,19 +2,20 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ExternalLink, ImagePlus, RotateCcw, Upload, Rocket } from "lucide-react";
 import { api, ApiError, friendly, type Site } from "../api";
-import { useAuth } from "../auth";
+import { useAuth, can } from "../auth";
+import { saveChanges } from "../saveFlow";
 import { Button, Card, Modal, PageHeader, Pill, Spinner, inputCls, useToast } from "../ui";
 import { SiteSwitch } from "../SiteSwitch";
 import { EDITABLE_IMAGES, defaultFor } from "../../content/editable";
 import { mediaBase } from "../../content/mediaUrl";
-import { prepareImage, prepareMessage, uploadPrepared, type Prepared } from "../imageTools";
+import { MAX_PHOTO_MB, prepareImage, prepareMessage, uploadPrepared, type Prepared } from "../imageTools";
 
 interface Loaded { site: Site; live: Record<string, string>; draft: Record<string, string | null> }
 interface Photo { id: string; alt: string; width: number; height: number; widths: number[] }
 
 const thumb = (id: string) => `${mediaBase(id)}/${id}-480.webp`;
 
-function ReplaceModal({ site, label, onClose, onPick }: { site: string; label: string; onClose: () => void; onPick: (id: string) => Promise<void> }) {
+function ReplaceModal({ site, label, mayPublish, onClose, onPick }: { site: string; label: string; mayPublish: boolean; onClose: () => void; onPick: (id: string) => Promise<void> }) {
   const toast = useToast();
   const input = useRef<HTMLInputElement>(null);
   const [prepared, setPrepared] = useState<Prepared | null>(null);
@@ -38,7 +39,7 @@ function ReplaceModal({ site, label, onClose, onPick }: { site: string; label: s
 
   return (
     <Modal title={`Change photo: ${label}`} onClose={onClose} width="max-w-2xl"
-      footer={<><Button variant="secondary" onClick={onClose} disabled={busy}>Cancel</Button><Button onClick={useNew} busy={busy} disabled={!prepared}>Use this photo</Button></>}>
+      footer={<><Button variant="secondary" onClick={onClose} disabled={busy}>Cancel</Button><Button onClick={useNew} busy={busy} disabled={!prepared}>{mayPublish ? "Use and publish" : "Use this photo"}</Button></>}>
       <div className="space-y-5">
         <div>
           <input ref={input} type="file" accept="image/jpeg,image/png,image/webp,image/avif" className="sr-only" onChange={(e) => void choose(e.target.files?.[0])} />
@@ -48,7 +49,7 @@ function ReplaceModal({ site, label, onClose, onPick }: { site: string; label: s
               className="flex w-full flex-col items-center gap-2 rounded-xl border-2 border-dashed border-line bg-ground px-6 py-9 text-center transition hover:border-brand hover:bg-white">
               <Upload className="h-6 w-6 text-brand" aria-hidden="true" />
               <span className="text-[15px] font-semibold text-ink">Choose a photo from your computer</span>
-              <span className="text-[13px] text-muted">JPG, PNG or WebP, at least 600 pixels wide. Larger photos look sharper.</span>
+              <span className="text-[13px] text-muted">JPG, PNG or WebP, up to {MAX_PHOTO_MB} MB and at least 600 pixels wide. Larger photos look sharper.</span>
             </button>
           ) : (
             <div className="space-y-3">
@@ -86,6 +87,7 @@ export function Photos() {
   const { me } = useAuth();
   const toast = useToast();
   const owner = me!.admin.role === "owner";
+  const mayPublish = can(me!, "publish");
   const sites = me!.sites;
   const [siteId, setSiteId] = useState(sites[0]?.id ?? "");
   const [data, setData] = useState<Loaded | null>(null);
@@ -106,10 +108,11 @@ export function Photos() {
   };
   const isCustom = (path: string) => effective(path) !== original(path);
 
-  const save = async (path: string, value: string | null, message: string) => {
-    const r = await api<Loaded>("/content", { method: "PUT", body: { site: siteId, changes: { [path]: value } } });
+  // People who can publish put the change live in the same step; others save it for the main admin to publish.
+  const save = async (path: string, value: string | null, what: string) => {
+    const { loaded: r, published } = await saveChanges(siteId, { [path]: value }, mayPublish);
     setData({ site: r.site, live: r.live, draft: r.draft });
-    toast(message, "ok");
+    toast(published ? `${what} It's live on ${data?.site.host ?? "your website"}.` : mayPublish ? `${what}` : `${what} The main admin will publish it.`, "ok");
   };
   const waitingCount = data ? Object.keys(data.draft).length : 0;
   const host = data?.site.host;
@@ -153,7 +156,7 @@ export function Photos() {
                         </div>
                         <div className="flex shrink-0 items-center gap-2">
                           {(isCustom(s.path) || waiting(s.path)) && (
-                            <Button variant="ghost" onClick={() => void save(s.path, null, "Back to the original photo. Publish when you're ready.").catch((e) => toast(friendly(e), "error"))}>
+                            <Button variant="ghost" onClick={() => void save(s.path, null, "Back to the original photo.").catch((e) => toast(friendly(e), "error"))}>
                               <RotateCcw className="h-4 w-4" aria-hidden="true" /> Restore original
                             </Button>
                           )}
@@ -169,8 +172,8 @@ export function Photos() {
         </div>
       )}
       {picking && (
-        <ReplaceModal site={siteId} label={picking.label} onClose={() => setPicking(null)}
-          onPick={async (id) => { await save(picking.path, id, "Photo saved. Publish when you're ready."); setPicking(null); }} />
+        <ReplaceModal site={siteId} label={picking.label} mayPublish={mayPublish} onClose={() => setPicking(null)}
+          onPick={async (id) => { await save(picking.path, id, "Photo saved."); setPicking(null); }} />
       )}
     </div>
   );
