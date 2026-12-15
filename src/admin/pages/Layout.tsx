@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { NavLink, Outlet, useLocation } from "react-router-dom";
-import { LayoutDashboard, Users, PenLine, ImageIcon, Phone, Rocket, UserCog, History, Menu, X, LogOut, KeyRound, ChevronUp } from "lucide-react";
+import { LayoutDashboard, Users, PenLine, ImageIcon, Images, Phone, Rocket, UserCog, History, Menu, X, LogOut, KeyRound, ChevronUp } from "lucide-react";
 import { api } from "../api";
 import { useAuth, can } from "../auth";
 import { Avatar, Modal, useToast } from "../ui";
@@ -41,6 +41,7 @@ export function Layout() {
       {(can(me, "content.edit") || can(me, "media.manage") || can(me, "contacts.edit")) && <p className="px-3 pb-1 pt-5 text-[12px] font-semibold text-white/45">Website</p>}
       {can(me, "content.edit") && <NavLink to="/text" className={link}><PenLine className="h-[18px] w-[18px]" aria-hidden="true" />Website text</NavLink>}
       {can(me, "media.manage") && <NavLink to="/photos" className={link}><ImageIcon className="h-[18px] w-[18px]" aria-hidden="true" />Photos</NavLink>}
+      {can(me, "media.manage") && <NavLink to="/gallery" className={link}><Images className="h-[18px] w-[18px]" aria-hidden="true" />Gallery</NavLink>}
       {can(me, "contacts.edit") && <NavLink to="/contact" className={link}><Phone className="h-[18px] w-[18px]" aria-hidden="true" />Contact details</NavLink>}
       {can(me, "content.edit") && (
         <NavLink to="/publish" className={link}>

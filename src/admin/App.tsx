@@ -6,6 +6,7 @@ import { Layout } from "./pages/Layout";
 import { Overview } from "./pages/Overview";
 import { Content } from "./pages/Content";
 import { Photos } from "./pages/Photos";
+import { Gallery } from "./pages/Gallery";
 import { Contacts } from "./pages/Contacts";
 import { Publish } from "./pages/Publish";
 import { Leads } from "./pages/Leads";
@@ -25,6 +26,7 @@ function Gate() {
         <Route path="leads" element={<Leads />} />
         <Route path="text" element={<Content />} />
         <Route path="photos" element={<Photos />} />
+        <Route path="gallery" element={<Gallery />} />
         <Route path="contact" element={<Contacts />} />
         <Route path="publish" element={<Publish />} />
         {owner && <Route path="team" element={<Team />} />}

@@ -42,9 +42,9 @@ export const prepareMessage = (e: unknown): string => {
   return "We couldn't open that photo. Please try another one.";
 };
 
-export async function uploadPrepared(site: string, alt: string, p: Prepared): Promise<{ id: string }> {
+export async function uploadPrepared(site: string, alt: string, p: Prepared, category?: string): Promise<{ id: string }> {
   const form = new FormData();
-  form.set("site", site); form.set("alt", alt); form.set("width", String(p.width)); form.set("height", String(p.height));
+  form.set("site", site); form.set("alt", alt); if (category) form.set("category", category); form.set("width", String(p.width)); form.set("height", String(p.height));
   for (const f of p.files) form.set(`w${f.w}`, f.blob, `${f.w}.webp`);
   const res = await fetch("/api/admin/media", { method: "POST", credentials: "same-origin", headers: { "x-requested-with": "cp-admin" }, body: form });
   const data = await res.json().catch(() => ({}));

@@ -5,9 +5,13 @@ import { can, audit, type Admin } from "../lib/adminAuth";
 import { fail, json, body, need } from "../lib/http";
 import { clearSitesCache } from "../lib/sites";
 import {
-  EDITABLE_PAGES, defaultFor, editableField, imageGroupOfPath, isImagePath, pageOfPath, textProblem, cleanText,
+  EDITABLE_PAGES, GALLERY_MAX, GALLERY_TYPES, defaultFor, editableField, gallerySlug, imageGroupOfPath, isGalleryPath, isImagePath,
+  pageOfPath, parseGallery, textProblem, cleanText,
 } from "../../src/content/editable";
 import { UPLOAD_WIDTHS } from "../../src/content/mediaUrl";
+import builtInMedia from "../../src/content/media.generated.json";
+
+const BUILT_IN = new Map((builtInMedia as { id: string; project: string; category: string }[]).map((m) => [m.id, m]));
 
 interface SiteRow { id: string; name: string; host: string }
 
@@ -21,7 +25,7 @@ async function siteFor(env: Env, admin: Admin, wanted: string | null): Promise<S
   return site;
 }
 
-const validPath = (p: string) => !!editableField(p) || isImagePath(p);
+const validPath = (p: string) => !!editableField(p) || isImagePath(p) || isGalleryPath(p);
 
 async function liveFor(env: Env, siteId: string): Promise<Record<string, string>> {
   const { results } = await env.DB.prepare("SELECT path, value FROM site_content WHERE site_id = ?1").bind(siteId).all<{ path: string; value: string }>();
@@ -68,7 +72,8 @@ async function saveDraft(req: Request, env: Env, admin: Admin): Promise<Response
   ).bind(site.id, path, value, admin.username, now);
 
   for (const [path, raw] of changes) {
-    const image = isImagePath(path);
+    const gallery = isGalleryPath(path);
+    const image = isImagePath(path) || gallery;
     const meta = editableField(path);
     if (!image && !meta) { problems[path] = "That can't be changed here."; continue; }
     if (image) { if (!can(admin, "media.manage")) { problems[path] = "You don't have access to change photos."; continue; } }
@@ -80,7 +85,20 @@ async function saveDraft(req: Request, env: Env, admin: Admin): Promise<Response
     const effectiveLive = liveValue ?? original;
     let target: string | null;
     if (raw === null) target = null;
-    else if (image) {
+    else if (gallery) {
+      const ids = parseGallery(String(raw));
+      if (!ids) { problems[path] = "That gallery couldn't be saved. Please try again."; continue; }
+      if (ids.length > GALLERY_MAX) { problems[path] = `A gallery can hold up to ${GALLERY_MAX} photos.`; continue; }
+      const slug = gallerySlug(path);
+      const mine = ids.filter((id) => /^u-[a-z0-9]{12}$/.test(id));
+      const ownedRows = mine.length
+        ? await env.DB.prepare(`SELECT id FROM site_media WHERE site_id = ? AND id IN (${mine.map(() => "?").join(",")})`).bind(site.id, ...mine).all<{ id: string }>()
+        : { results: [] as { id: string }[] };
+      const owned = new Set(ownedRows.results.map((r) => r.id));
+      const bad = ids.find((id) => (id.startsWith("u-") ? !owned.has(id) : BUILT_IN.get(id)?.project !== slug || !(GALLERY_TYPES as readonly string[]).includes(BUILT_IN.get(id)!.category)));
+      if (bad) { problems[path] = "One of those photos isn't available for this gallery. Please add it again."; continue; }
+      target = JSON.stringify(ids);
+    } else if (image) {
       const id = String(raw);
       const ok = await env.DB.prepare("SELECT 1 FROM site_media WHERE id = ?1 AND site_id = ?2").bind(id, site.id).first();
       if (!ok) { problems[path] = "That photo isn't available. Please upload it again."; continue; }
@@ -209,6 +227,8 @@ async function uploadPhoto(req: Request, env: Env, admin: Admin): Promise<Respon
   const site = await siteFor(env, admin, String(form.get("site") ?? "") || null);
   const alt = cleanText(String(form.get("alt") ?? "")).slice(0, 200);
   if (!alt) throw fail(400, "alt_required");
+  const categoryRaw = String(form.get("category") ?? "");
+  const category = (GALLERY_TYPES as readonly string[]).includes(categoryRaw) ? categoryRaw : null;
   const width = Number(form.get("width")); const height = Number(form.get("height"));
   if (!(width >= 200 && width <= 8000 && height >= 100 && height <= 8000)) throw fail(400, "bad_image");
   const files: { w: number; data: ArrayBuffer }[] = [];
@@ -228,17 +248,17 @@ async function uploadPhoto(req: Request, env: Env, admin: Admin): Promise<Respon
   const id = `u-${crypto.randomUUID().replace(/-/g, "").slice(0, 12)}`;
   await Promise.all(files.map((f) => env.MEDIA.put(`${id}-${f.w}.webp`, f.data, { httpMetadata: { contentType: "image/webp" } })));
   const widths = files.map((f) => f.w);
-  await env.DB.prepare("INSERT INTO site_media (id, site_id, alt, width, height, widths, bytes, uploaded_by, uploaded_at) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9)")
-    .bind(id, site.id, alt, Math.round(width), Math.round(height), JSON.stringify(widths), total, admin.username, new Date().toISOString()).run();
+  await env.DB.prepare("INSERT INTO site_media (id, site_id, alt, width, height, widths, bytes, uploaded_by, uploaded_at, category) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10)")
+    .bind(id, site.id, alt, Math.round(width), Math.round(height), JSON.stringify(widths), total, admin.username, new Date().toISOString(), category).run();
   await audit(env, admin.username, "media_upload", site.id, { siteName: site.name });
-  return json({ ok: true, media: { id, alt, width: Math.round(width), height: Math.round(height), widths } }, 201);
+  return json({ ok: true, media: { id, alt, width: Math.round(width), height: Math.round(height), widths, category } }, 201);
 }
 
 async function listPhotos(env: Env, admin: Admin, wanted: string | null) {
   const site = await siteFor(env, admin, wanted);
-  const { results } = await env.DB.prepare("SELECT id, alt, width, height, widths, uploaded_at FROM site_media WHERE site_id = ?1 ORDER BY uploaded_at DESC LIMIT 60")
-    .bind(site.id).all<{ id: string; alt: string; width: number; height: number; widths: string; uploaded_at: string }>();
-  return { ok: true, site, photos: results.map((r) => ({ id: r.id, alt: r.alt, width: r.width, height: r.height, widths: JSON.parse(r.widths) as number[], at: r.uploaded_at })) };
+  const { results } = await env.DB.prepare("SELECT id, alt, width, height, widths, uploaded_at, category FROM site_media WHERE site_id = ?1 ORDER BY uploaded_at DESC LIMIT 120")
+    .bind(site.id).all<{ id: string; alt: string; width: number; height: number; widths: string; uploaded_at: string; category: string | null }>();
+  return { ok: true, site, photos: results.map((r) => ({ id: r.id, alt: r.alt, width: r.width, height: r.height, widths: JSON.parse(r.widths) as number[], at: r.uploaded_at, category: r.category })) };
 }
 
 // ---- Contact details ------------------------------------------------------------------------------------------------

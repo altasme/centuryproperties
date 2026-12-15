@@ -3,6 +3,7 @@
 import type { Env, SiteRecord } from "./lib/env";
 import { loadSites, resolveSite } from "./lib/sites";
 import { can, currentAdmin } from "./lib/adminAuth";
+import { isGalleryPath, parseGallery } from "../src/content/editable";
 
 const PUBLIC_PATHS = ["/", "/projects", "/projects/azure-north", "/projects/cerulean-residences", "/about", "/contact", "/privacy", "/terms"];
 
@@ -72,12 +73,13 @@ export const onRequest: PagesFunction<Env> = async (ctx) => {
           for (const d of drafts.results) { if (d.value === null) delete merged[d.path]; else merged[d.path] = d.value; }
         }
       }
-      const ids = [...new Set(Object.values(merged).filter((v) => /^u-[a-z0-9]{12}$/.test(v)))];
+      const listed = Object.entries(merged).flatMap(([path, v]) => (isGalleryPath(path) ? parseGallery(v) ?? [] : [v]));
+      const ids = [...new Set(listed.filter((v) => /^u-[a-z0-9]{12}$/.test(v)))];
       const media: Record<string, unknown> = {};
       if (ids.length) {
-        const rows = await env.DB.prepare(`SELECT id, alt, width, height, widths FROM site_media WHERE site_id = ? AND id IN (${ids.map(() => "?").join(",")})`)
-          .bind(site.id, ...ids).all<{ id: string; alt: string; width: number; height: number; widths: string }>();
-        for (const r of rows.results) media[r.id] = { alt: r.alt, width: r.width, height: r.height, widths: JSON.parse(r.widths) };
+        const rows = await env.DB.prepare(`SELECT id, alt, width, height, widths, category FROM site_media WHERE site_id = ? AND id IN (${ids.map(() => "?").join(",")})`)
+          .bind(site.id, ...ids).all<{ id: string; alt: string; width: number; height: number; widths: string; category: string | null }>();
+        for (const r of rows.results) media[r.id] = { alt: r.alt, width: r.width, height: r.height, widths: JSON.parse(r.widths), category: r.category };
       }
       if (Object.keys(merged).length || previewing) edits = JSON.stringify({ e: merged, m: media, p: previewing ? 1 : 0 }).replace(/</g, "\\u003c");
     } catch { /* tables not there yet: original wording */ }

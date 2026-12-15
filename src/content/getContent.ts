@@ -30,7 +30,7 @@ let published: PublicProject[] = buildPublished();
 
 // Text this website's admins have changed arrives as <script id="cp-content"> from the edge. The page first hydrates with
 // the original wording (so it matches the pre-built HTML exactly), then activateEdits() swaps in the saved text once.
-let pending: { e: Record<string, string>; m: Record<string, { alt: string; width: number; height: number; widths: number[] }>; p: number } | null = null;
+let pending: { e: Record<string, string>; m: Record<string, { alt: string; width: number; height: number; widths: number[]; category?: string | null }>; p: number } | null = null;
 if (typeof document !== "undefined") {
   try { const raw = document.getElementById("cp-content")?.textContent; if (raw) pending = JSON.parse(raw); } catch { pending = null; }
 }
@@ -42,7 +42,7 @@ export const subscribeContent = (cb: () => void): (() => void) => { listeners.ad
 export const contentVersion = (): number => version;
 export function activateEdits(): void {
   if (!pending) return;
-  for (const [id, m] of Object.entries(pending.m ?? {})) media.set(id, { id, project: "", category: "overview", alt: m.alt, caption: null, source: "upload", width: m.width, height: m.height, widths: m.widths });
+  for (const [id, m] of Object.entries(pending.m ?? {})) media.set(id, { id, project: "", category: (m.category ?? "overview") as Media["category"], alt: m.alt, caption: null, source: "upload", width: m.width, height: m.height, widths: m.widths });
   applyOverrides(pending.e ?? {});
   previewing = !!pending.p;
   pending = null;

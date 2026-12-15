@@ -94,9 +94,13 @@ async function serveAsset(request: Request, env: WorkerEnv): Promise<Response> {
     return new Response(request.method === "HEAD" ? null : buf, { status: 200, headers });
   }
   headers.set("content-type", TYPES[ext] ?? "application/octet-stream");
-  if (isAdmin) { headers.set("x-robots-tag", "noindex"); headers.set("x-frame-options", "DENY"); headers.set("cache-control", "no-store"); }
   const hashed = key!.startsWith("assets/") || key!.startsWith("images/") || key!.startsWith("admin-assets/");
   headers.set("cache-control", hashed ? "public, max-age=31536000, immutable" : "public, max-age=0, must-revalidate");
+  if (isAdmin) {
+    headers.set("x-robots-tag", "noindex"); headers.set("x-frame-options", "DENY"); headers.set("cache-control", "no-store");
+    // The admin shows a preview of a photo the person has just chosen, which the browser holds as a blob: address.
+    headers.set("content-security-policy", SECURITY_HEADERS["Content-Security-Policy"].replace("img-src 'self' data:", "img-src 'self' data: blob:"));
+  }
   return new Response(request.method === "HEAD" ? null : body, { status, headers });
 }
 

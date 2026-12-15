@@ -5,7 +5,7 @@ import { useAuth, can } from "../auth";
 import { Button, Card, EmptyState, Modal, PageHeader, Spinner, useToast } from "../ui";
 import { SiteSwitch } from "../SiteSwitch";
 import { dateTimeFull } from "../format";
-import { defaultFor, editableField, imageGroupOfPath, imageSlot, isImagePath, pageOfPath } from "../../content/editable";
+import { defaultFor, editableField, imageGroupOfPath, imageSlot, isGalleryPath, isImagePath, pageOfPath, parseGallery } from "../../content/editable";
 import { mediaBase } from "../../content/mediaUrl";
 
 interface Loaded { site: Site; live: Record<string, string>; draft: Record<string, string | null> }
@@ -13,6 +13,19 @@ interface Version { id: number; summary: string; by: string; at: string }
 
 const short = (s: string) => (s.length > 160 ? `${s.slice(0, 157)}...` : s);
 const thumb = (id: string) => `${mediaBase(id)}/${id}-480.webp`;
+
+/** Plain sentences about what changed in a gallery: photos added, removed, or just a new order. */
+function galleryChange(was: string, now: string): { lines: string[]; added: string[] } {
+  const a = parseGallery(was) ?? []; const b = parseGallery(now) ?? [];
+  const added = b.filter((id) => !a.includes(id)); const removed = a.filter((id) => !b.includes(id));
+  const n = (k: number) => (k === 1 ? "1 photo" : `${k} photos`);
+  const lines: string[] = [`The gallery has ${n(a.length)} now and will have ${n(b.length)}.`];
+  if (added.length) lines.push(`${n(added.length)} added.`);
+  if (removed.length) lines.push(`${n(removed.length)} removed.`);
+  if (!added.length && !removed.length) lines.push("The photos are the same, in a new order.");
+  else if (b.filter((id) => a.includes(id)).join() !== a.filter((id) => b.includes(id)).join()) lines.push("The order has changed too.");
+  return { lines, added };
+}
 
 export function Publish() {
   const { me } = useAuth();
@@ -81,11 +94,24 @@ export function Publish() {
                   </div>
                   <ul className="divide-y divide-line">
                     {g.items.map((p) => {
-                      const label = editableField(p)?.field.label ?? imageSlot(p)?.label ?? p;
+                      const label = isGalleryPath(p) ? `${imageGroupOfPath(p)?.title ?? ""} gallery` : editableField(p)?.field.label ?? imageSlot(p)?.label ?? p;
                       return (
                         <li key={p} className="px-5 py-4">
                           <p className="mb-2 text-[14px] font-semibold text-ink">{label}</p>
-                          {isImagePath(p) ? (
+                          {isGalleryPath(p) ? (() => {
+                            const c = galleryChange(was(p), now(p));
+                            return (
+                              <div className="space-y-2.5">
+                                <p className="text-[14px] text-ink">{c.lines.join(" ")}</p>
+                                {c.added.length > 0 && (
+                                  <div className="flex flex-wrap gap-2">
+                                    {c.added.slice(0, 8).map((id) => <img key={id} src={thumb(id)} alt="Photo being added" className="h-14 w-20 rounded-md border border-leaf object-cover" />)}
+                                    {c.added.length > 8 && <span className="self-center text-[13px] font-semibold text-muted">and {c.added.length - 8} more</span>}
+                                  </div>
+                                )}
+                              </div>
+                            );
+                          })() : isImagePath(p) ? (
                             <div className="flex flex-wrap items-center gap-3">
                               <img src={thumb(was(p))} alt="Before" className="h-14 w-20 rounded-md border border-line object-cover opacity-70" />
                               <span className="text-[13px] font-semibold text-muted">becomes</span>

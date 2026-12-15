@@ -32,12 +32,36 @@ function setAt(root: unknown, dotted: string, value: string): void {
   if (cur && typeof cur[last] === "string") cur[last] = value;
 }
 
+// ---- Gallery --------------------------------------------------------------------------------------------------------
+/** The order of a development's gallery is saved as one value: a list of photo ids written as text. */
+export const GALLERY_KEY = "galleryMediaIds";
+export const GALLERY_MAX = 60;
+export const GALLERY_TYPES = ["aerial", "exterior_render", "interior_render", "actual_photo", "amenity", "masterplan"] as const;
+export const galleryPath = (slug: string) => `p.${slug}.${GALLERY_KEY}`;
+export const isGalleryPath = (path: string): boolean => {
+  const [kind, slug, ...rest] = path.split(".");
+  return kind === "p" && rest.join(".") === GALLERY_KEY && seedProjects.some((x) => x.slug === slug);
+};
+export const gallerySlug = (path: string): string => path.split(".")[1];
+/** The photo ids in a saved gallery value, or null when the value is not a clean list. */
+export function parseGallery(value: string): string[] | null {
+  try {
+    const v: unknown = JSON.parse(value);
+    if (!Array.isArray(v) || v.length > GALLERY_MAX || !v.every((x) => typeof x === "string" && /^[a-z0-9-]{2,60}$/.test(x))) return null;
+    return v.every((x, i) => v.indexOf(x) === i) ? (v as string[]) : null;
+  } catch { return null; }
+}
+
 /** Where a saved path points: "c.home.heading" is site text, "p.azure-north.tagline" is a development. */
 export function defaultFor(path: string): string | undefined {
   const [kind, ...rest] = path.split(".");
   let v: unknown;
   if (kind === "c") v = getAt(seedContent, rest.join("."));
-  else if (kind === "p") { const slug = rest[0]; const p = seedProjects.find((x) => x.slug === slug); v = p ? getAt(p, rest.slice(1).join(".")) : undefined; }
+  else if (kind === "p") {
+    const slug = rest[0]; const p = seedProjects.find((x) => x.slug === slug);
+    if (p && rest.slice(1).join(".") === GALLERY_KEY) return JSON.stringify(p.galleryMediaIds);
+    v = p ? getAt(p, rest.slice(1).join(".")) : undefined;
+  }
   return typeof v === "string" ? v : undefined;
 }
 
@@ -45,6 +69,12 @@ export function defaultFor(path: string): string | undefined {
 export function applyOverrides(map: Record<string, string>): void {
   for (const [path, value] of Object.entries(map)) {
     if (typeof value !== "string") continue;
+    if (isGalleryPath(path)) {
+      const ids = parseGallery(value);
+      const p = seedProjects.find((x) => x.slug === path.split(".")[1]);
+      if (ids && p) p.galleryMediaIds = ids;
+      continue;
+    }
     const [kind, ...rest] = path.split(".");
     if (kind === "c") setAt(seedContent as unknown as Json, rest.join("."), value);
     else if (kind === "p") { const p = seedProjects.find((x) => x.slug === rest[0]); if (p) setAt(p as unknown as Json, rest.slice(1).join("."), value); }
@@ -189,5 +219,6 @@ export const EDITABLE_IMAGES: ImageGroup[] = [
 const IMAGE_PATHS = new Set<string>();
 for (const g of EDITABLE_IMAGES) for (const s of g.slots) if (defaultFor(s.path) !== undefined) IMAGE_PATHS.add(s.path);
 export const isImagePath = (path: string) => IMAGE_PATHS.has(path);
-export const imageGroupOfPath = (path: string) => EDITABLE_IMAGES.find((g) => g.slots.some((s) => s.path === path));
+export const imageGroupOfPath = (path: string) =>
+  EDITABLE_IMAGES.find((g) => g.slots.some((s) => s.path === path)) ?? (isGalleryPath(path) ? EDITABLE_IMAGES.find((g) => g.key === gallerySlug(path)) : undefined);
 export const imageSlot = (path: string) => { for (const g of EDITABLE_IMAGES) for (const s of g.slots) if (s.path === path) return s; return undefined; };

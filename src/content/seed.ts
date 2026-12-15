@@ -468,7 +468,7 @@ export const projects: Project[] = [
     },
     galleryMediaIds: [
       "cer-hero", "cer-central-aerial", "cer-aerial-amenity", "cer-park", "cer-imm-wave", "cer-med-lawn", "cer-aerial-estate", "cer-aerial-village", "cer-clubhouse", "cer-architecture",
-      "cer-marina", "cer-coral", "cer-isla", "cer-practical", "cer-greenway", "cer-beach", "cer-lap-pool", "cer-park",
+      "cer-marina", "cer-coral", "cer-isla", "cer-practical", "cer-greenway", "cer-beach", "cer-lap-pool",
       "cer-show-village-pool", "cer-show-village", "cer-int-living", "cer-int-bedroom", "cer-int-kitchen",
       "cer-bare-1", "cer-bare-2", "cer-bare-3", "cer-calax", "cer-siteplan",
     ],
