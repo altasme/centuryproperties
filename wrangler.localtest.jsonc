@@ -1,0 +1,14 @@
+{
+  "name": "century-sales-division",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "kv_namespaces": [
+    { "binding": "SITE_ASSETS", "id": "d815ca8018a1458080042a95dd087a3c" }
+  ],
+  "d1_databases": [
+    { "binding": "DB", "database_name": "century-sales", "database_id": "e3cbadf0-5789-457e-98f2-da707301cb78", "migrations_dir": "migrations" }
+  ],
+  "workers_dev": true,
+  
+  "vars": { "ALLOW_UNVERIFIED_PREVIEW": "1" }
+}
