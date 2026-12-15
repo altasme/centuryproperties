@@ -34,6 +34,8 @@ const MESSAGES: Record<string, string> = {
   bad_email: "That email address doesn't look right.",
   bad_site: "Please choose a website.",
   username_taken: "That username is already taken.",
+  cannot_delete_self: "You can't delete the account you are signed in with.",
+  cannot_delete_owner: "The main admin account can't be deleted.",
   cannot_deactivate_self: "You can't turn off your own account.",
   cannot_deactivate_owner: "The main admin account can't be turned off.",
   nothing_to_change: "There's nothing to save yet.",

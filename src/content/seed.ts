@@ -657,10 +657,12 @@ export const content: SiteContent = {
     },
     gate: {
       heading: "Welcome to {projectName}.",
-      body: "We'd love to help you find the right home. Prices, open units, and floor plans are something we share with you personally, so please tell us your name and number and we'll be in touch about {projectName}. After that, the whole site is yours to explore.",
-      note: "Your name and number are needed to continue. It only takes a moment.",
+      body: "We'd love to help you find the right home. Tell us your name, number and email, and we'll be in touch about {projectName}. After that, the whole site is yours to explore.",
+      note: "Your name, number and email are needed to continue. It only takes a moment.",
       button: "Continue to {projectName}",
       continue: "Continue",
+      perksHeading: "When we reach out, we can share",
+      perks: ["Current prices and open units", "The latest floor plans", "Official developer documents"],
     },
     visit: {
       heading: "Would you like to see {projectName} in person?",
@@ -689,6 +691,7 @@ export const content: SiteContent = {
       firstName: "Please add your first name.",
       mobile: "Please check your mobile number, for example 0917 123 4567.",
       email: "Please check your email address.",
+      emailRequired: "Please add your email address.",
     },
   },
   seo: {

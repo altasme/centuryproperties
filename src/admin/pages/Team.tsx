@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { UserPlus, Copy, Check, KeyRound, UserCog, ShieldCheck } from "lucide-react";
+import { UserPlus, Copy, Check, KeyRound, UserCog, ShieldCheck, Trash2 } from "lucide-react";
 import { api, friendly, type Admin, type PermissionInfo } from "../api";
 import { useAuth } from "../auth";
 import { Avatar, Button, Card, EmptyState, Field, Modal, PageHeader, Pill, Spinner, inputCls, useToast } from "../ui";
@@ -99,7 +99,8 @@ export function Team() {
       </Card>
       {adding && <AddDialog onClose={() => setAdding(false)} onCreated={(name, pw) => { setAdding(false); setSecret({ title: "Account created", name, password: pw }); void load(); }} />}
       {editing && <EditDialog member={editing} onClose={() => setEditing(null)} onSaved={(list) => { setUsers(list); setEditing(null); toast("Changes saved."); }}
-        onReset={(name, pw) => { setEditing(null); setSecret({ title: "Password reset", name, password: pw }); void load(); }} />}
+        onReset={(name, pw) => { setEditing(null); setSecret({ title: "Password reset", name, password: pw }); void load(); }}
+        onDeleted={(list, name) => { setUsers(list); setEditing(null); toast(`${name}'s account was deleted.`); }} />}
       {secret && <Secret {...secret} onClose={() => setSecret(null)} />}
     </>
   );
@@ -138,7 +139,7 @@ function AddDialog({ onClose, onCreated }: { onClose: () => void; onCreated: (na
   );
 }
 
-function EditDialog({ member, onClose, onSaved, onReset }: { member: Member; onClose: () => void; onSaved: (users: Member[]) => void; onReset: (name: string, pw: string) => void }) {
+function EditDialog({ member, onClose, onSaved, onReset, onDeleted }: { member: Member; onClose: () => void; onSaved: (users: Member[]) => void; onReset: (name: string, pw: string) => void; onDeleted: (users: Member[], name: string) => void }) {
   const { me } = useAuth();
   const toast = useToast();
   const [name, setName] = useState(member.displayName); const [email, setEmail] = useState(member.email ?? "");
@@ -146,6 +147,7 @@ function EditDialog({ member, onClose, onSaved, onReset }: { member: Member; onC
   const [active, setActive] = useState(member.isActive);
   const [busy, setBusy] = useState(false); const [error, setError] = useState<string | null>(null);
   const [confirmReset, setConfirmReset] = useState(false);
+  const [confirmDelete, setConfirmDelete] = useState(false);
   if (!me) return null;
   const owner = member.role === "owner";
   async function save() {
@@ -162,6 +164,21 @@ function EditDialog({ member, onClose, onSaved, onReset }: { member: Member; onC
     try { const r = await api<{ tempPassword: string }>(`/users/${member.id}/reset-password`, { method: "POST", body: {} }); onReset(member.displayName, r.tempPassword); }
     catch (e) { toast(friendly(e), "error"); setBusy(false); setConfirmReset(false); }
   }
+  async function remove() {
+    setBusy(true);
+    try { const r = await api<{ users: Member[] }>(`/users/${member.id}`, { method: "DELETE" }); onDeleted(r.users, member.displayName); }
+    catch (e) { toast(friendly(e), "error"); setBusy(false); setConfirmDelete(false); }
+  }
+  if (confirmDelete) return (
+    <Modal title={`Delete ${member.displayName}'s account?`} onClose={() => setConfirmDelete(false)}
+      footer={<><Button variant="secondary" onClick={() => setConfirmDelete(false)} disabled={busy}>Keep the account</Button><Button variant="danger" busy={busy} onClick={() => void remove()}><Trash2 className="h-4 w-4" aria-hidden="true" />Delete account</Button></>}>
+      <div className="space-y-3 text-[15px] text-ink">
+        <p>{member.displayName} will be signed out straight away and won't be able to sign in again. This can't be undone.</p>
+        <p>Anything they changed or published on the website stays exactly as it is.</p>
+        <p className="rounded-lg bg-ground px-4 py-3 text-[14px] text-muted">Not sure? You can turn the account off instead, and turn it back on whenever you like.</p>
+      </div>
+    </Modal>
+  );
   if (confirmReset) return (
     <Modal title="Reset password?" onClose={() => setConfirmReset(false)} footer={<><Button variant="secondary" onClick={() => setConfirmReset(false)}>Cancel</Button><Button busy={busy} onClick={() => void reset()}>Reset password</Button></>}>
       <p className="text-[15px] text-ink">{member.displayName} will be signed out everywhere and given a new temporary password. They'll choose their own the next time they sign in.</p>
@@ -188,6 +205,10 @@ function EditDialog({ member, onClose, onSaved, onReset }: { member: Member; onC
             <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line p-4">
               <div><p className="text-[14.5px] font-semibold text-ink">Forgot their password?</p><p className="text-[13px] text-muted">Give them a new temporary one.</p></div>
               <Button variant="secondary" onClick={() => setConfirmReset(true)}><KeyRound className="h-4 w-4" aria-hidden="true" />Reset password</Button>
+            </div>
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-red-200 bg-red-50/40 p-4">
+              <div><p className="text-[14.5px] font-semibold text-ink">Delete this account</p><p className="text-[13px] text-muted">Removes their sign-in for good. Their past changes to the website stay.</p></div>
+              <Button variant="danger" onClick={() => setConfirmDelete(true)}><Trash2 className="h-4 w-4" aria-hidden="true" />Delete account</Button>
             </div>
           </>
         )}

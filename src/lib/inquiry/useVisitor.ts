@@ -4,7 +4,7 @@ import { store } from "./storage";
 export type Visitor = { firstName: string; projectSlug: string | null };
 
 // "VAN" or "van" typed in capitals or lowercase reads as a name again: "Van".
-function tidy(n: string): string {
+export function tidyName(n: string): string {
   const t = n.trim();
   return t === t.toUpperCase() || t === t.toLowerCase() ? t.toLowerCase().replace(/(^|[\s\-'])(\p{L})/gu, (_m, a, b) => a + b.toUpperCase()) : t;
 }
@@ -13,7 +13,7 @@ function tidy(n: string): string {
 export function useVisitor(): Visitor | null {
   const [v, setV] = useState<Visitor | null>(null);
   useEffect(() => {
-    const read = () => { const x = store.visitor(); setV(x && { ...x, firstName: tidy(x.firstName) }); };
+    const read = () => { const x = store.visitor(); setV(x && { ...x, firstName: tidyName(x.firstName) }); };
     read();
     window.addEventListener("cp-visitor", read);
     window.addEventListener("storage", read);

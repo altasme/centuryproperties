@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import { Search, Download, Phone, Mail, MessageCircle, Inbox, ChevronLeft, ChevronRight, Repeat, X } from "lucide-react";
+import { Search, Download, Phone, Mail, MessageCircle, Inbox, ChevronLeft, ChevronRight, Repeat, X, Trash2 } from "lucide-react";
 import { api, friendly } from "../api";
 import { useAuth, can } from "../auth";
-import { Button, Card, Drawer, EmptyState, PageHeader, Pill, Spinner, inputCls, useToast, Avatar } from "../ui";
+import { Button, Card, Drawer, EmptyState, Modal, PageHeader, Pill, Spinner, inputCls, useToast, Avatar } from "../ui";
 import { STATUS_LABEL, STATUS_TONE, HOW_LABEL, PROJECT_LABEL, projectName, homeName, phone, dateTime, dateTimeFull, ago, siteLabel } from "../format";
 
 interface LeadRow {
@@ -26,6 +26,9 @@ export function Leads() {
   const [data, setData] = useState<LeadList | null>(null);
   const [failed, setFailed] = useState(false);
   const [text, setText] = useState(params.get("q") ?? "");
+  const [tick, setTick] = useState(0); // bumped to reload the list after a change
+  const [picked, setPicked] = useState<number[]>([]);
+  const [removing, setRemoving] = useState<{ ids: number[] } | null>(null);
   const toast = useToast();
   const qs = params.toString();
   const open = params.get("open");
@@ -41,7 +44,8 @@ export function Leads() {
     const p = new URLSearchParams(qs); p.delete("open");
     setFailed(false);
     api<LeadList>(`/leads?${p.toString()}`).then(setData).catch(() => setFailed(true));
-  }, [qs.replace(/(^|&)open=\d+/, "")]); // eslint-disable-line react-hooks/exhaustive-deps
+    setPicked([]);
+  }, [qs.replace(/(^|&)open=\d+/, ""), tick]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { const t = window.setTimeout(() => { if ((params.get("q") ?? "") !== text.trim()) set({ q: text.trim() || null }); }, 350); return () => window.clearTimeout(t); }, [text]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!me) return null;
@@ -51,6 +55,10 @@ export function Leads() {
   const filtered = ["q", "status", "project", "site", "from", "to"].some((k) => params.get(k));
   const exportUrl = (() => { const p = new URLSearchParams(qs); p.delete("open"); p.delete("page"); return `/api/admin/leads.csv?${p.toString()}`; })();
   const sel = "h-10 rounded-lg border border-line bg-white px-3 text-[14px] font-medium text-ink shadow-sm";
+  const pageIds = data?.leads.map((l) => l.id) ?? [];
+  const allPicked = pageIds.length > 0 && pageIds.every((id) => picked.includes(id));
+  const toggle = (id: number) => setPicked((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id]));
+  const box = "h-[18px] w-[18px] cursor-pointer rounded border-line accent-[var(--green)]";
 
   return (
     <>
@@ -74,6 +82,15 @@ export function Leads() {
           {filtered && <button onClick={() => { setText(""); setParams({}, { replace: true }); }} className="inline-flex items-center gap-1 text-[13.5px] font-semibold text-brand hover:underline"><X className="h-4 w-4" aria-hidden="true" />Clear</button>}
         </div>
 
+        {owner && picked.length > 0 && (
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line bg-ground/70 px-5 py-3" role="status">
+            <p className="text-[14px] text-ink"><strong className="font-semibold">{picked.length}</strong> selected</p>
+            <div className="flex gap-2">
+              <Button variant="secondary" onClick={() => setPicked([])}>Clear</Button>
+              <Button variant="danger" onClick={() => setRemoving({ ids: picked })}><Trash2 className="h-4 w-4" aria-hidden="true" />Delete selected</Button>
+            </div>
+          </div>
+        )}
         {failed && <EmptyState icon={<Inbox className="h-6 w-6" />} title="We couldn't load your leads" body="Please try again in a moment." action={<Button variant="secondary" onClick={() => set({})}>Try again</Button>} />}
         {!data && !failed && <Spinner />}
         {data && data.leads.length === 0 && <EmptyState icon={<Inbox className="h-6 w-6" />} title={filtered ? "No leads match your search" : "No leads yet"} body={filtered ? "Try a different search or clear the filters." : "When someone shares their details on your website, they'll show up here."} />}
@@ -82,11 +99,13 @@ export function Leads() {
             <div className="hidden overflow-x-auto md:block">
               <table className="w-full text-left text-[14px]">
                 <thead><tr className="border-b border-line bg-ground/60 text-[12.5px] font-semibold text-muted">
+                  {owner && <th className="w-12 py-3 pl-5"><input type="checkbox" className={box} checked={allPicked} onChange={() => setPicked(allPicked ? [] : pageIds)} aria-label="Select all leads on this page" /></th>}
                   <th className="px-5 py-3">Name</th><th className="px-3 py-3">Phone</th><th className="px-3 py-3">Interested in</th>
                   {owner && <th className="px-3 py-3">Website</th>}<th className="px-3 py-3">Received</th><th className="px-5 py-3">Status</th></tr></thead>
                 <tbody className="divide-y divide-line">
                   {data.leads.map((l) => (
-                    <tr key={l.id} onClick={() => set({ open: String(l.id) })} className="cursor-pointer transition hover:bg-ground/70">
+                    <tr key={l.id} onClick={() => set({ open: String(l.id) })} className={`cursor-pointer transition hover:bg-ground/70 ${picked.includes(l.id) ? "bg-leaf/10" : ""}`}>
+                      {owner && <td className="w-12 py-3.5 pl-5" onClick={(e) => e.stopPropagation()}><input type="checkbox" className={box} checked={picked.includes(l.id)} onChange={() => toggle(l.id)} aria-label={`Select ${l.first_name}`} /></td>}
                       <td className="px-5 py-3.5">
                         <button onClick={(e) => { e.stopPropagation(); set({ open: String(l.id) }); }} className="flex items-center gap-3 text-left">
                           <Avatar name={l.first_name} size={34} />
@@ -105,7 +124,9 @@ export function Leads() {
             </div>
             <ul className="divide-y divide-line md:hidden">
               {data.leads.map((l) => (
-                <li key={l.id}><button onClick={() => set({ open: String(l.id) })} className="flex w-full items-center gap-3 px-4 py-4 text-left">
+                <li key={l.id} className={`flex items-center ${picked.includes(l.id) ? "bg-leaf/10" : ""}`}>
+                  {owner && <input type="checkbox" className={`${box} ml-4 shrink-0`} checked={picked.includes(l.id)} onChange={() => toggle(l.id)} aria-label={`Select ${l.first_name}`} />}
+                  <button onClick={() => set({ open: String(l.id) })} className="flex min-w-0 flex-1 items-center gap-3 px-4 py-4 text-left">
                   <Avatar name={l.first_name} size={40} />
                   <span className="min-w-0 flex-1"><span className="block truncate font-semibold text-ink">{l.first_name}</span>
                     <span className="block truncate text-[13px] text-muted">{phone(l.mobile_e164, l.mobile_raw)}</span>
@@ -124,7 +145,10 @@ export function Leads() {
           </>
         )}
       </Card>
-      {open && <LeadDrawer id={Number(open)} onClose={() => set({ open: null })} onSwitch={(id) => set({ open: String(id) })} onChanged={() => set({})} />}
+      {open && <LeadDrawer id={Number(open)} onClose={() => set({ open: null })} onSwitch={(id) => set({ open: String(id) })} onChanged={() => setTick((t) => t + 1)}
+        onDelete={(id) => setRemoving({ ids: [id] })} />}
+      {removing && <DeleteLeads ids={removing.ids} onClose={() => setRemoving(null)}
+        onDone={(n) => { setRemoving(null); if (removing.ids.includes(Number(open))) set({ open: null }); setPicked([]); setTick((t) => t + 1); toast(n === 1 ? "The lead was deleted." : `${n} leads were deleted.`); }} />}
     </>
   );
 }
@@ -134,7 +158,7 @@ function Row({ label, children }: { label: string; children: React.ReactNode }) 
   return <div className="flex gap-4 py-2 text-[14px]"><dt className="w-36 shrink-0 text-muted">{label}</dt><dd className="min-w-0 break-words text-ink">{children}</dd></div>;
 }
 
-function LeadDrawer({ id, onClose, onSwitch, onChanged }: { id: number; onClose: () => void; onSwitch: (id: number) => void; onChanged: () => void }) {
+function LeadDrawer({ id, onClose, onSwitch, onChanged, onDelete }: { id: number; onClose: () => void; onSwitch: (id: number) => void; onChanged: () => void; onDelete: (id: number) => void }) {
   const { me } = useAuth();
   const toast = useToast();
   const [d, setD] = useState<LeadDetail | null>(null);
@@ -232,8 +256,42 @@ function LeadDrawer({ id, onClose, onSwitch, onChanged }: { id: number; onClose:
                   <span className="block text-[13px] text-muted">{dateTimeFull(h.changed_at)}{h.changed_by !== "system" ? ` · ${h.changed_by}` : ""}</span></li>))}
             </ol>
           </section>
+          {owner && (
+            <section className="rounded-xl border border-red-200 bg-red-50/40 p-4">
+              <h3 className="text-[14.5px] font-semibold text-ink">Delete this lead</h3>
+              <p className="mt-1 text-[13px] text-muted">Removes their details, notes and history for good. Only the main admin can do this.</p>
+              <Button variant="danger" className="mt-3" onClick={() => onDelete(id)}><Trash2 className="h-4 w-4" aria-hidden="true" />Delete lead</Button>
+            </section>
+          )}
         </div>
       )}
     </Drawer>
+  );
+}
+
+/** Asks the main admin to type "delete" before anything is removed for good. */
+function DeleteLeads({ ids, onClose, onDone }: { ids: number[]; onClose: () => void; onDone: (n: number) => void }) {
+  const toast = useToast();
+  const [word, setWord] = useState("");
+  const [busy, setBusy] = useState(false);
+  const many = ids.length > 1;
+  async function go() {
+    setBusy(true);
+    try { const r = await api<{ deleted: number }>("/leads/delete", { method: "POST", body: { ids } }); onDone(r.deleted); }
+    catch (e) { toast(friendly(e), "error"); setBusy(false); }
+  }
+  return (
+    <Modal title={many ? `Delete ${ids.length} leads?` : "Delete this lead?"} onClose={onClose}
+      footer={<><Button variant="secondary" onClick={onClose} disabled={busy}>Keep {many ? "them" : "it"}</Button>
+        <Button variant="danger" busy={busy} disabled={word.trim().toLowerCase() !== "delete"} onClick={() => void go()}><Trash2 className="h-4 w-4" aria-hidden="true" />Delete {many ? "leads" : "lead"}</Button></>}>
+      <div className="space-y-4 text-[15px] text-ink">
+        <p>Their details, notes and history will be removed for good. This can't be undone.</p>
+        <p className="rounded-lg bg-ground px-4 py-3 text-[14px] text-muted">If you may need {many ? "these" : "this one"} later, download a spreadsheet from the Leads page first.</p>
+        <div>
+          <label htmlFor="del-word" className="mb-1.5 block text-[14px] font-semibold">Type <span className="rounded bg-ground px-1.5 py-0.5 font-mono text-[13px]">delete</span> to confirm</label>
+          <input id="del-word" value={word} onChange={(e) => setWord(e.target.value)} autoComplete="off" autoCapitalize="none" spellCheck={false} className={inputCls} />
+        </div>
+      </div>
+    </Modal>
   );
 }

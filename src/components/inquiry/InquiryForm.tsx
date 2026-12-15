@@ -8,6 +8,7 @@ import { store } from "../../lib/inquiry/storage";
 import { captureAttribution } from "../../lib/inquiry/attribution";
 import { track } from "../../lib/analytics";
 import { useInquiry, type Trigger } from "../../lib/inquiry/InquiryContext";
+import { tidyName } from "../../lib/inquiry/useVisitor";
 import { Turnstile } from "./Turnstile";
 
 interface Props {
@@ -16,13 +17,14 @@ interface Props {
   componentSlug?: string | null;
   submitLabel: string;
   autoFocus?: boolean;
+  emailRequired?: boolean; // the required pop-up asks for an email address as well
   onSuccess: (firstName: string, projectName: string | null) => void;
 }
 
 type Field = "firstName" | "mobile" | "email";
 const NAME_RE = /^[\p{L}][\p{L}\p{M} .'’-]{0,59}$/u;
 
-export function InquiryForm({ trigger, projectSlug, componentSlug, submitLabel, autoFocus, onSuccess }: Props) {
+export function InquiryForm({ trigger, projectSlug, componentSlug, submitLabel, autoFocus, emailRequired, onSuccess }: Props) {
   const c = getContent().prompt;
   const flagships = getFlagships();
   const { pageStart } = useInquiry();
@@ -45,7 +47,10 @@ export function InquiryForm({ trigger, projectSlug, componentSlug, submitLabel, 
   function validate(field: Field, v = values): string | undefined {
     if (field === "firstName") return NAME_RE.test(v.firstName.trim().replace(/\s+/g, " ")) ? undefined : c.errors.firstName;
     if (field === "mobile") return normalizeMobile(v.country, v.mobile) ? undefined : c.errors.mobile;
-    if (field === "email") return !v.email.trim() || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email.trim()) ? undefined : c.errors.email;
+    if (field === "email") {
+      if (!v.email.trim()) return emailRequired ? c.errors.emailRequired : undefined;
+      return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email.trim()) ? undefined : c.errors.email;
+    }
   }
 
   const onBlur = (f: Field) => setErrors((e) => ({ ...e, [f]: validate(f) }));
@@ -86,7 +91,7 @@ export function InquiryForm({ trigger, projectSlug, componentSlug, submitLabel, 
         store.markSubmitted();
         store.setVisitor(values.firstName.trim(), body.projectSlug ?? null);
         track("generate_lead", { trigger, project: body.projectSlug ?? "general", component: body.componentSlug });
-        onSuccess(values.firstName.trim(), projectName);
+        onSuccess(tidyName(values.firstName.trim()), projectName);
         return;
       }
       if (res.status === 429) { setStatus("rate"); track("inquiry_error", { reason: "rate_limit" }); return; }
@@ -96,7 +101,7 @@ export function InquiryForm({ trigger, projectSlug, componentSlug, submitLabel, 
         const mapped: Partial<Record<Field, string>> = {};
         if (errs.firstName) mapped.firstName = c.errors.firstName;
         if (errs.mobile) mapped.mobile = c.errors.mobile;
-        if (errs.email) mapped.email = c.errors.email;
+        if (errs.email) mapped.email = errs.email === "required" ? c.errors.emailRequired : c.errors.email;
         if (Object.keys(mapped).length) { setErrors(mapped); setStatus("idle"); track("inquiry_error", { reason: "validation" }); return; }
       }
       setStatus("error"); track("inquiry_error", { reason: "server" });
@@ -110,7 +115,7 @@ export function InquiryForm({ trigger, projectSlug, componentSlug, submitLabel, 
   const fieldCls = "mt-1.5 block w-full rounded-md border border-[color:var(--line)] bg-white px-3.5 py-3 text-[16px] text-ink outline-none transition focus:border-[color:var(--focus)] focus:ring-2 focus:ring-[color:var(--focus)]/30 disabled:opacity-60";
 
   return (
-    <form onSubmit={submit} noValidate className="space-y-4">
+    <form onSubmit={submit} noValidate className="space-y-3.5">
       {projectSlug === null && (
         <fieldset>
           <legend className="text-sm font-semibold text-ink">{c.general.interestLabel}</legend>
@@ -138,10 +143,10 @@ export function InquiryForm({ trigger, projectSlug, componentSlug, submitLabel, 
 
       <div>
         <label htmlFor={`${uid}-mobile`} className="text-sm font-semibold text-ink">{c.fields.mobile}</label>
-        <div className="mt-1.5 flex flex-col gap-2 sm:flex-row">
+        <div className="mt-1.5 flex flex-col gap-2 min-[380px]:flex-row">
           <label htmlFor={`${uid}-country`} className="sr-only">{c.fields.country}</label>
           <select id={`${uid}-country`} value={values.country} onChange={(e) => set("country", e.target.value)} disabled={sending}
-            className="w-full shrink-0 rounded-md sm:w-[11rem] border border-[color:var(--line)] bg-white px-2 py-3 text-[15px] text-ink outline-none focus:border-[color:var(--focus)] focus:ring-2 focus:ring-[color:var(--focus)]/30">
+            className="w-full shrink-0 rounded-md min-[380px]:w-[10.5rem] border border-[color:var(--line)] bg-white px-2 py-3 text-[15px] text-ink outline-none focus:border-[color:var(--focus)] focus:ring-2 focus:ring-[color:var(--focus)]/30">
             {countries.map((o) => <option key={o.code} value={o.code}>{o.label}</option>)}
           </select>
           <input id={`${uid}-mobile`} type="tel" inputMode="tel" autoComplete="tel-national" value={values.mobile}
@@ -152,8 +157,8 @@ export function InquiryForm({ trigger, projectSlug, componentSlug, submitLabel, 
       </div>
 
       <div>
-        <label htmlFor={`${uid}-email`} className="text-sm font-semibold text-ink">{c.fields.email} <span className="font-normal text-muted">({c.fields.optional})</span></label>
-        <input id={`${uid}-email`} type="email" autoComplete="email" value={values.email} className={fieldCls}
+        <label htmlFor={`${uid}-email`} className="text-sm font-semibold text-ink">{c.fields.email}{!emailRequired && <span className="font-normal text-muted"> ({c.fields.optional})</span>}</label>
+        <input id={`${uid}-email`} type="email" autoComplete="email" required={emailRequired} aria-required={emailRequired || undefined} value={values.email} className={fieldCls}
           onChange={(e) => set("email", e.target.value)} onBlur={() => onBlur("email")} disabled={sending}
           aria-invalid={!!errors.email} aria-describedby={errors.email ? `${uid}-email-err` : undefined} />
         {errors.email && <p id={`${uid}-email-err`} className="mt-1.5 text-sm text-[#9B1C1C]">{errors.email}</p>}

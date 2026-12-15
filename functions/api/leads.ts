@@ -66,6 +66,8 @@ export const onRequest: PagesFunction<Env> = async (ctx) => {
   const emailIn = clean(b.email, 254)?.toLowerCase();
   if (emailIn && !validEmail(emailIn)) errors.email = "invalid";
   const trigger = typeof b.trigger === "string" && TRIGGERS.has(b.trigger) ? b.trigger : null;
+  // The required pop-up (trigger auto_5s, kept for data continuity) cannot be completed without an email address.
+  if (trigger === "auto_5s" && !emailIn) errors.email = "required";
   if (!trigger) errors.trigger = "invalid";
   const noticeVersion = clean(b.noticeVersion, 40);
   if (!noticeVersion) errors.noticeVersion = "missing";

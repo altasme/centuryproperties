@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { LogIn, KeyRound, UserPlus, UserCog, Download, History, PenLine } from "lucide-react";
+import { LogIn, KeyRound, UserPlus, UserCog, UserMinus, Trash2, Download, History, PenLine } from "lucide-react";
 import { api, friendly } from "../api";
 import { Button, Card, EmptyState, PageHeader, Spinner, useToast } from "../ui";
 import { dateTimeFull, ago } from "../format";
@@ -17,6 +17,8 @@ function describe(e: Entry): { icon: React.ReactNode; text: React.ReactNode } {
     case "password_changed": return { icon: ic(<KeyRound className="h-4 w-4" />), text: <>{who} changed their password</> };
     case "password_reset": return { icon: ic(<KeyRound className="h-4 w-4" />), text: <>{who} reset the password for {tgt}</> };
     case "admin_created": return { icon: ic(<UserPlus className="h-4 w-4" />), text: <>{who} added {tgt} as a site admin</> };
+    case "admin_deleted": return { icon: ic(<UserMinus className="h-4 w-4" />), text: <>{who} deleted the account for {tgt}</> };
+    case "lead_deleted": return { icon: ic(<Trash2 className="h-4 w-4" />), text: <>{who} deleted {String(meta.count ?? 1)} lead{meta.count === 1 ? "" : "s"}</> };
     case "admin_updated": {
       const parts: string[] = [];
       if (meta.isActive === false) parts.push("turned the account off");

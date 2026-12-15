@@ -147,7 +147,7 @@ export interface Project {
 export interface PromptCopy {
   details: { heading: string; body: string; button: string };
   visit: { heading: string; body: string; button: string };
-  gate: { heading: string; body: string; note: string; button: string; continue: string };
+  gate: { heading: string; body: string; note: string; button: string; continue: string; perksHeading: string; perks: string[] };
   general: { heading: string; body: string; button: string; interestLabel: string; notSure: string };
   dismiss: string;
   close: string;
@@ -160,7 +160,7 @@ export interface PromptCopy {
   sending: string;
   liveAnnouncement: string;
   fields: { firstName: string; mobile: string; email: string; optional: string; country: string };
-  errors: { firstName: string; mobile: string; email: string };
+  errors: { firstName: string; mobile: string; email: string; emailRequired: string };
 }
 
 export interface Specialist { name: string; role: string; channels: { kind: "call" | "viber" | "whatsapp" | "email" | "messenger" | "facebook"; label: string; value: string }[] }

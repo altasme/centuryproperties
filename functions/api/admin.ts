@@ -85,6 +85,8 @@ export async function onRequest(ctx: { request: Request; env: Env }): Promise<Re
     const lead = /^\/leads\/(\d+)$/.exec(path);
     if (lead && req.method === "GET") { need(admin, "leads.view"); return json(await getLead(env, admin, Number(lead[1]))); }
     if (lead && req.method === "PATCH") { need(admin, "leads.edit"); return json(await patchLead(req, env, admin, Number(lead[1]))); }
+    // Only the main admin can remove leads, whatever permissions anyone else has been given.
+    if (path === "/leads/delete" && req.method === "POST") { if (admin.role !== "owner") throw fail(403, "forbidden"); return json(await deleteLeads(req, env, admin)); }
 
     // ---- Website text, images, contact details and publishing ---------------------------------------------
     const siteResponse = await siteRoutes(path, req, url, env, admin);
@@ -98,6 +100,7 @@ export async function onRequest(ctx: { request: Request; env: Env }): Promise<Re
       if (path === "/users" && req.method === "POST") return json(await createUser(req, env, admin), 201);
       const u = /^\/users\/([\w-]+)$/.exec(path);
       if (u && req.method === "PATCH") return json(await patchUser(req, env, admin, u[1]));
+      if (u && req.method === "DELETE") return json(await deleteUser(env, admin, u[1]));
       const r = /^\/users\/([\w-]+)\/reset-password$/.exec(path);
       if (r && req.method === "POST") return json(await resetPassword(env, admin, r[1]));
     }
@@ -304,6 +307,37 @@ async function patchUser(req: Request, env: Env, admin: Admin, id: string) {
   if (b.isActive === false) await destroyAllSessions(env, id);
   await audit(env, admin.username, "admin_updated", target.username, changes);
   return listUsers(env);
+}
+
+/** Removes a site admin's account. The main admin and the person signed in can never be removed. */
+async function deleteUser(env: Env, admin: Admin, id: string) {
+  const row = await env.DB.prepare("SELECT * FROM admins WHERE id = ?1").bind(id).first<Record<string, unknown>>();
+  if (!row) throw fail(404, "not_found");
+  const target = toAdmin(row);
+  if (target.id === admin.id) throw fail(400, "cannot_delete_self");
+  if (target.role !== "site_admin") throw fail(400, "cannot_delete_owner");
+  await destroyAllSessions(env, id);
+  await env.DB.prepare("DELETE FROM admins WHERE id = ?1 AND role = 'site_admin'").bind(id).run();
+  await audit(env, admin.username, "admin_deleted", target.username, { siteId: target.siteId });
+  return listUsers(env);
+}
+
+/** Main admin only: permanently removes leads (and their status history). The record of it keeps references, never personal details. */
+async function deleteLeads(req: Request, env: Env, admin: Admin) {
+  const b = await body<{ ids?: unknown }>(req);
+  const ids = [...new Set((Array.isArray(b.ids) ? b.ids : []).map(Number).filter((n) => Number.isInteger(n) && n > 0))];
+  if (!ids.length || ids.length > 100) throw fail(400, "bad_request");
+  const marks = ids.map(() => "?").join(",");
+  const { results } = await env.DB.prepare(`SELECT id, ref, site_id FROM leads WHERE id IN (${marks})`).bind(...ids).all<{ id: number; ref: string; site_id: string }>();
+  if (!results.length) throw fail(404, "not_found");
+  const found = results.map((r) => r.id);
+  const m2 = found.map(() => "?").join(",");
+  await env.DB.batch([
+    env.DB.prepare(`DELETE FROM lead_status_history WHERE lead_id IN (${m2})`).bind(...found),
+    env.DB.prepare(`DELETE FROM leads WHERE id IN (${m2})`).bind(...found),
+  ]);
+  await audit(env, admin.username, "lead_deleted", `${found.length} lead${found.length === 1 ? "" : "s"}`, { count: found.length, refs: results.map((r) => r.ref), sites: [...new Set(results.map((r) => r.site_id))] });
+  return { ok: true, deleted: found.length };
 }
 
 async function resetPassword(env: Env, admin: Admin, id: string) {

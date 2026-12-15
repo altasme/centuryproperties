@@ -1,7 +1,8 @@
 // Prompt presentation (spec §8.4). Auto-opened: non-modal card (desktop) or bottom sheet
 // (below 1024px), no focus steal, announced politely. Manual: modal, focus trapped.
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
-import { X } from "lucide-react";
+import { Check, X } from "lucide-react";
+import { ResponsiveImage } from "../ui/ResponsiveImage";
 import { fill, getContent, getProject } from "../../content/getContent";
 import { PROMPT } from "../../config/inquiry";
 import { useInquiry } from "../../lib/inquiry/InquiryContext";
@@ -70,25 +71,44 @@ export function InquiryPrompt() {
             role="dialog"
             aria-modal={modal ? "true" : "false"}
             aria-labelledby={titleId}
-            className={required ? "pointer-events-auto relative max-h-[calc(100svh-2rem)] w-full max-w-[460px] overflow-y-auto overscroll-contain rounded-lg bg-white shadow-[0_24px_70px_rgba(0,0,0,0.35)] motion-safe:animate-[rise_400ms_cubic-bezier(.2,.8,.2,1)]" : `pointer-events-auto absolute inset-x-0 bottom-0 max-h-[70vh] overflow-y-auto overscroll-contain rounded-t-3xl border-t-[3px] border-[color:var(--p-accent,var(--cp-green))] bg-white pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-[0_-12px_40px_rgba(0,0,0,0.18)] motion-safe:animate-[rise_400ms_cubic-bezier(.2,.8,.2,1)] lg:inset-x-auto lg:bottom-6 lg:right-6 lg:max-h-[calc(100vh-3rem)] lg:w-[400px] lg:rounded-2xl lg:shadow-[0_18px_60px_rgba(0,0,0,0.22)]`}
+            className={required ? `pointer-events-auto relative max-h-[calc(100svh-2rem)] w-full ${project ? "max-w-[880px]" : "max-w-[460px]"} overflow-y-auto overscroll-contain rounded-lg bg-white shadow-[0_24px_70px_rgba(0,0,0,0.35)] motion-safe:animate-[rise_400ms_cubic-bezier(.2,.8,.2,1)]` : `pointer-events-auto absolute inset-x-0 bottom-0 max-h-[70vh] overflow-y-auto overscroll-contain rounded-t-3xl border-t-[3px] border-[color:var(--p-accent,var(--cp-green))] bg-white pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-[0_-12px_40px_rgba(0,0,0,0.18)] motion-safe:animate-[rise_400ms_cubic-bezier(.2,.8,.2,1)] lg:inset-x-auto lg:bottom-6 lg:right-6 lg:max-h-[calc(100vh-3rem)] lg:w-[400px] lg:rounded-2xl lg:shadow-[0_18px_60px_rgba(0,0,0,0.22)]`}
           >
             {!required && <div className="mx-auto mt-2.5 h-1.5 w-10 rounded-full bg-black/15 lg:hidden" aria-hidden="true" />}
             {!required && <button onClick={() => closePrompt(success ? "success" : "dismiss")} aria-label={c.close}
               className="absolute right-2 top-2 inline-flex h-11 w-11 items-center justify-center rounded-full text-ink/70 transition hover:bg-black/5 hover:text-ink focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[color:var(--focus)]">
               <X className="h-5 w-5" aria-hidden="true" />
             </button>}
-            <div className="px-6 pb-2 pt-5 lg:pt-6">
+            <div className={required && project ? "md:grid md:grid-cols-[5fr_7fr]" : undefined}>
+            {required && project && (
+              <aside className="relative isolate min-h-[104px] overflow-hidden bg-[color:var(--p-deep)] md:min-h-full">
+                <ResponsiveImage id={project.heroMediaId} sizes="(min-width:768px) 360px, 100vw" className="absolute inset-0 h-full w-full" imgClassName="h-full w-full object-cover" />
+                <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[color:var(--p-deep)] via-[color:var(--p-deep)]/50 to-[color:var(--p-deep)]/10" />
+                <div className="relative flex h-full flex-col justify-end p-5 text-white md:min-h-[520px] md:p-7">
+                  <p className="text-[14px] font-medium text-white/95">{project.locationShort}</p>
+                  <p className="mt-2 hidden font-display text-[24px] leading-snug md:block">{project.tagline}</p>
+                  <div className="mt-5 hidden border-t border-white/30 pt-4 md:block">
+                    <p className="text-[13.5px] font-semibold text-white/90">{c.gate.perksHeading}</p>
+                    <ul className="mt-3 space-y-2.5 text-[15px] leading-snug">
+                      {c.gate.perks.map((perk) => (
+                        <li key={perk} className="flex items-start gap-2.5"><Check className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />{perk}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </aside>
+            )}
+            <div className={required ? "px-5 pb-5 pt-5 md:flex md:flex-col md:px-9 md:py-9" : "px-6 pb-2 pt-5 lg:pt-6"}>
               {success ? (
-                <div className="py-6 pr-6">
+                <div className={required ? "py-4 md:my-auto md:py-0" : "py-6 pr-6"}>
                   <h2 id={titleId} className="font-display text-[26px] leading-tight text-ink">{success}</h2>
                   {required && <button onClick={() => closePrompt("success")} className="mt-5 inline-flex min-h-12 items-center justify-center rounded-md bg-[color:var(--cp-green)] px-6 text-[16px] font-semibold text-white focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[color:var(--p-accent,var(--cp-green))] focus-visible:ring-offset-2">{c.gate.continue}</button>}
                 </div>
               ) : (
                 <>
                   {project && !required && <p className="text-[14.5px] font-semibold text-[color:var(--p-accent,var(--cp-green))]">{project.name}</p>}
-                  <h2 id={titleId} className="mt-1.5 pr-8 font-display text-[26px] leading-[1.15] text-ink">{fill(variant.heading, vars)}</h2>
-                  <p className="mt-3 text-[15.5px] leading-relaxed text-muted">{fill(variant.body, vars)}</p>
-                  <div className="mt-5 min-h-[330px]">
+                  <h2 id={titleId} className={`mt-1.5 font-display leading-[1.15] text-ink ${required ? "text-[25px] md:text-[32px]" : "pr-8 text-[26px]"}`}>{fill(variant.heading, vars)}</h2>
+                  <p className={`text-muted ${required ? "mt-2.5 text-[14.5px] leading-relaxed md:mt-3 md:text-[15.5px]" : "mt-3 text-[15.5px] leading-relaxed"}`}>{fill(variant.body, vars)}</p>
+                  <div className={required ? "mt-4 min-h-[300px] md:mt-5 md:min-h-[330px]" : "mt-5 min-h-[330px]"}>
                     <Suspense fallback={null}>
                     <InquiryForm
                       key={state.openedAt}
@@ -97,6 +117,7 @@ export function InquiryPrompt() {
                       componentSlug={state.componentSlug}
                       submitLabel={fill(variant.button, vars)}
                       autoFocus={modal}
+                      emailRequired={required}
                       onSuccess={(firstName, name) =>
                         setSuccess(name ? fill(c.success, { firstName, projectName: name }) : fill(c.successGeneral, { firstName }))}
                     />
@@ -109,6 +130,7 @@ export function InquiryPrompt() {
                   </button>}
                 </>
               )}
+            </div>
             </div>
           </div>
         </div>
