@@ -148,7 +148,7 @@ export function Leads() {
       {open && <LeadDrawer id={Number(open)} onClose={() => set({ open: null })} onSwitch={(id) => set({ open: String(id) })} onChanged={() => setTick((t) => t + 1)}
         onDelete={(id) => setRemoving({ ids: [id] })} />}
       {removing && <DeleteLeads ids={removing.ids} onClose={() => setRemoving(null)}
-        onDone={(n) => { setRemoving(null); if (removing.ids.includes(Number(open))) set({ open: null }); setPicked([]); setTick((t) => t + 1); toast(n === 1 ? "The lead was deleted." : `${n} leads were deleted.`); }} />}
+        onDone={(n) => { setRemoving(null); if (removing.ids.includes(Number(open))) set({ open: null }); setPicked([]); setTick((t) => t + 1); window.dispatchEvent(new Event("cp-leads-changed")); toast(n === 1 ? "The lead was deleted." : `${n} leads were deleted.`); }} />}
     </>
   );
 }
@@ -167,7 +167,7 @@ function LeadDrawer({ id, onClose, onSwitch, onChanged, onDelete }: { id: number
   const [busy, setBusy] = useState(false);
   useEffect(() => {
     setD(null); setFailed(false);
-    api<LeadDetail>(`/leads/${id}`).then((r) => { setD(r); setNotes(String(r.lead.admin_notes ?? "")); }).catch(() => setFailed(true));
+    api<LeadDetail>(`/leads/${id}`).then((r) => { setD(r); setNotes(String(r.lead.admin_notes ?? "")); window.dispatchEvent(new Event("cp-leads-changed")); onChanged(); }).catch(() => setFailed(true));
   }, [id]);
   if (!me) return null;
   const canEdit = can(me, "leads.edit");
@@ -175,7 +175,7 @@ function LeadDrawer({ id, onClose, onSwitch, onChanged, onDelete }: { id: number
 
   async function save(body: { status?: string; adminNotes?: string }, done: string) {
     setBusy(true);
-    try { const r = await api<LeadDetail>(`/leads/${id}`, { method: "PATCH", body }); setD(r); setNotes(String(r.lead.admin_notes ?? "")); toast(done); onChanged(); }
+    try { const r = await api<LeadDetail>(`/leads/${id}`, { method: "PATCH", body }); setD(r); setNotes(String(r.lead.admin_notes ?? "")); toast(done); window.dispatchEvent(new Event("cp-leads-changed")); onChanged(); }
     catch (e) { toast(friendly(e), "error"); }
     finally { setBusy(false); }
   }

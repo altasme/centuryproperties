@@ -21,7 +21,8 @@ export function Layout() {
     let live = true;
     const load = () => api<{ fresh: number; drafts?: Record<string, number> }>("/summary").then((s) => { if (!live) return; setFresh(s.fresh); setDrafts(Object.values(s.drafts ?? {}).reduce((a, b) => a + b, 0)); }).catch(() => {});
     void load(); const t = window.setInterval(load, 60_000);
-    return () => { live = false; window.clearInterval(t); };
+    window.addEventListener("cp-leads-changed", load);
+    return () => { live = false; window.clearInterval(t); window.removeEventListener("cp-leads-changed", load); };
   }, [me, pathname]);
   if (!me) return null;
   const owner = me.admin.role === "owner";

@@ -179,6 +179,11 @@ async function getLead(env: Env, admin: Admin, id: number) {
   const row = await env.DB.prepare("SELECT * FROM leads WHERE id = ?1").bind(id).first<Record<string, unknown>>();
   const sc = scope(admin);
   if (!row || (sc && !sc.includes(String(row.site_id)))) throw fail(404, "not_found"); // same answer for "not yours" and "missing"
+  if (!row.opened_at) { // first time anyone opens it: it stops counting as waiting
+    const now = new Date().toISOString();
+    await env.DB.prepare("UPDATE leads SET opened_at = ?1 WHERE id = ?2 AND opened_at IS NULL").bind(now, id).run();
+    row.opened_at = now;
+  }
   const { results } = await env.DB.prepare("SELECT from_status, to_status, changed_by, changed_at FROM lead_status_history WHERE lead_id = ?1 ORDER BY id DESC").bind(id).all();
   const dup = row.possible_duplicate_of ? await env.DB.prepare("SELECT id, ref, site_id FROM leads WHERE ref = ?1").bind(row.possible_duplicate_of).first<{ id: number; ref: string; site_id: string }>() : null;
   return { ok: true, lead: row, history: results, duplicate: dup && (!sc || sc.includes(dup.site_id)) ? { id: dup.id, ref: dup.ref } : null };
@@ -241,7 +246,7 @@ async function summary(env: Env, admin: Admin, site: string | null) {
     one(`SELECT COUNT(*) AS n FROM leads ${w}`, ...a),
     one(`SELECT COUNT(*) AS n FROM leads ${w} ${and} submitted_at >= ?`, ...a, todayStart),
     one(`SELECT COUNT(*) AS n FROM leads ${w} ${and} submitted_at >= ?`, ...a, monthStart),
-    one(`SELECT COUNT(*) AS n FROM leads ${w} ${and} status = 'new'`, ...a),
+    one(`SELECT COUNT(*) AS n FROM leads ${w} ${and} status = 'new' AND opened_at IS NULL`, ...a),
   ]);
   const group = async (col: string) => (await env.DB.prepare(`SELECT ${col} AS k, COUNT(*) AS n FROM leads ${w} GROUP BY ${col} ORDER BY n DESC`).bind(...a).all<{ k: string | null; n: number }>()).results;
   const [bySite, byProject, byTrigger] = await Promise.all([group("site_id"), group("project_id"), group("trigger")]);
