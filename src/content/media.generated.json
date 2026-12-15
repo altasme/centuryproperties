@@ -1219,5 +1219,21 @@
       768,
       1200
     ]
+  },
+  {
+    "id": "team-photo-2",
+    "project": "sales-division",
+    "category": "actual_photo",
+    "alt": "Seven members of the Century Properties sales team shown in individual portraits on a green background, under the heading Meet the Century team",
+    "caption": null,
+    "source": "client-supplied sales team photo for Website 2, ToWebP_9 upload, 2026-12-15",
+    "width": 1920,
+    "height": 1080,
+    "widths": [
+      480,
+      768,
+      1200,
+      1920
+    ]
   }
 ]

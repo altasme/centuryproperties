@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
-import { getContent, getFlagships } from "../content/getContent";
+import { getContent, getFlagships, getMedia } from "../content/getContent";
 import { Seo } from "../lib/seo";
 import { ResponsiveImage } from "../components/ui/ResponsiveImage";
 import { Reveal } from "../components/ui/Reveal";
@@ -10,6 +10,7 @@ export default function About() {
   const t = getContent();
   const a = t.about;
   const projects = getFlagships();
+  const teamShape = getMedia(a.teamPhotoMediaId); // each website can use a different team photo, so follow its own shape
   return (
     <>
       <Seo title={`${a.heading} | ${t.seo.siteName}`} description={a.intro[0]} path="/about" />
@@ -67,7 +68,7 @@ export default function About() {
             </Reveal>
           </div>
           <Reveal className="mt-10 lg:mt-14" delay={120}>
-            <ResponsiveImage id={a.teamPhotoMediaId} sizes="(min-width:1280px) 1216px, 100vw" className="aspect-[1200/630] rounded-lg" />
+            <ResponsiveImage id={a.teamPhotoMediaId} sizes="(min-width:1280px) 1216px, 100vw" className="rounded-lg" style={teamShape ? { aspectRatio: `${teamShape.width} / ${teamShape.height}` } : undefined} />
           </Reveal>
         </div>
       </section>

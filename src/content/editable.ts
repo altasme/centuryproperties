@@ -212,7 +212,7 @@ function developmentImages(slug: string, title: string): ImageGroup {
 export const EDITABLE_IMAGES: ImageGroup[] = [
   developmentImages("azure-north", "Azure North"),
   developmentImages("cerulean-residences", "Cerulean Residences"),
-  { key: "about", title: "About", href: "/about", slots: [{ path: "c.about.bannerMediaId", label: "Wide photo under the headline" }, { path: "c.about.teamPhotoMediaId", label: "Sales team photo" }] },
+  { key: "about", title: "About", href: "/about", slots: [{ path: "c.about.bannerMediaId", label: "Wide photo under the headline" }, { path: "c.about.teamPhotoMediaId", label: "Sales team photo", hint: "Shown in full at its own shape with no cropping, so a wide team photo works best. Each website can have its own." }] },
   { key: "contact", title: "Contact", href: "/contact", slots: [{ path: "c.contact.mediaId", label: "Photo beside the contact options" }] },
 ];
 
