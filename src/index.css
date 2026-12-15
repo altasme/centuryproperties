@@ -96,3 +96,33 @@
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+
+/* Two doors intro (home only). Hidden unless the head script sets <html data-intro="play">. */
+.intro { display: none; }
+html[data-intro="play"] .intro,
+html[data-intro="out"] .intro { display: block; position: fixed; inset: 0; z-index: 200; }
+html[data-intro="out"] .intro { opacity: 0; transition: opacity 0.2s ease-out; }
+html[data-intro="play"] .intro { animation: introGone 0.01s linear 2.15s forwards; }
+.intro__door { position: absolute; top: 0; bottom: 0; width: 50.3%; background: #fff; }
+.intro__door--l { left: 0; }
+.intro__door--r { right: 0; }
+.intro__seam { position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: var(--cp-teal); transform-origin: top; }
+.intro__logo { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 12px; background: #fff; padding: 18px 26px; }
+.intro__logo img { width: min(320px, 62vw); height: auto; }
+.intro__logo span { font-size: 13px; letter-spacing: 0.02em; color: var(--muted); }
+html[data-intro="play"] .intro__door--l { animation: introDoorL 0.78s cubic-bezier(.76, 0, .24, 1) 0.95s forwards; }
+html[data-intro="play"] .intro__door--r { animation: introDoorR 0.78s cubic-bezier(.76, 0, .24, 1) 0.95s forwards; }
+html[data-intro="play"] .intro__seam { animation: introSeamIn 0.45s ease-out 0.05s both, introFade 0.15s linear 0.9s forwards; }
+html[data-intro="play"] .intro__logo { animation: introLogoIn 0.5s cubic-bezier(.2, .8, .2, 1) 0.2s both, introFade 0.2s ease-in 0.85s forwards; }
+html[data-intro="play"] .intro-rise { animation: introRise 0.8s cubic-bezier(.2, .8, .2, 1) 1.25s both; }
+html[data-intro="play"] .intro-zoom { animation: introZoom 1.5s cubic-bezier(.2, .8, .2, 1) 0.95s both; }
+@keyframes introDoorL { to { transform: translateX(-101%); } }
+@keyframes introDoorR { to { transform: translateX(101%); } }
+@keyframes introSeamIn { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes introFade { to { opacity: 0; } }
+@keyframes introLogoIn { from { opacity: 0; transform: translate(-50%, calc(-50% + 12px)); } to { opacity: 1; transform: translate(-50%, -50%); } }
+@keyframes introRise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@keyframes introZoom { from { transform: scale(1.08); } to { transform: scale(1); } }
+@keyframes introGone { to { visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) { .intro { display: none !important; } }
