@@ -55,7 +55,24 @@ export default function About() {
         </div>
       </section>
 
-      <section className="section-y" aria-labelledby="steps-h">
+      <section className="section-y" aria-labelledby="team-h">
+        <div className="container-x">
+          <div className="grid gap-8 lg:grid-cols-12 lg:gap-16">
+            <Reveal className="lg:col-span-5">
+              <h2 id="team-h" className="text-[34px] leading-tight lg:text-[52px]">{a.teamHeading}</h2>
+              <p className="mt-4 text-[19px] leading-relaxed text-cp-green lg:text-[21px]">{a.teamLede}</p>
+            </Reveal>
+            <Reveal className="space-y-5 text-[17.5px] leading-[1.75] text-ink/85 lg:col-span-7" delay={90}>
+              {a.teamBody.map((p) => <p key={p.slice(0, 20)}>{p}</p>)}
+            </Reveal>
+          </div>
+          <Reveal className="mt-10 lg:mt-14" delay={120}>
+            <ResponsiveImage id={a.teamPhotoMediaId} sizes="(min-width:1280px) 1216px, 100vw" className="aspect-[1200/630] rounded-lg" />
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="bg-stone section-y" aria-labelledby="steps-h">
         <div className="container-x grid gap-10 lg:grid-cols-12 lg:gap-16">
           <h2 id="steps-h" className="text-[34px] leading-tight lg:col-span-4 lg:text-[46px]">{a.stepsHeading}</h2>
           <ol className="lg:col-span-8">

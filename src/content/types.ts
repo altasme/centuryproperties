@@ -199,7 +199,7 @@ export interface SiteContent {
     video: { play: string; note: string };
   };
   projectsIndex: { heading: string; intro: string };
-  about: { heading: string; lede: string; intro: string[]; bannerMediaId: string; developmentsHeading: string; developmentsIntro: string; stepsHeading: string; steps: { title: string; body: string }[]; sellerHeading: string; sellerBody: string; sellerPending: string };
+  about: { heading: string; lede: string; intro: string[]; bannerMediaId: string; developmentsHeading: string; developmentsIntro: string; stepsHeading: string; steps: { title: string; body: string }[]; teamHeading: string; teamLede: string; teamBody: string[]; teamPhotoMediaId: string; sellerHeading: string; sellerBody: string; sellerPending: string };
   contact: { heading: string; intro: string; formHeading: string; rowsPending: string; mediaId: string; directHeading: string; directBody: string; helpHeading: string; help: { title: string; body: string }[]; visitHeading: string; projectsHeading: string; openMaps: string };
   footer: { operatedBy: string; reference: string; copyright: string; privacy: string; terms: string; legalHeading: string };
   legal: { draftBanner: string; privacy: { heading: string; sections: { heading: string; body: string }[] }; terms: { heading: string; sections: { heading: string; body: string }[] } };

@@ -1204,5 +1204,20 @@
       768,
       1063
     ]
+  },
+  {
+    "id": "team-photo",
+    "project": "sales-division",
+    "category": "actual_photo",
+    "alt": "Five members of the Century Properties sales team in business attire, standing with arms folded against a deep green background",
+    "caption": null,
+    "source": "client-supplied sales team photo, ToWebP_4 upload, 2026-12-15",
+    "width": 1200,
+    "height": 630,
+    "widths": [
+      480,
+      768,
+      1200
+    ]
   }
 ]

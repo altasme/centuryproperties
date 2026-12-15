@@ -582,6 +582,13 @@ export const content: SiteContent = {
     heading: "Tell us what home looks like to you.",
     lede: "We're the Century Properties Sales Division. Once we know, we'll walk you through Azure North and Cerulean Residences, one question at a time.",
     bannerMediaId: "cer-aerial-estate",
+    teamHeading: "Meet our sales team",
+    teamLede: "The people you'll be talking to, from your first question to the day you get your keys.",
+    teamBody: [
+      "We've spent years helping families, first-time homebuyers and overseas investors find the right home, and we'll be beside you at every stage: choosing a development, talking through your financing options, turnover, and the years after.",
+      "We're accredited professionals, and you can count on us for clear advice, accurate market insights and options that fit your goals and your budget. Buying a home should feel rewarding, not stressful, and we're happy to help you every step of the way.",
+    ],
+    teamPhotoMediaId: "team-photo",
     developmentsHeading: "Two places, and we'd love to show you both",
     developmentsIntro: "Maybe you're picturing resort living in Pampanga. Maybe a beach-inspired estate in Cavite feels more like you. Tell us which, and we'll take it from there.",
     intro: [

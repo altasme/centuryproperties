@@ -105,6 +105,9 @@ export const IMAGES = [
   { id: "cer-fp-isla-2f", src: "deck/d-024-065.jpg", mask: "deck/d-024-066.png", source: "deck p24", project: "cerulean-residences", category: "floor_plan",
     alt: "The Isla second floor plan with master bedroom, two bedrooms, two baths, and balcony" },
 
+  // ---------- Sales team (About page) ----------
+  { id: "team-photo", src: "custom/team-photo.webp", source: "client-supplied sales team photo, ToWebP_4 upload, 2026-12-15", quality: 90, project: "sales-division", category: "actual_photo",
+    alt: "Five members of the Century Properties sales team in business attire, standing with arms folded against a deep green background" },
   // ---------- Azure North ----------
   { id: "azn-hero", src: "custom/azn-hero.webp", source: "client-supplied hero render, ToWebP_5 upload, 2026-12-14 (previous hero: azn deck p3)", quality: 88, project: "azure-north", category: "exterior_render",
     alt: "Monaco, Bali, and Barbados towers lit at dusk above the beach lagoon at Azure North" },

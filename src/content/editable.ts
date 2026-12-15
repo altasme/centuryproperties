@@ -120,6 +120,7 @@ export const EDITABLE_PAGES: EditablePage[] = [
       { title: "Top of the page", fields: [c("about.heading", "Headline"), c("about.lede", "Introduction", "text")] },
       { title: "Your developments", fields: [c("about.developmentsHeading", "Heading"), c("about.developmentsIntro", "Introduction", "text")] },
       { title: "About you", fields: seedContent.about.intro.map((_, i) => c(`about.intro.${i}`, `Paragraph ${i + 1}`, "text")) },
+      { title: "Meet the team", fields: [c("about.teamHeading", "Heading"), c("about.teamLede", "Short line under the heading", "text"), ...seedContent.about.teamBody.map((_, i) => c(`about.teamBody.${i}`, `Paragraph ${i + 1}`, "text"))] },
       { title: "How you work with visitors", fields: [c("about.stepsHeading", "Heading"), ...seedContent.about.steps.flatMap((_, i) => [c(`about.steps.${i}.title`, `Step ${i + 1}, title`), c(`about.steps.${i}.body`, `Step ${i + 1}, description`, "text")])] },
       { title: "Who visitors are talking to", ownerOnly: true, fields: [c("about.sellerHeading", "Heading"), c("about.sellerBody", "Message", "text")] },
     ],
@@ -212,7 +213,7 @@ function developmentImages(slug: string, title: string): ImageGroup {
 export const EDITABLE_IMAGES: ImageGroup[] = [
   developmentImages("azure-north", "Azure North"),
   developmentImages("cerulean-residences", "Cerulean Residences"),
-  { key: "about", title: "About", href: "/about", slots: [{ path: "c.about.bannerMediaId", label: "Wide photo under the headline" }] },
+  { key: "about", title: "About", href: "/about", slots: [{ path: "c.about.bannerMediaId", label: "Wide photo under the headline" }, { path: "c.about.teamPhotoMediaId", label: "Sales team photo" }] },
   { key: "contact", title: "Contact", href: "/contact", slots: [{ path: "c.contact.mediaId", label: "Photo beside the contact options" }] },
 ];
 
