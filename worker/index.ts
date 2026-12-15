@@ -4,6 +4,7 @@
 // deploy run with only an account API token. Native Workers static assets would replace serveAsset() later.
 import { onRequest as middleware } from "../functions/_middleware";
 import { onRequest as leads } from "../functions/api/leads";
+import { onRequest as adminApi } from "../functions/api/admin";
 import type { Env } from "../functions/lib/env";
 
 interface WorkerEnv extends Env { SITE_ASSETS: KVNamespace }
@@ -48,6 +49,12 @@ async function serveAsset(request: Request, env: WorkerEnv): Promise<Response> {
     if (v) { key = k; body = v; break; }
   }
   let status = 200;
+  const isAdmin = pathname === "/admin" || pathname.startsWith("/admin/");
+  if (!body && isAdmin) {
+    // The admin screens are one client-side app: any /admin/... address opens it.
+    key = "admin/index.html";
+    body = await env.SITE_ASSETS.get(key, { type: "stream" });
+  }
   if (!body) {
     key = "404.html";
     body = await env.SITE_ASSETS.get(key, { type: "stream" });
@@ -77,7 +84,8 @@ async function serveAsset(request: Request, env: WorkerEnv): Promise<Response> {
     return new Response(request.method === "HEAD" ? null : buf, { status: 200, headers });
   }
   headers.set("content-type", TYPES[ext] ?? "application/octet-stream");
-  const hashed = key!.startsWith("assets/") || key!.startsWith("images/");
+  if (isAdmin) { headers.set("x-robots-tag", "noindex"); headers.set("x-frame-options", "DENY"); headers.set("cache-control", "no-store"); }
+  const hashed = key!.startsWith("assets/") || key!.startsWith("images/") || key!.startsWith("admin-assets/");
   headers.set("cache-control", hashed ? "public, max-age=31536000, immutable" : "public, max-age=0, must-revalidate");
   return new Response(request.method === "HEAD" ? null : body, { status, headers });
 }
@@ -86,7 +94,7 @@ export default {
   async fetch(request: Request, env: WorkerEnv, workerCtx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
     const base = { request, env, waitUntil: workerCtx.waitUntil.bind(workerCtx), passThroughOnException() {}, data: {}, functionPath: url.pathname, params: {} };
-    const next = () => (url.pathname === "/api/leads" ? leads(base as never) : serveAsset(request, env));
+    const next = () => (url.pathname === "/api/leads" ? leads(base as never) : url.pathname.startsWith("/api/admin") ? adminApi(base as never) : serveAsset(request, env));
     return middleware({ ...base, next } as never);
   },
 };

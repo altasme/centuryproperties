@@ -1,0 +1,40 @@
+@import "@fontsource/tenor-sans/latin-400.css";
+@import "@fontsource-variable/hanken-grotesk/index.css";
+@import "tailwindcss";
+@source "./";
+
+:root {
+  --teal: #04473f;
+  --teal-dark: #033630;
+  --leaf: #34ad58;
+  --green: #177a3e;
+  --green-hover: #0f6030;
+  --ground: #f4f7f5;
+  --ink: #10201c;
+  --muted: #5b6b65;
+  --line: #e1e8e4;
+}
+@theme {
+  --color-teal: #04473f;
+  --color-teal-dark: #033630;
+  --color-leaf: #34ad58;
+  --color-brand: #177a3e;
+  --color-brand-hover: #0f6030;
+  --color-ground: #f4f7f5;
+  --color-ink: #10201c;
+  --color-muted: #5b6b65;
+  --color-line: #e1e8e4;
+  --font-display: "Tenor Sans", "Optima", "Segoe UI", sans-serif;
+  --font-sans: "Hanken Grotesk Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body { font-family: var(--font-sans); color: var(--ink); background: var(--ground); font-size: 15px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { font-weight: 600; letter-spacing: -0.01em; }
+  button, input, select, textarea { font: inherit; }
+  :focus-visible { outline: 3px solid color-mix(in srgb, var(--green) 55%, white); outline-offset: 2px; }
+}
+@keyframes adm-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes adm-pop { from { opacity: 0; transform: translateY(8px) scale(.98); } to { opacity: 1; transform: none; } }
+@keyframes adm-slide { from { transform: translateX(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { * { animation-duration: .01ms !important; transition-duration: .01ms !important; } }

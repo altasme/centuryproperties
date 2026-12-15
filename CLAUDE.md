@@ -14,6 +14,8 @@
 
 > **CLIENT OVERRIDE 2026-12-14 (supersedes §0.5, §12.1 and the LTS/AA publish validator for homes):** the client does not want homes withheld for missing License to Sell or Advertisement Approval numbers. Every published home shows in every build, the "preview only" marker and the "registration details pending" line are gone, and a registration line renders only for numbers that are actually on file (`lib/regulatory.ts`). Never invent or guess a number. Do not revert without asking the client. Open risk for the client: DHSUD guidance expects the License to Sell and Advertisement Approval numbers on project advertising (RA 9646, PD 957); ★G3 stays open.
 
+> **CLIENT OVERRIDE 2026-12-15 (supersedes §3 Auth and Media, §9B.1 roles and the Phase 2 note on per-domain content):** the admin runs entirely on Cloudflare. Sign-in is username and password held in D1 (no WorkOS), images will live in Cloudflare R2 (no Cloudinary). Roles are one main admin and any number of site admins, each tied to one website with permissions the main admin sets in Team. Site admins edit text and images only for their own domain and see only that domain's leads. Admin screens use plain language, no technical terms.
+
 ---
 
 ## 0. Prime directives

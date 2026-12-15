@@ -5,11 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite-react-ssg dev",
-    "build": "vite-react-ssg build && node scripts/postbuild.mjs",
+    "build": "vite-react-ssg build && node scripts/postbuild.mjs && vite build -c vite.admin.config.ts",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p functions/tsconfig.json",
     "images": "node scripts/process-images.mjs",
-    "build:preview": "vite-react-ssg build && node scripts/postbuild.mjs",
+    "build:preview": "npm run build",
     "audit": "node --experimental-strip-types scripts/audit-copy.mjs",
     "deploy": "npm run build:preview && node scripts/upload-kv.mjs && wrangler deploy"
   },
