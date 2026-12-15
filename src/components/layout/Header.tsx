@@ -34,7 +34,7 @@ export function Header() {
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-white">
       <div className="container-x flex h-[var(--header-h)] items-center justify-between gap-6">
-        <Link to="/" className="rounded-md focus-visible:outline-offset-4" aria-label={`${getContent().brand.name} ${getContent().brand.division}, ${c.home}`}>
+        <Link to="/" onClick={(e) => { if (pathname === "/") { e.preventDefault(); window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); } }} className="rounded-md focus-visible:outline-offset-4" aria-label={`${getContent().brand.name} ${getContent().brand.division}, ${c.home}`}>
           <Logo />
         </Link>
         {project && pastHero && (
