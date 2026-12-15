@@ -7,7 +7,7 @@ export const PERMISSIONS = [
   { key: "leads.edit", label: "Update lead status and notes", group: "Leads", built: true },
   { key: "leads.export", label: "Download leads as a spreadsheet", group: "Leads", built: true },
   { key: "contacts.edit", label: "Edit this site's contact details", group: "Website", built: false },
-  { key: "content.edit", label: "Edit this site's text", group: "Website", built: false },
+  { key: "content.edit", label: "Edit this site's text", group: "Website", built: true },
   { key: "media.manage", label: "Upload and replace this site's images", group: "Website", built: false },
   { key: "publish", label: "Publish this site", group: "Website", built: false },
 ] as const;

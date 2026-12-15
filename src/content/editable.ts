@@ -1,0 +1,161 @@
+// The words an admin may change, page by page. Shared by the public site (to apply saved changes),
+// the admin screens (to show them) and the server (to check what is saved). Pure data and small helpers.
+import { content as seedContent, projects as seedProjects } from "./seed";
+import { bannedHits } from "./validate";
+
+export type FieldKind = "line" | "text";
+export interface EditableField { path: string; label: string; kind: FieldKind; hint?: string; tokens?: string[] }
+export interface EditableSection { title: string; ownerOnly?: boolean; fields: EditableField[] }
+export interface EditablePage { key: string; title: string; blurb: string; href: string; sections: EditableSection[] }
+
+type Json = Record<string, unknown> | unknown[];
+
+/** Read a value at a dotted path such as "home.band.heading" or "steps.0.title". */
+export function getAt(root: unknown, dotted: string): unknown {
+  let cur: unknown = root;
+  for (const k of dotted.split(".")) {
+    if (cur === null || typeof cur !== "object") return undefined;
+    cur = (cur as Record<string, unknown>)[k];
+  }
+  return cur;
+}
+
+function setAt(root: unknown, dotted: string, value: string): void {
+  const keys = dotted.split(".");
+  let cur = root as Record<string, unknown>;
+  for (let i = 0; i < keys.length - 1; i++) {
+    const next = cur?.[keys[i]];
+    if (next === null || typeof next !== "object") return;
+    cur = next as Record<string, unknown>;
+  }
+  const last = keys[keys.length - 1];
+  if (cur && typeof cur[last] === "string") cur[last] = value;
+}
+
+/** Where a saved path points: "c.home.heading" is site text, "p.azure-north.tagline" is a development. */
+export function defaultFor(path: string): string | undefined {
+  const [kind, ...rest] = path.split(".");
+  let v: unknown;
+  if (kind === "c") v = getAt(seedContent, rest.join("."));
+  else if (kind === "p") { const slug = rest[0]; const p = seedProjects.find((x) => x.slug === slug); v = p ? getAt(p, rest.slice(1).join(".")) : undefined; }
+  return typeof v === "string" ? v : undefined;
+}
+
+/** Apply saved changes onto the built-in content, in place. Only ever replaces text that already exists. */
+export function applyOverrides(map: Record<string, string>): void {
+  for (const [path, value] of Object.entries(map)) {
+    if (typeof value !== "string") continue;
+    const [kind, ...rest] = path.split(".");
+    if (kind === "c") setAt(seedContent as unknown as Json, rest.join("."), value);
+    else if (kind === "p") { const p = seedProjects.find((x) => x.slug === rest[0]); if (p) setAt(p as unknown as Json, rest.slice(1).join("."), value); }
+  }
+}
+
+const c = (path: string, label: string, kind: FieldKind = "line", extra: Partial<EditableField> = {}): EditableField => ({ path: `c.${path}`, label, kind, ...extra });
+
+function developmentPage(slug: string, title: string, blurb: string): EditablePage {
+  const p = seedProjects.find((x) => x.slug === slug)!;
+  const f = (path: string, label: string, kind: FieldKind = "line"): EditableField => ({ path: `p.${slug}.${path}`, label, kind });
+  const top: EditableField[] = [];
+  if (typeof p.headline === "string") top.push(f("headline", "Campaign line"));
+  top.push(f("tagline", "Tagline", "text"), f("shortDescription", "Short description (shown on the home page and in search results)", "text"));
+  return {
+    key: slug, title, blurb, href: `/projects/${slug}`,
+    sections: [
+      { title: "Top of the page", fields: top },
+      { title: "Overview", fields: [f("overviewHeading", "Heading"), ...p.overview.map((_, i) => f(`overview.${i}`, `Paragraph ${i + 1}`, "text"))] },
+      { title: "At a glance", fields: p.keyFacts.flatMap((_, i) => [f(`keyFacts.${i}.value`, `Fact ${i + 1}, headline`), f(`keyFacts.${i}.label`, `Fact ${i + 1}, description`)]) },
+      { title: "The homes", fields: [f("homes.heading", "Heading"), f("homes.intro", "Introduction", "text")] },
+      { title: "Amenities", fields: [f("amenities.heading", "Heading"), f("amenities.intro", "Introduction", "text")] },
+      { title: "Location", fields: [f("location.heading", "Heading"), ...p.location.body.map((_, i) => f(`location.body.${i}`, `Paragraph ${i + 1}`, "text"))] },
+    ],
+  };
+}
+
+export const EDITABLE_PAGES: EditablePage[] = [
+  {
+    key: "home", title: "Home page", blurb: "The first page people see.", href: "/",
+    sections: [
+      { title: "Top of the page", fields: [c("home.eyebrow", "Small line above the headline"), c("home.heading", "Main headline"), c("home.support", "Line under the headline", "text")] },
+      { title: "Welcome", fields: [c("home.intro", "Welcome paragraph", "text"), c("home.introLink", "Link under it")] },
+      { title: "Find your kind of home", fields: [c("home.typeFinderHeading", "Heading"), c("home.typeFinderIntro", "Introduction", "text")] },
+      { title: "Closing banner", fields: [c("home.band.heading", "Heading"), c("home.band.body", "Message", "text"), c("home.band.button", "Button")] },
+    ],
+  },
+  developmentPage("azure-north", "Azure North", "Everything on the Azure North page."),
+  developmentPage("cerulean-residences", "Cerulean Residences", "Everything on the Cerulean Residences page."),
+  {
+    key: "about", title: "About", blurb: "Who you are and how you work with visitors.", href: "/about",
+    sections: [
+      { title: "Top of the page", fields: [c("about.heading", "Headline"), c("about.lede", "Introduction", "text")] },
+      { title: "Your developments", fields: [c("about.developmentsHeading", "Heading"), c("about.developmentsIntro", "Introduction", "text")] },
+      { title: "About you", fields: seedContent.about.intro.map((_, i) => c(`about.intro.${i}`, `Paragraph ${i + 1}`, "text")) },
+      { title: "How you work with visitors", fields: [c("about.stepsHeading", "Heading"), ...seedContent.about.steps.flatMap((_, i) => [c(`about.steps.${i}.title`, `Step ${i + 1}, title`), c(`about.steps.${i}.body`, `Step ${i + 1}, description`, "text")])] },
+      { title: "Who visitors are talking to", ownerOnly: true, fields: [c("about.sellerHeading", "Heading"), c("about.sellerBody", "Message", "text")] },
+    ],
+  },
+  {
+    key: "contact", title: "Contact", blurb: "How visitors reach you.", href: "/contact",
+    sections: [
+      { title: "Top of the page", fields: [c("contact.heading", "Headline"), c("contact.intro", "Introduction", "text")] },
+      { title: "Ways to reach you", fields: [c("contact.directHeading", "Heading"), c("contact.directBody", "Message", "text")] },
+      { title: "What you can do for visitors", fields: [c("contact.helpHeading", "Heading"), ...seedContent.contact.help.flatMap((_, i) => [c(`contact.help.${i}.title`, `Point ${i + 1}, title`), c(`contact.help.${i}.body`, `Point ${i + 1}, description`, "text")])] },
+      { title: "Visit and developments", fields: [c("contact.visitHeading", "Visit heading"), c("contact.projectsHeading", "Heading above the development links")] },
+      { title: "Inquiry form", fields: [c("contact.formHeading", "Form heading")] },
+    ],
+  },
+  {
+    key: "popups", title: "Welcome pop-up", blurb: "The first message visitors see on a development page.", href: "/projects/azure-north",
+    sections: [
+      {
+        title: "Welcome pop-up", ownerOnly: true,
+        fields: [
+          c("prompt.gate.heading", "Heading", "line", { tokens: ["{projectName}"], hint: "Keep {projectName}. It is replaced with the development's name." }),
+          c("prompt.gate.body", "Message", "text", { tokens: ["{projectName}"], hint: "Keep {projectName}. Say plainly why you ask for a name and number." }),
+          c("prompt.gate.note", "Small note under the form"),
+          c("prompt.gate.button", "Button", "line", { tokens: ["{projectName}"] }),
+        ],
+      },
+    ],
+  },
+  {
+    key: "footer", title: "Footer", blurb: "The lines at the bottom of every page.", href: "/",
+    sections: [{ title: "Footer", ownerOnly: true, fields: [c("footer.operatedBy", "Who runs the website", "text"), c("footer.reference", "Reference note", "text")] }],
+  },
+];
+
+const BY_PATH = new Map<string, { field: EditableField; ownerOnly: boolean; page: EditablePage }>();
+for (const page of EDITABLE_PAGES) for (const s of page.sections) for (const field of s.fields) {
+  if (defaultFor(field.path) !== undefined) BY_PATH.set(field.path, { field, ownerOnly: !!s.ownerOnly, page });
+}
+export const editableField = (path: string) => BY_PATH.get(path);
+export const isEditablePath = (path: string) => BY_PATH.has(path);
+export const pageOfPath = (path: string) => BY_PATH.get(path)?.page;
+
+const WHY: Record<string, string> = {
+  guaranteed: "it promises an outcome", roi: "it talks about returns", "return on investment": "it talks about returns",
+  appreciation: "it talks about returns", "rental yield": "it talks about returns", "passive income": "it talks about returns",
+  "best investment": "it makes a claim we can't back up", "lowest price": "it makes a pricing claim", cheapest: "it makes a pricing claim",
+  hurry: "it adds pressure", "limited time": "it adds pressure", "last few units": "it adds pressure", "sold out soon": "it adds pressure",
+  "act now": "it adds pressure", "don't miss": "it adds pressure", "instant approval": "it promises an outcome", "no down payment": "it makes a pricing claim",
+};
+
+/** A plain-language reason this text can't be saved, or null when it is fine. Used by the server and the screen. */
+export function textProblem(path: string, raw: string): string | null {
+  const meta = BY_PATH.get(path);
+  if (!meta) return "That text can't be changed here.";
+  const text = raw.replace(/\s+/g, " ").trim();
+  if (!text) return "This can't be left empty. Use Restore original instead.";
+  const max = meta.field.kind === "line" ? 180 : 1200;
+  if (text.length > max) return `Please keep this under ${max} characters. It is ${text.length} now.`;
+  const hits = bannedHits(text);
+  if (hits.length) {
+    const w = hits[0];
+    const why = WHY[w] ?? "it makes a promise or adds pressure we avoid";
+    return `Please reword this. “${w.startsWith("\\") ? "that phrase" : w}” isn't allowed because ${why}.`;
+  }
+  for (const t of meta.field.tokens ?? []) if (!text.includes(t)) return `Please keep ${t} in this text. It is filled in automatically.`;
+  return null;
+}
+
+export const cleanText = (raw: string): string => raw.replace(/<[^>]*>/g, "").replace(/\s+/g, " ").trim();

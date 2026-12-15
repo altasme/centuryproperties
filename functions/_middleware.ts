@@ -55,6 +55,14 @@ export const onRequest: PagesFunction<Env> = async (ctx) => {
   const runtime = JSON.stringify({ ga4: site?.ga4_stream_id ?? null, pixel: site?.meta_pixel_id ?? null, contact: site?.contact ?? null })
     .replace(/</g, "\\u003c");
 
+  let edits = "{}";
+  if (site) {
+    try {
+      const { results } = await env.DB.prepare("SELECT path, value FROM site_content WHERE site_id = ?").bind(site.id).all<{ path: string; value: string }>();
+      edits = JSON.stringify(Object.fromEntries(results.map((r) => [r.path, r.value]))).replace(/</g, "\\u003c");
+    } catch { /* table not there yet: original wording */ }
+  }
+
   return new HTMLRewriter()
     .on('meta[name="cp-site"]', { element(e) { e.setAttribute("content", siteId); } })
     .on("link[data-cp-canonical]", { element(e) { if (canon) e.setAttribute("href", canon); else e.remove(); } })
@@ -64,6 +72,7 @@ export const onRequest: PagesFunction<Env> = async (ctx) => {
       element(e) {
         if (robots) e.append(`<meta name="robots" content="${robots}">`, { html: true });
         e.append(`<script type="application/json" id="cp-runtime">${runtime}</script>`, { html: true });
+        if (edits !== "{}") e.append(`<script type="application/json" id="cp-content">${edits}</script>`, { html: true });
       },
     })
     .transform(res);

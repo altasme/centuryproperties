@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { LogIn, KeyRound, UserPlus, UserCog, Download, History } from "lucide-react";
+import { LogIn, KeyRound, UserPlus, UserCog, Download, History, PenLine } from "lucide-react";
 import { api, friendly } from "../api";
 import { Button, Card, EmptyState, PageHeader, Spinner, useToast } from "../ui";
 import { dateTimeFull, ago } from "../format";
@@ -24,6 +24,14 @@ function describe(e: Entry): { icon: React.ReactNode; text: React.ReactNode } {
       if (meta.siteId) parts.push("changed their website");
       if (meta.permissions) parts.push("changed what they can do");
       return { icon: ic(<UserCog className="h-4 w-4" />), text: <>{who} {parts.length ? parts.join(" and ") : "updated"} {parts.length ? "for" : "the account of"} {tgt}</> };
+    }
+    case "content_edit": {
+      const pages = Array.isArray(meta.pages) ? (meta.pages as string[]).join(", ") : "";
+      return { icon: ic(<PenLine className="h-4 w-4" />), text: <>{who} edited the text{pages ? <> on <strong className="font-semibold text-ink">{pages}</strong></> : null} for {String(meta.siteName ?? "a website")}</> };
+    }
+    case "content_copy": {
+      const pages = Array.isArray(meta.pages) ? (meta.pages as string[]).join(", ") : "";
+      return { icon: ic(<PenLine className="h-4 w-4" />), text: <>{who} copied <strong className="font-semibold text-ink">{pages}</strong> from {String(meta.from ?? "another website")} to {String(meta.siteName ?? "a website")}</> };
     }
     case "lead_export": return { icon: ic(<Download className="h-4 w-4" />), text: <>{who} downloaded a spreadsheet with {String(meta.rows ?? 0)} lead{meta.rows === 1 ? "" : "s"}</> };
     default: return { icon: ic(<History className="h-4 w-4" />), text: <>{who} made a change</> };

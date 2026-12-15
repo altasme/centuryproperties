@@ -6,6 +6,7 @@ import { projects as seedProjects, content as seedContent } from "./seed";
 import mediaList from "./media.generated.json";
 import type { Media, Project, ProjectComponent, SiteContent } from "./types";
 import { checkComponent, checkProject } from "./validate";
+import { applyOverrides } from "./editable";
 
 export interface PublicComponent extends ProjectComponent { unverified: boolean }
 export interface PublicProject extends Omit<Project, "components"> { components: PublicComponent[] }
@@ -21,10 +22,30 @@ function publish(p: Project): PublicProject | null {
   return { ...p, components };
 }
 
-const published: PublicProject[] = seedProjects
+const buildPublished = (): PublicProject[] => seedProjects
   .map(publish)
   .filter((p): p is PublicProject => !!p)
   .sort((a, b) => a.displayOrder - b.displayOrder);
+let published: PublicProject[] = buildPublished();
+
+// Text this website's admins have changed arrives as <script id="cp-content"> from the edge. The page first hydrates with
+// the original wording (so it matches the pre-built HTML exactly), then activateEdits() swaps in the saved text once.
+let pending: Record<string, string> | null = null;
+if (typeof document !== "undefined") {
+  try { const raw = document.getElementById("cp-content")?.textContent; if (raw) pending = JSON.parse(raw); } catch { pending = null; }
+}
+let version = 0;
+const listeners = new Set<() => void>();
+export const subscribeContent = (cb: () => void): (() => void) => { listeners.add(cb); return () => { listeners.delete(cb); }; };
+export const contentVersion = (): number => version;
+export function activateEdits(): void {
+  if (!pending) return;
+  applyOverrides(pending);
+  pending = null;
+  published = buildPublished();
+  version += 1;
+  listeners.forEach((l) => l());
+}
 
 export function getProjects(): PublicProject[] { return published; }
 export function getFlagships(): PublicProject[] { return published.filter((p) => p.isFlagship).slice(0, 2); }

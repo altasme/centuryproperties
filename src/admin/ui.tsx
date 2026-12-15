@@ -145,7 +145,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   return (
     <ToastCtx.Provider value={push}>
       {children}
-      <div className="pointer-events-none fixed inset-x-0 bottom-4 z-[100] flex flex-col items-center gap-2 px-4" aria-live="polite">
+      <div className="pointer-events-none fixed inset-x-0 bottom-20 z-[100] flex flex-col items-center gap-2 px-4" aria-live="polite">
         {items.map((t) => (
           <div key={t.id} className="pointer-events-auto flex max-w-md animate-[adm-pop_.2s_ease-out] items-center gap-2.5 rounded-xl bg-teal-dark px-4 py-3 text-[14px] font-medium text-white shadow-xl">
             {t.tone === "ok" ? <Check className="h-4 w-4 shrink-0 text-leaf" aria-hidden="true" /> : <AlertCircle className="h-4 w-4 shrink-0 text-amber-300" aria-hidden="true" />}{t.text}

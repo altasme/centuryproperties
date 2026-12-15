@@ -6,6 +6,7 @@ import {
   createSession, currentAdmin, destroySession, destroyAllSessions, sessionCookie, audit, type Admin, type PermissionKey,
 } from "../lib/adminAuth";
 import { loadCatalogue } from "../lib/catalogue";
+import { EDITABLE_PAGES, defaultFor, editableField, pageOfPath, textProblem, cleanText } from "../../src/content/editable";
 
 const LEAD_STATUSES = ["new", "contacted", "follow_up", "qualified", "converted", "not_interested", "archived"] as const;
 const PAGE = 25;
@@ -98,6 +99,11 @@ export async function onRequest(ctx: { request: Request; env: Env }): Promise<Re
     const lead = /^\/leads\/(\d+)$/.exec(path);
     if (lead && req.method === "GET") { need(admin, "leads.view"); return json(await getLead(env, admin, Number(lead[1]))); }
     if (lead && req.method === "PATCH") { need(admin, "leads.edit"); return json(await patchLead(req, env, admin, Number(lead[1]))); }
+
+    // ---- Website text, one website at a time -------------------------------------------------------------
+    if (path === "/content" && req.method === "GET") { need(admin, "content.edit"); return json(await getContent(env, admin, url.searchParams.get("site"))); }
+    if (path === "/content" && req.method === "PUT") { need(admin, "content.edit"); return await saveContent(req, env, admin); }
+    if (path === "/content/copy" && req.method === "POST") { need(admin, "content.edit"); if (admin.role !== "owner") throw fail(403, "forbidden"); return json(await copyContent(req, env, admin)); }
 
     // ---- Team and permissions (main admin only) ----------------------------------------------------------
     if (path.startsWith("/users") || path === "/audit") {
@@ -331,4 +337,76 @@ async function auditList(env: Env, q: URLSearchParams) {
   const page = Math.max(1, parseInt(q.get("page") ?? "1", 10) || 1);
   const { results } = await env.DB.prepare("SELECT id, actor, action, target, meta_json, at FROM audit_log ORDER BY id DESC LIMIT 50 OFFSET ?1").bind((page - 1) * 50).all();
   return { ok: true, page, entries: results };
+}
+
+
+// ---- Website text -------------------------------------------------------------------------------------------
+async function siteFor(env: Env, admin: Admin, wanted: string | null): Promise<{ id: string; name: string; host: string }> {
+  const { results } = await env.DB.prepare("SELECT id, site_name, primary_host FROM websites WHERE is_active = 1 ORDER BY id").all<{ id: string; site_name: string; primary_host: string }>();
+  const sites = results.map((s) => ({ id: s.id, name: s.site_name, host: s.primary_host }));
+  const id = admin.role === "owner" ? wanted ?? sites[0]?.id : admin.siteId;
+  const site = sites.find((s) => s.id === id);
+  if (!site) throw fail(404, "not_found");
+  return site;
+}
+
+async function overridesFor(env: Env, siteId: string): Promise<Record<string, string>> {
+  const { results } = await env.DB.prepare("SELECT path, value FROM site_content WHERE site_id = ?1").bind(siteId).all<{ path: string; value: string }>();
+  return Object.fromEntries(results.filter((r) => editableField(r.path)).map((r) => [r.path, r.value]));
+}
+
+async function getContent(env: Env, admin: Admin, wanted: string | null) {
+  const site = await siteFor(env, admin, wanted);
+  return { ok: true, site, overrides: await overridesFor(env, site.id) };
+}
+
+async function saveContent(req: Request, env: Env, admin: Admin): Promise<Response> {
+  const input = await body<{ site?: string; changes?: Record<string, string | null> }>(req);
+  const site = await siteFor(env, admin, input.site ?? null);
+  const changes = input.changes && typeof input.changes === "object" ? Object.entries(input.changes) : [];
+  if (!changes.length) return json({ ok: true, overrides: await overridesFor(env, site.id), saved: 0 });
+  if (changes.length > 200) throw fail(413, "too_large");
+  const problems: Record<string, string> = {};
+  const stmts: D1PreparedStatement[] = [];
+  const pages = new Set<string>();
+  const now = new Date().toISOString();
+  for (const [path, raw] of changes) {
+    const meta = editableField(path);
+    if (!meta) { problems[path] = "That text can't be changed here."; continue; }
+    if (meta.ownerOnly && admin.role !== "owner") { problems[path] = "Only the main admin can change this."; continue; }
+    if (raw === null) {
+      stmts.push(env.DB.prepare("DELETE FROM site_content WHERE site_id = ?1 AND path = ?2").bind(site.id, path));
+    } else {
+      const value = cleanText(String(raw));
+      const problem = textProblem(path, value);
+      if (problem) { problems[path] = problem; continue; }
+      if (value === defaultFor(path)) stmts.push(env.DB.prepare("DELETE FROM site_content WHERE site_id = ?1 AND path = ?2").bind(site.id, path));
+      else stmts.push(env.DB.prepare("INSERT INTO site_content (site_id, path, value, updated_by, updated_at) VALUES (?1, ?2, ?3, ?4, ?5) ON CONFLICT(site_id, path) DO UPDATE SET value = ?3, updated_by = ?4, updated_at = ?5").bind(site.id, path, value, admin.username, now));
+    }
+    const pg = pageOfPath(path); if (pg) pages.add(pg.title);
+  }
+  if (Object.keys(problems).length) return json({ ok: false, error: "invalid_text", problems }, 400);
+  await env.DB.batch(stmts);
+  await audit(env, admin.username, "content_edit", site.id, { siteName: site.name, pages: [...pages], count: stmts.length });
+  return json({ ok: true, overrides: await overridesFor(env, site.id), saved: stmts.length });
+}
+
+/** Main admin: make one page on a website read exactly like the same page on another website. */
+async function copyContent(req: Request, env: Env, admin: Admin) {
+  const { from, to, page } = await body<{ from?: string; to?: string; page?: string }>(req);
+  const src = await siteFor(env, admin, from ?? null);
+  const dst = await siteFor(env, admin, to ?? null);
+  const pg = EDITABLE_PAGES.find((p) => p.key === page);
+  if (!pg || src.id === dst.id) throw fail(400, "bad_request");
+  const have = await overridesFor(env, src.id);
+  const now = new Date().toISOString();
+  const stmts: D1PreparedStatement[] = [];
+  for (const sec of pg.sections) for (const f of sec.fields) {
+    if (defaultFor(f.path) === undefined) continue;
+    if (f.path in have) stmts.push(env.DB.prepare("INSERT INTO site_content (site_id, path, value, updated_by, updated_at) VALUES (?1, ?2, ?3, ?4, ?5) ON CONFLICT(site_id, path) DO UPDATE SET value = ?3, updated_by = ?4, updated_at = ?5").bind(dst.id, f.path, have[f.path], admin.username, now));
+    else stmts.push(env.DB.prepare("DELETE FROM site_content WHERE site_id = ?1 AND path = ?2").bind(dst.id, f.path));
+  }
+  if (stmts.length) await env.DB.batch(stmts);
+  await audit(env, admin.username, "content_copy", dst.id, { from: src.name, siteName: dst.name, pages: [pg.title] });
+  return { ok: true, overrides: await overridesFor(env, dst.id) };
 }

@@ -4,6 +4,7 @@ import { ToastProvider, Spinner } from "./ui";
 import { Login, FirstPassword } from "./pages/Auth";
 import { Layout } from "./pages/Layout";
 import { Overview } from "./pages/Overview";
+import { Content } from "./pages/Content";
 import { Leads } from "./pages/Leads";
 import { Team } from "./pages/Team";
 import { Activity } from "./pages/Activity";
@@ -19,6 +20,7 @@ function Gate() {
       <Route element={<Layout />}>
         <Route index element={<Overview />} />
         <Route path="leads" element={<Leads />} />
+        <Route path="text" element={<Content />} />
         {owner && <Route path="team" element={<Team />} />}
         {owner && <Route path="activity" element={<Activity />} />}
         <Route path="*" element={<Navigate to="/" replace />} />

@@ -8,7 +8,7 @@ export interface Site { id: string; name: string; host: string }
 export interface PermissionInfo { key: string; label: string; group: string; built: boolean }
 export interface MeResponse { admin: Admin; sites: Site[]; permissions: PermissionInfo[]; defaultPermissions: string[]; statuses: string[] }
 
-export class ApiError extends Error { constructor(public status: number, public code: string) { super(code); } }
+export class ApiError extends Error { constructor(public status: number, public code: string, public data: Record<string, unknown> = {}) { super(code); } }
 
 export async function api<T = unknown>(path: string, init: { method?: string; body?: unknown } = {}): Promise<T> {
   const res = await fetch(`/api/admin${path}`, {
@@ -19,7 +19,7 @@ export async function api<T = unknown>(path: string, init: { method?: string; bo
   });
   let data: { error?: string } & Record<string, unknown> = {};
   try { data = await res.json(); } catch { /* not JSON */ }
-  if (!res.ok) throw new ApiError(res.status, data.error ?? "server");
+  if (!res.ok) throw new ApiError(res.status, data.error ?? "server", data);
   return data as T;
 }
 
@@ -40,6 +40,8 @@ const MESSAGES: Record<string, string> = {
   forbidden: "You don't have access to that.",
   not_found: "We couldn't find that.",
   unauthenticated: "Please sign in to continue.",
+  invalid_text: "Some of the text needs a change before it can be saved. Look for the notes in red.",
+  too_large: "That is too much to save at once. Please save a few pages at a time.",
 };
 export const friendly = (e: unknown): string =>
   e instanceof ApiError ? (MESSAGES[e.code] ?? "Something went wrong. Please try again.") : "We couldn't reach the server. Please check your connection and try again.";

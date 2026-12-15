@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { NavLink, Outlet, useLocation } from "react-router-dom";
-import { LayoutDashboard, Users, UserCog, History, Menu, X, LogOut, KeyRound, ChevronUp } from "lucide-react";
+import { LayoutDashboard, Users, PenLine, UserCog, History, Menu, X, LogOut, KeyRound, ChevronUp } from "lucide-react";
 import { api } from "../api";
 import { useAuth, can } from "../auth";
 import { Avatar, Modal, useToast } from "../ui";
@@ -36,6 +36,9 @@ export function Layout() {
           <Users className="h-[18px] w-[18px]" aria-hidden="true" />Leads
           {fresh > 0 && <span className="ml-auto rounded-full bg-leaf px-2 py-0.5 text-[12px] font-bold text-teal-dark">{fresh}</span>}
         </NavLink>
+      )}
+      {can(me, "content.edit") && (
+        <NavLink to="/text" className={link}><PenLine className="h-[18px] w-[18px]" aria-hidden="true" />Website text</NavLink>
       )}
       {owner && <>
         <p className="px-3 pb-1 pt-5 text-[12px] font-semibold text-white/45">Manage</p>

@@ -8,6 +8,8 @@ import { Footer } from "./Footer";
 import { SkipLinks } from "./SkipLinks";
 import { StickyCta } from "./StickyCta";
 import { ChatWidget } from "../inquiry/ChatWidget";
+import { activateEdits } from "../../content/getContent";
+import { useContentVersion } from "../../lib/useContentVersion";
 
 function ScrollManager() {
   const { pathname, hash } = useLocation();
@@ -24,15 +26,17 @@ function ScrollManager() {
 }
 
 export function Layout() {
+  const edits = useContentVersion();
+  useEffect(() => { activateEdits(); }, []);
   return (
     <InquiryProvider>
       <ScrollManager />
       <SkipLinks />
       <Header />
-      <main id="main" tabIndex={-1} className="pt-[var(--header-h)] outline-none">
+      <main key={`m${edits}`} id="main" tabIndex={-1} className="pt-[var(--header-h)] outline-none">
         <Outlet />
       </main>
-      <Footer />
+      <Footer key={`f${edits}`} />
       <StickyCta />
       <ChatWidget />
       <InquiryPrompt />
