@@ -510,9 +510,9 @@ export const content: SiteContent = {
         name: "Century Properties Sales Specialist",
         role: "Sales Division",
         channels: [
-          { kind: "viber", label: "Viber", value: "+63 951 160 9618" },
-          { kind: "whatsapp", label: "WhatsApp", value: "+63 951 160 9618" },
-          { kind: "call", label: "Call", value: "+63 977 483 0205" },
+          { kind: "viber", label: "Viber", value: "+63 977 483 0205" },
+          { kind: "whatsapp", label: "WhatsApp", value: "+63 977 483 0205" },
+          { kind: "call", label: "Call", value: "+63 951 160 9618" },
           { kind: "messenger", label: "Messenger", value: "1ADqsM5oDH" },
           { kind: "email", label: "Email", value: "airabuenaobra.century@gmail.com" },
           { kind: "facebook", label: "Facebook page", value: "https://www.facebook.com/share/1ADqsM5oDH/" },
