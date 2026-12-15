@@ -3,6 +3,8 @@ import type { Env, SiteRecord } from "./env";
 let cache: { at: number; sites: SiteRecord[] } | null = null;
 const TTL_MS = 60_000;
 
+export function clearSitesCache(): void { cache = null; }
+
 /** Loads site records from D1 (cached per isolate for one minute). Bindings are used only inside handlers. */
 export async function loadSites(env: Env): Promise<SiteRecord[]> {
   if (cache && Date.now() - cache.at < TTL_MS) return cache.sites;

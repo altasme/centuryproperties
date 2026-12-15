@@ -159,3 +159,35 @@ export function textProblem(path: string, raw: string): string | null {
 }
 
 export const cleanText = (raw: string): string => raw.replace(/<[^>]*>/g, "").replace(/\s+/g, " ").trim();
+
+// ---- Photos --------------------------------------------------------------------------------------------------------
+export interface ImageSlot { path: string; label: string; hint?: string }
+export interface ImageGroup { key: string; title: string; href: string; slots: ImageSlot[] }
+
+function developmentImages(slug: string, title: string): ImageGroup {
+  const p = seedProjects.find((x) => x.slug === slug)!;
+  const slot = (path: string, label: string, hint?: string): ImageSlot => ({ path: `p.${slug}.${path}`, label, hint });
+  return {
+    key: slug, title, href: `/projects/${slug}`,
+    slots: [
+      slot("heroMediaId", "Main photo at the top of the page", "Wide photo, best at 1920 pixels across. The headline sits on the lower left."),
+      slot("featureMediaId", "Photo on the home page", "Shown large beside the development's introduction on the home page."),
+      slot("thumbMediaId", "Small photo in menus and links", "Used in the phone menu and in the box that links to this development."),
+      ...p.components.map((c, i) => slot(`components.${i}.coverMediaId`, `${c.name}: photo`, "Shown on the card for this home.")),
+      slot("location.mapMediaId", "Location map"),
+    ],
+  };
+}
+
+export const EDITABLE_IMAGES: ImageGroup[] = [
+  developmentImages("azure-north", "Azure North"),
+  developmentImages("cerulean-residences", "Cerulean Residences"),
+  { key: "about", title: "About", href: "/about", slots: [{ path: "c.about.bannerMediaId", label: "Wide photo under the headline" }] },
+  { key: "contact", title: "Contact", href: "/contact", slots: [{ path: "c.contact.mediaId", label: "Photo beside the contact options" }] },
+];
+
+const IMAGE_PATHS = new Set<string>();
+for (const g of EDITABLE_IMAGES) for (const s of g.slots) if (defaultFor(s.path) !== undefined) IMAGE_PATHS.add(s.path);
+export const isImagePath = (path: string) => IMAGE_PATHS.has(path);
+export const imageGroupOfPath = (path: string) => EDITABLE_IMAGES.find((g) => g.slots.some((s) => s.path === path));
+export const imageSlot = (path: string) => { for (const g of EDITABLE_IMAGES) for (const s of g.slots) if (s.path === path) return s; return undefined; };

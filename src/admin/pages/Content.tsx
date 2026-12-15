@@ -1,11 +1,13 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { ExternalLink, RotateCcw, Copy, Check, FileText } from "lucide-react";
+import { Link } from "react-router-dom";
+import { ExternalLink, RotateCcw, Copy, Check, FileText, Rocket } from "lucide-react";
 import { api, ApiError, friendly, type Site } from "../api";
 import { useAuth } from "../auth";
 import { Button, Card, Modal, PageHeader, Pill, Spinner, inputCls, useToast } from "../ui";
+import { SiteSwitch } from "../SiteSwitch";
 import { EDITABLE_PAGES, defaultFor, editableField, textProblem, type EditablePage } from "../../content/editable";
 
-interface Loaded { site: Site; overrides: Record<string, string> }
+interface Loaded { site: Site; live: Record<string, string>; draft: Record<string, string | null> }
 
 export function Content() {
   const { me } = useAuth();
@@ -27,27 +29,34 @@ export function Content() {
 
   const load = useCallback((id: string) => {
     setData(null);
-    api<{ site: Site; overrides: Record<string, string> }>(`/content?site=${encodeURIComponent(id)}`)
-      .then((r) => setData({ site: r.site, overrides: r.overrides }))
+    api<Loaded>(`/content?site=${encodeURIComponent(id)}`)
+      .then((r) => setData({ site: r.site, live: r.live, draft: r.draft }))
       .catch((e) => toast(friendly(e), "error"));
   }, [toast]);
   useEffect(() => { if (siteId) load(siteId); }, [siteId, load]);
 
-  const current = (path: string): string => (path in draft ? (draft[path] ?? defaultFor(path) ?? "") : data?.overrides[path] ?? defaultFor(path) ?? "");
+  const savedDraft = (path: string) => (data && path in data.draft ? data.draft[path] : undefined);
   const original = (path: string) => defaultFor(path) ?? "";
-  const changedFromSaved = (path: string) => path in draft;
-  const isCustom = (path: string) => (path in draft ? draft[path] !== null && draft[path] !== original(path) : path in (data?.overrides ?? {}));
+  const savedValue = (path: string): string => {
+    const d = savedDraft(path);
+    if (d === null) return original(path);
+    if (typeof d === "string") return d;
+    return data?.live[path] ?? original(path);
+  };
+  const current = (path: string): string => (path in draft ? (draft[path] ?? original(path)) : savedValue(path));
+  const unsaved = (path: string) => path in draft;
+  const waiting = (path: string) => savedDraft(path) !== undefined;
+  const isCustom = (path: string) => (path in draft ? draft[path] !== null && draft[path] !== original(path) : savedValue(path) !== original(path));
 
   const edit = (path: string, value: string) => {
-    const saved = data?.overrides[path] ?? original(path);
-    setDraft((d) => { const n = { ...d }; if (value === saved) delete n[path]; else n[path] = value; return n; });
+    setDraft((d) => { const n = { ...d }; if (value === savedValue(path)) delete n[path]; else n[path] = value; return n; });
     setProblems((p) => { if (!(path in p)) return p; const n = { ...p }; delete n[path]; return n; });
   };
   const restore = (path: string) => {
     setProblems((p) => { const n = { ...p }; delete n[path]; return n; });
     setDraft((d) => {
       const n = { ...d };
-      if (path in (data?.overrides ?? {})) n[path] = null; else delete n[path];
+      if (savedValue(path) === original(path) && !waiting(path)) delete n[path]; else n[path] = null;
       return n;
     });
   };
@@ -64,10 +73,10 @@ export function Content() {
     if (Object.keys(local).length) { setProblems(local); toast("Some of the text needs a change before it can be saved.", "error"); return; }
     setSaving(true);
     try {
-      const r = await api<{ overrides: Record<string, string>; saved: number }>("/content", { method: "PUT", body: { site: siteId, changes: draft } });
-      setData((d) => (d ? { ...d, overrides: r.overrides } : d));
+      const r = await api<Loaded>("/content", { method: "PUT", body: { site: siteId, changes: draft } });
+      setData({ site: r.site, live: r.live, draft: r.draft });
       setDraft({}); setProblems({});
-      toast(`Saved. It's on ${data?.site.host ?? "your website"} now.`, "ok");
+      toast("Saved. When you're ready, publish it from the Publish page.", "ok");
     } catch (e) {
       if (e instanceof ApiError && e.code === "invalid_text") setProblems((e.data.problems as Record<string, string>) ?? {});
       toast(friendly(e), "error");
@@ -79,12 +88,13 @@ export function Content() {
     try {
       await api("/content/copy", { method: "POST", body: { from: siteId, to: toId, page: page.key } });
       const to = sites.find((s) => s.id === toId);
-      toast(`${page.title} on ${to?.host ?? "the other website"} now matches this one.`, "ok");
+      toast(`Copied. It's waiting to be published on ${to?.host ?? "the other website"}.`, "ok");
       setCopyOpen(false);
     } catch (e) { toast(friendly(e), "error"); } finally { setCopying(false); }
   };
 
   const pageDirty = (p: EditablePage) => p.sections.some((s) => s.fields.some((f) => f.path in draft));
+  const waitingCount = data ? Object.keys(data.draft).length : 0;
   const others = sites.filter((s) => s.id !== siteId);
   const host = data?.site.host;
 
@@ -92,26 +102,20 @@ export function Content() {
     <div className="pb-28">
       <PageHeader
         title="Website text"
-        subtitle="Change the words on your website, one page at a time. Saved changes go live right away."
+        subtitle="Change the words on your website, one page at a time. Save as you go, then publish when you are happy."
         actions={host ? (
-          <a href={`https://${host}${page.href}`} target="_blank" rel="noreferrer" className="inline-flex h-10 items-center gap-2 rounded-lg border border-line bg-white px-3.5 text-[14px] font-semibold text-ink shadow-sm hover:bg-ground">
-            View this page <ExternalLink className="h-4 w-4" aria-hidden="true" />
+          <a href={`https://${host}${page.href}?cp-preview=1`} target="_blank" rel="noreferrer" className="inline-flex h-10 items-center gap-2 rounded-lg border border-line bg-white px-3.5 text-[14px] font-semibold text-ink shadow-sm hover:bg-ground">
+            Preview this page <ExternalLink className="h-4 w-4" aria-hidden="true" />
           </a>
         ) : undefined}
       />
 
-      {owner && sites.length > 1 && (
-        <div className="mb-5 flex flex-wrap items-center gap-3">
-          <span className="text-[14px] font-semibold text-muted">Editing</span>
-          <div role="tablist" aria-label="Website" className="inline-flex rounded-xl border border-line bg-white p-1 shadow-sm">
-            {sites.map((s) => (
-              <button key={s.id} role="tab" aria-selected={s.id === siteId} onClick={() => changeSite(s.id)}
-                className={`rounded-lg px-4 py-2 text-[14px] font-semibold transition ${s.id === siteId ? "bg-teal text-white" : "text-ink hover:bg-ground"}`}>
-                {s.host}
-              </button>
-            ))}
-          </div>
-        </div>
+      {owner && <SiteSwitch sites={sites} value={siteId} onChange={changeSite} />}
+      {waitingCount > 0 && (
+        <Link to="/publish" className="mb-5 flex items-center justify-between gap-4 rounded-xl border border-leaf/40 bg-leaf/10 px-5 py-3.5 text-teal-dark transition hover:bg-leaf/20">
+          <span className="text-[14.5px] font-medium">{waitingCount === 1 ? "1 change is saved but not published yet." : `${waitingCount} changes are saved but not published yet.`}</span>
+          <span className="inline-flex shrink-0 items-center gap-1.5 text-[14px] font-semibold"><Rocket className="h-4 w-4" aria-hidden="true" /> Review and publish</span>
+        </Link>
       )}
       {!owner && host && <p className="mb-5 text-[14px] text-muted">You're editing <strong className="font-semibold text-ink">{host}</strong>.</p>}
 
@@ -168,8 +172,8 @@ export function Content() {
                             <div className="mb-1.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
                               <label htmlFor={id} className="text-[14px] font-semibold text-ink">{f.label}</label>
                               <span className="flex items-center gap-3 whitespace-nowrap">
-                                {changedFromSaved(f.path) ? <Pill className="bg-leaf/20 text-teal-dark">Not saved yet</Pill> : custom ? <Pill>Edited</Pill> : null}
-                                {(custom || changedFromSaved(f.path)) && (
+                                {unsaved(f.path) ? <Pill className="bg-leaf/20 text-teal-dark">Not saved yet</Pill> : waiting(f.path) ? <Pill className="bg-amber-100 text-amber-800">Not published yet</Pill> : custom ? <Pill>Edited</Pill> : null}
+                                {(custom || unsaved(f.path) || waiting(f.path)) && (
                                   <button type="button" onClick={() => restore(f.path)} className="inline-flex items-center gap-1 text-[13px] font-semibold text-brand hover:underline">
                                     <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" /> Restore original
                                   </button>
@@ -211,7 +215,7 @@ export function Content() {
         <Modal title={`Copy ${page.title}`} onClose={() => setCopyOpen(false)} width="max-w-md"
           footer={<Button variant="secondary" onClick={() => setCopyOpen(false)}>Cancel</Button>}>
           <p className="text-[14.5px] text-ink">
-            Make <strong className="font-semibold">{page.title}</strong> on another website read exactly like it does on <strong className="font-semibold">{host}</strong>. Anything already edited there will be replaced.
+            Make <strong className="font-semibold">{page.title}</strong> on another website read like the published version on <strong className="font-semibold">{host}</strong>. It will be waiting to be published there, and anything already edited on that page will be replaced.
           </p>
           <div className="mt-4 space-y-2">
             {others.map((s) => (

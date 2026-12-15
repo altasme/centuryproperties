@@ -40,6 +40,13 @@ const MESSAGES: Record<string, string> = {
   forbidden: "You don't have access to that.",
   not_found: "We couldn't find that.",
   unauthenticated: "Please sign in to continue.",
+  invalid_contacts: "Some of the contact details need a change before they can be saved. Look for the notes in red.",
+  alt_required: "Please describe the photo in a few words. It helps people who can't see it.",
+  bad_image: "We couldn't use that photo. Please try a JPG, PNG or WebP file.",
+  image_too_big: "That photo is too large. Please try a smaller one.",
+  nothing_to_publish: "There's nothing waiting to be published.",
+  unpublished_changes: "Please publish or discard your waiting changes first.",
+  bad_request: "That didn't work. Please try again.",
   invalid_text: "Some of the text needs a change before it can be saved. Look for the notes in red.",
   too_large: "That is too much to save at once. Please save a few pages at a time.",
 };

@@ -6,10 +6,10 @@ export const PERMISSIONS = [
   { key: "leads.view", label: "See leads", group: "Leads", built: true },
   { key: "leads.edit", label: "Update lead status and notes", group: "Leads", built: true },
   { key: "leads.export", label: "Download leads as a spreadsheet", group: "Leads", built: true },
-  { key: "contacts.edit", label: "Edit this site's contact details", group: "Website", built: false },
+  { key: "contacts.edit", label: "Edit this site's contact details", group: "Website", built: true },
   { key: "content.edit", label: "Edit this site's text", group: "Website", built: true },
-  { key: "media.manage", label: "Upload and replace this site's images", group: "Website", built: false },
-  { key: "publish", label: "Publish this site", group: "Website", built: false },
+  { key: "media.manage", label: "Upload and replace this site's images", group: "Website", built: true },
+  { key: "publish", label: "Publish this site", group: "Website", built: true },
 ] as const;
 export type PermissionKey = (typeof PERMISSIONS)[number]["key"];
 export const PERMISSION_KEYS = new Set<string>(PERMISSIONS.map((p) => p.key));

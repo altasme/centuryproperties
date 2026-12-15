@@ -30,17 +30,21 @@ let published: PublicProject[] = buildPublished();
 
 // Text this website's admins have changed arrives as <script id="cp-content"> from the edge. The page first hydrates with
 // the original wording (so it matches the pre-built HTML exactly), then activateEdits() swaps in the saved text once.
-let pending: Record<string, string> | null = null;
+let pending: { e: Record<string, string>; m: Record<string, { alt: string; width: number; height: number; widths: number[] }>; p: number } | null = null;
 if (typeof document !== "undefined") {
   try { const raw = document.getElementById("cp-content")?.textContent; if (raw) pending = JSON.parse(raw); } catch { pending = null; }
 }
 let version = 0;
+let previewing = false;
+export const isPreview = (): boolean => previewing;
 const listeners = new Set<() => void>();
 export const subscribeContent = (cb: () => void): (() => void) => { listeners.add(cb); return () => { listeners.delete(cb); }; };
 export const contentVersion = (): number => version;
 export function activateEdits(): void {
   if (!pending) return;
-  applyOverrides(pending);
+  for (const [id, m] of Object.entries(pending.m ?? {})) media.set(id, { id, project: "", category: "overview", alt: m.alt, caption: null, source: "upload", width: m.width, height: m.height, widths: m.widths });
+  applyOverrides(pending.e ?? {});
+  previewing = !!pending.p;
   pending = null;
   published = buildPublished();
   version += 1;

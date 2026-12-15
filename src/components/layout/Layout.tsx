@@ -8,7 +8,7 @@ import { Footer } from "./Footer";
 import { SkipLinks } from "./SkipLinks";
 import { StickyCta } from "./StickyCta";
 import { ChatWidget } from "../inquiry/ChatWidget";
-import { activateEdits } from "../../content/getContent";
+import { activateEdits, getContent, isPreview } from "../../content/getContent";
 import { useContentVersion } from "../../lib/useContentVersion";
 
 function ScrollManager() {
@@ -38,6 +38,7 @@ export function Layout() {
       </main>
       <Footer key={`f${edits}`} />
       <StickyCta />
+      {isPreview() && <div className="fixed bottom-4 left-4 z-[90] rounded-full bg-teal px-4 py-2 text-[13px] font-semibold text-white shadow-lg">{getContent().preview.label}</div>}
       <ChatWidget />
       <InquiryPrompt />
       <QuoteDialog />

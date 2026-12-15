@@ -29,6 +29,13 @@ function describe(e: Entry): { icon: React.ReactNode; text: React.ReactNode } {
       const pages = Array.isArray(meta.pages) ? (meta.pages as string[]).join(", ") : "";
       return { icon: ic(<PenLine className="h-4 w-4" />), text: <>{who} edited the text{pages ? <> on <strong className="font-semibold text-ink">{pages}</strong></> : null} for {String(meta.siteName ?? "a website")}</> };
     }
+    case "content_publish": {
+      const pages = Array.isArray(meta.pages) ? (meta.pages as string[]).join(", ") : "";
+      return { icon: ic(<PenLine className="h-4 w-4" />), text: <>{who} published {String(meta.count ?? "")} change{meta.count === 1 ? "" : "s"}{pages ? <> on <strong className="font-semibold text-ink">{pages}</strong></> : null} for {String(meta.siteName ?? "a website")}</> };
+    }
+    case "content_restore": return { icon: ic(<History className="h-4 w-4" />), text: <>{who} went back to {String(meta.label ?? "an earlier version")} for {String(meta.siteName ?? "a website")}</> };
+    case "media_upload": return { icon: ic(<PenLine className="h-4 w-4" />), text: <>{who} uploaded a photo for {String(meta.siteName ?? "a website")}</> };
+    case "contacts_edit": return { icon: ic(<PenLine className="h-4 w-4" />), text: <>{who} updated the contact details for {String(meta.siteName ?? "a website")}</> };
     case "content_copy": {
       const pages = Array.isArray(meta.pages) ? (meta.pages as string[]).join(", ") : "";
       return { icon: ic(<PenLine className="h-4 w-4" />), text: <>{who} copied <strong className="font-semibold text-ink">{pages}</strong> from {String(meta.from ?? "another website")} to {String(meta.siteName ?? "a website")}</> };

@@ -1,5 +1,7 @@
 export interface Env {
   DB: D1Database;
+  /** Photos uploaded from the admin (R2). */
+  MEDIA: R2Bucket;
   TURNSTILE_SECRET?: string;
   /** "1" only on preview deployments, lets the form work before Turnstile is configured. */
   ALLOW_UNVERIFIED_PREVIEW?: string;

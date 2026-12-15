@@ -9,6 +9,7 @@ import { STATUS_LABEL, STATUS_TONE, HOW_LABEL, projectName, greeting, ago, siteL
 interface Summary {
   total: number; today: number; month: number; fresh: number;
   bySite: { k: string; n: number }[]; byProject: { k: string | null; n: number }[]; byTrigger: { k: string; n: number }[];
+  drafts?: Record<string, number>;
   recent: { id: number; ref: string; first_name: string; project_id: string | null; site_id: string; status: string; submitted_at: string }[];
 }
 
@@ -72,6 +73,12 @@ export function Overview() {
             <Link to="/leads?status=new" className="flex items-center justify-between gap-4 rounded-xl bg-teal px-5 py-4 text-white transition hover:bg-teal-dark">
               <span className="text-[15px] font-medium">{data.fresh === 1 ? "1 new inquiry is waiting for you." : `${data.fresh} new inquiries are waiting for you.`}</span>
               <span className="inline-flex shrink-0 items-center gap-1.5 text-[14px] font-semibold">Review them <ArrowRight className="h-4 w-4" aria-hidden="true" /></span>
+            </Link>
+          )}
+          {Object.values(data.drafts ?? {}).reduce((a, b) => a + b, 0) > 0 && (
+            <Link to="/publish" className="flex items-center justify-between gap-4 rounded-xl border border-leaf/40 bg-leaf/10 px-5 py-4 text-teal-dark transition hover:bg-leaf/20">
+              <span className="text-[15px] font-medium">{(() => { const n = Object.values(data.drafts ?? {}).reduce((a, b) => a + b, 0); return n === 1 ? "1 change is saved but not published yet." : `${n} changes are saved but not published yet.`; })()}</span>
+              <span className="inline-flex shrink-0 items-center gap-1.5 text-[14px] font-semibold">Review and publish <ArrowRight className="h-4 w-4" aria-hidden="true" /></span>
             </Link>
           )}
           <div className="grid gap-6 lg:grid-cols-5">

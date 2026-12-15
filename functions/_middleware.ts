@@ -2,6 +2,7 @@
 // then injected into prerendered HTML. The browser never chooses its site.
 import type { Env, SiteRecord } from "./lib/env";
 import { loadSites, resolveSite } from "./lib/sites";
+import { can, currentAdmin } from "./lib/adminAuth";
 
 const PUBLIC_PATHS = ["/", "/projects", "/projects/azure-north", "/projects/cerulean-residences", "/about", "/contact", "/privacy", "/terms"];
 
@@ -55,15 +56,34 @@ export const onRequest: PagesFunction<Env> = async (ctx) => {
   const runtime = JSON.stringify({ ga4: site?.ga4_stream_id ?? null, pixel: site?.meta_pixel_id ?? null, contact: site?.contact ?? null })
     .replace(/</g, "\\u003c");
 
-  let edits = "{}";
+  let edits = "";
+  let previewing = false;
   if (site) {
     try {
-      const { results } = await env.DB.prepare("SELECT path, value FROM site_content WHERE site_id = ?").bind(site.id).all<{ path: string; value: string }>();
-      edits = JSON.stringify(Object.fromEntries(results.map((r) => [r.path, r.value]))).replace(/</g, "\\u003c");
-    } catch { /* table not there yet: original wording */ }
+      const live = await env.DB.prepare("SELECT path, value FROM site_content WHERE site_id = ?").bind(site.id).all<{ path: string; value: string }>();
+      const merged: Record<string, string> = Object.fromEntries(live.results.map((r) => [r.path, r.value]));
+      if (url.searchParams.get("cp-preview") === "1") {
+        // Signed-in admins can look at their unpublished changes on the real page.
+        const session = await currentAdmin(env, request);
+        const a = session?.admin;
+        if (a && can(a, "content.edit") && (a.role === "owner" || a.siteId === site.id)) {
+          previewing = true;
+          const drafts = await env.DB.prepare("SELECT path, value FROM site_content_draft WHERE site_id = ?").bind(site.id).all<{ path: string; value: string | null }>();
+          for (const d of drafts.results) { if (d.value === null) delete merged[d.path]; else merged[d.path] = d.value; }
+        }
+      }
+      const ids = [...new Set(Object.values(merged).filter((v) => /^u-[a-z0-9]{12}$/.test(v)))];
+      const media: Record<string, unknown> = {};
+      if (ids.length) {
+        const rows = await env.DB.prepare(`SELECT id, alt, width, height, widths FROM site_media WHERE site_id = ? AND id IN (${ids.map(() => "?").join(",")})`)
+          .bind(site.id, ...ids).all<{ id: string; alt: string; width: number; height: number; widths: string }>();
+        for (const r of rows.results) media[r.id] = { alt: r.alt, width: r.width, height: r.height, widths: JSON.parse(r.widths) };
+      }
+      if (Object.keys(merged).length || previewing) edits = JSON.stringify({ e: merged, m: media, p: previewing ? 1 : 0 }).replace(/</g, "\\u003c");
+    } catch { /* tables not there yet: original wording */ }
   }
 
-  return new HTMLRewriter()
+  const out = new HTMLRewriter()
     .on('meta[name="cp-site"]', { element(e) { e.setAttribute("content", siteId); } })
     .on("link[data-cp-canonical]", { element(e) { if (canon) e.setAttribute("href", canon); else e.remove(); } })
     .on("meta[data-cp-ogimg]", { element(e) { const c = e.getAttribute("content") ?? ""; if (c.startsWith("/")) e.setAttribute("content", `${url.origin}${c}`); } })
@@ -72,8 +92,12 @@ export const onRequest: PagesFunction<Env> = async (ctx) => {
       element(e) {
         if (robots) e.append(`<meta name="robots" content="${robots}">`, { html: true });
         e.append(`<script type="application/json" id="cp-runtime">${runtime}</script>`, { html: true });
-        if (edits !== "{}") e.append(`<script type="application/json" id="cp-content">${edits}</script>`, { html: true });
+        if (edits) e.append(`<script type="application/json" id="cp-content">${edits}</script>`, { html: true });
       },
     })
     .transform(res);
+  if (!previewing) return out;
+  const h = new Headers(out.headers);
+  h.set("cache-control", "no-store");
+  return new Response(out.body, { status: out.status, statusText: out.statusText, headers: h });
 };

@@ -38,6 +38,16 @@ function candidateKeys(pathname: string): string[] {
 
 async function serveAsset(request: Request, env: WorkerEnv): Promise<Response> {
   const { pathname } = new URL(request.url);
+  if (pathname.startsWith("/media/")) {
+    // Photos uploaded from the admin. Their names never repeat, so browsers may keep them for a year.
+    const name = pathname.slice("/media/".length);
+    const obj = /^u-[a-z0-9]{12}-\d{3,4}\.webp$/.test(name) ? await env.MEDIA.get(name) : null;
+    if (!obj) return new Response("Not found", { status: 404 });
+    const h = new Headers(SECURITY_HEADERS);
+    h.set("content-type", "image/webp");
+    h.set("cache-control", "public, max-age=31536000, immutable");
+    return new Response(obj.body, { headers: h });
+  }
   const redirect = REDIRECTS[pathname.replace(/\/+$/, "")];
   if (redirect) return new Response(null, { status: 301, headers: { location: redirect } });
 

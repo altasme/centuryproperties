@@ -487,6 +487,7 @@ export const projects: Project[] = [
 ];
 
 export const content: SiteContent = {
+  preview: { label: "Previewing changes that are not published yet" },
   brand: { name: "Century Properties", division: "Sales Division", descriptor: "We are the Century Properties Sales Division. We will help you explore Azure North and Cerulean Residences at your own pace." },
   nav: { projects: "Our projects", about: "About", contact: "Contact", cta: "Talk to us", menu: "Menu", closeMenu: "Close menu", skip: "Skip to content", home: "Home", allProjects: "All developments" },
   chat: {

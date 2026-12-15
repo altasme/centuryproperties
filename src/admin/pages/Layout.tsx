@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { NavLink, Outlet, useLocation } from "react-router-dom";
-import { LayoutDashboard, Users, PenLine, UserCog, History, Menu, X, LogOut, KeyRound, ChevronUp } from "lucide-react";
+import { LayoutDashboard, Users, PenLine, ImageIcon, Phone, Rocket, UserCog, History, Menu, X, LogOut, KeyRound, ChevronUp } from "lucide-react";
 import { api } from "../api";
 import { useAuth, can } from "../auth";
 import { Avatar, Modal, useToast } from "../ui";
@@ -14,11 +14,12 @@ export function Layout() {
   const [menu, setMenu] = useState(false);
   const [pw, setPw] = useState(false);
   const [fresh, setFresh] = useState(0);
+  const [drafts, setDrafts] = useState(0);
   useEffect(() => { setOpen(false); setMenu(false); }, [pathname]);
   useEffect(() => {
-    if (!me || !can(me, "leads.view")) return;
+    if (!me || (!can(me, "leads.view") && !can(me, "content.edit"))) return;
     let live = true;
-    const load = () => api<{ fresh: number }>("/summary").then((s) => live && setFresh(s.fresh)).catch(() => {});
+    const load = () => api<{ fresh: number; drafts?: Record<string, number> }>("/summary").then((s) => { if (!live) return; setFresh(s.fresh); setDrafts(Object.values(s.drafts ?? {}).reduce((a, b) => a + b, 0)); }).catch(() => {});
     void load(); const t = window.setInterval(load, 60_000);
     return () => { live = false; window.clearInterval(t); };
   }, [me, pathname]);
@@ -37,8 +38,15 @@ export function Layout() {
           {fresh > 0 && <span className="ml-auto rounded-full bg-leaf px-2 py-0.5 text-[12px] font-bold text-teal-dark">{fresh}</span>}
         </NavLink>
       )}
+      {(can(me, "content.edit") || can(me, "media.manage") || can(me, "contacts.edit")) && <p className="px-3 pb-1 pt-5 text-[12px] font-semibold text-white/45">Website</p>}
+      {can(me, "content.edit") && <NavLink to="/text" className={link}><PenLine className="h-[18px] w-[18px]" aria-hidden="true" />Website text</NavLink>}
+      {can(me, "media.manage") && <NavLink to="/photos" className={link}><ImageIcon className="h-[18px] w-[18px]" aria-hidden="true" />Photos</NavLink>}
+      {can(me, "contacts.edit") && <NavLink to="/contact" className={link}><Phone className="h-[18px] w-[18px]" aria-hidden="true" />Contact details</NavLink>}
       {can(me, "content.edit") && (
-        <NavLink to="/text" className={link}><PenLine className="h-[18px] w-[18px]" aria-hidden="true" />Website text</NavLink>
+        <NavLink to="/publish" className={link}>
+          <Rocket className="h-[18px] w-[18px]" aria-hidden="true" />Publish
+          {drafts > 0 && <span className="ml-auto rounded-full bg-leaf px-2 py-0.5 text-[12px] font-bold text-teal-dark">{drafts}</span>}
+        </NavLink>
       )}
       {owner && <>
         <p className="px-3 pb-1 pt-5 text-[12px] font-semibold text-white/45">Manage</p>

@@ -2,6 +2,7 @@
 import type { CSSProperties } from "react";
 import { getContent, getMedia } from "../../content/getContent";
 import type { MediaCategory } from "../../content/types";
+import { mediaBase } from "../../content/mediaUrl";
 
 const RENDER: MediaCategory[] = ["aerial", "exterior_render", "interior_render", "masterplan", "amenity"];
 export const isRendering = (c: MediaCategory) => RENDER.includes(c);
@@ -19,13 +20,13 @@ interface Props {
 
 export function srcSet(id: string): string {
   const m = getMedia(id);
-  return m ? m.widths.map((w) => `/images/${id}-${w}.webp ${w}w`).join(", ") : "";
+  return m ? m.widths.map((w) => `${mediaBase(id)}/${id}-${w}.webp ${w}w`).join(", ") : "";
 }
 export function src(id: string, max = 1200): string {
   const m = getMedia(id);
   if (!m) return "";
   const w = [...m.widths].reverse().find((x) => x <= max) ?? m.widths[0];
-  return `/images/${id}-${w}.webp`;
+  return `${mediaBase(id)}/${id}-${w}.webp`;
 }
 
 export function ResponsiveImage({ id, sizes = "100vw", className = "", imgClassName = "", priority, fit = "cover", style, altOverride }: Props) {

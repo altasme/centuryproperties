@@ -166,6 +166,7 @@ export interface PromptCopy {
 export interface Specialist { name: string; role: string; channels: { kind: "call" | "viber" | "whatsapp" | "email" | "messenger" | "facebook"; label: string; value: string }[] }
 
 export interface SiteContent {
+  preview: { label: string };
   brand: { name: string; division: string; descriptor: string };
   nav: { projects: string; about: string; contact: string; cta: string; menu: string; closeMenu: string; skip: string; home: string; allProjects: string };
   quote: {

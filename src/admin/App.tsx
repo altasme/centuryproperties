@@ -5,6 +5,9 @@ import { Login, FirstPassword } from "./pages/Auth";
 import { Layout } from "./pages/Layout";
 import { Overview } from "./pages/Overview";
 import { Content } from "./pages/Content";
+import { Photos } from "./pages/Photos";
+import { Contacts } from "./pages/Contacts";
+import { Publish } from "./pages/Publish";
 import { Leads } from "./pages/Leads";
 import { Team } from "./pages/Team";
 import { Activity } from "./pages/Activity";
@@ -21,6 +24,9 @@ function Gate() {
         <Route index element={<Overview />} />
         <Route path="leads" element={<Leads />} />
         <Route path="text" element={<Content />} />
+        <Route path="photos" element={<Photos />} />
+        <Route path="contact" element={<Contacts />} />
+        <Route path="publish" element={<Publish />} />
         {owner && <Route path="team" element={<Team />} />}
         {owner && <Route path="activity" element={<Activity />} />}
         <Route path="*" element={<Navigate to="/" replace />} />
