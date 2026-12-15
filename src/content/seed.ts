@@ -601,9 +601,6 @@ export const content: SiteContent = {
       { title: "Tell us what you'd like to know", body: "Ask us about prices, open units, or visits, and we'll send you what's current." },
       { title: "Take your time", body: "There's no rush on our side. When you're ready, we'll be right here with the documents from the developer." },
     ],
-    sellerHeading: "Who you're talking to",
-    sellerBody: "We're the sales division for these developments. What we tell you comes from the developer, and we always confirm prices and availability through the official offer documents.",
-    sellerPending: "Our licensed broker details are being finalized and will appear here.",
   },
   contact: {
     heading: "Let's talk",

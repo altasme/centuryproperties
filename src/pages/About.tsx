@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, ShieldCheck } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { getContent, getFlagships } from "../content/getContent";
 import { Seo } from "../lib/seo";
 import { ResponsiveImage } from "../components/ui/ResponsiveImage";
@@ -86,20 +86,6 @@ export default function About() {
               </Reveal>
             ))}
           </ol>
-        </div>
-      </section>
-
-      <section className="border-y border-line bg-white py-14 lg:py-20" aria-labelledby="seller-h">
-        <div className="container-x grid gap-8 lg:grid-cols-12 lg:gap-16">
-          <div className="flex items-start gap-4 lg:col-span-4">
-            <span className="mt-1 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md bg-teal text-white"><ShieldCheck className="h-6 w-6" aria-hidden="true" /></span>
-            <h2 id="seller-h" className="text-[28px] leading-tight lg:text-[34px]">{a.sellerHeading}</h2>
-          </div>
-          <div className="lg:col-span-8">
-            <p className="max-w-2xl text-[17px] leading-relaxed text-ink/85">{a.sellerBody}</p>
-            {/* ★G2: broker name and PRC license appear here once supplied. */}
-            <p className="mt-5 max-w-2xl rounded-md bg-stone px-4 py-3 text-[15.5px] text-muted">{a.sellerPending}</p>
-          </div>
         </div>
       </section>
 
