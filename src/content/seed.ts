@@ -633,12 +633,12 @@ export const content: SiteContent = {
     privacy: {
       heading: "Privacy Policy",
       sections: [
-        { heading: "Who operates this website", body: "This website is operated by the Century Properties Sales Division. Contact details for privacy questions will be published here once approved." },
-        { heading: "What we collect through the inquiry form", body: "Your first name, mobile number, and, if you choose, your email address." },
+        { heading: "Who operates this website", body: "This website is operated by the Century Properties Sales Division. For privacy questions, reach us through the contact details on our Contact page." },
+        { heading: "What we collect through the inquiry form", body: "Your first name, your mobile number and your email address. The sign-up that opens on a development page needs all three to continue; on our other forms the email address is optional." },
         { heading: "What we collect automatically", body: "Pages visited, the referring site, campaign tags, an anonymous visitor identifier stored in your browser, and analytics cookies if you accept them." },
         { heading: "Why we collect it", body: "To respond to your inquiry about the development you asked about." },
-        { heading: "Who can access it", body: "Authorized Sales Division personnel, and the service providers that host this website." },
-        { heading: "How long we keep it", body: "The retention period is being finalized and will be published here." },
+        { heading: "Who can access it", body: "Authorized Sales Division personnel, and the service providers that host this website and deliver our team's new-inquiry emails." },
+        { heading: "How long we keep it", body: "We keep your details for as long as we need them to respond to your inquiry. We will publish a fixed retention period here once it is set." },
         { heading: "Your rights", body: "Under the Data Privacy Act of 2012 you may access, correct, object to, or ask for the erasure of your personal data, and you may complain to the National Privacy Commission." },
         { heading: "Withdrawing or stopping contact", body: "You may ask us at any time to stop contacting you." },
         { heading: "Changes to this policy", body: "We will post any changes on this page." },

@@ -9,7 +9,10 @@ function LegalPage({ kind }: { kind: "privacy" | "terms" }) {
     <>
       <Seo title={`${page.heading} | ${t.seo.siteName}`} description={page.sections[0].body} path={`/${kind}`} />
       <article className="container-x max-w-3xl pb-24 pt-12">
-        <Placeholder id="PH-04" className="mb-8 rounded-xl bg-[#FFF4E0] px-4 py-3 text-[14.5px] font-medium text-[#7A4A06] ring-1 ring-[#E9C98C]">{t.legal.draftBanner}</Placeholder>
+        {/* The client approved the Privacy Policy on 2026-12-16; only the Terms page still carries the draft notice (PH-04). */}
+        {kind === "terms" && (
+          <Placeholder id="PH-04" className="mb-8 rounded-xl bg-[#FFF4E0] px-4 py-3 text-[14.5px] font-medium text-[#7A4A06] ring-1 ring-[#E9C98C]">{t.legal.draftBanner}</Placeholder>
+        )}
         <h1 className="text-[44px] leading-tight lg:text-[56px]">{page.heading}</h1>
         <div className="mt-10 space-y-8">
           {page.sections.map((s) => (
