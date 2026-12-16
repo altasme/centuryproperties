@@ -1,3 +1,4 @@
+import { team } from "../lib/inquiry/team";
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
 import { api, ApiError, type MeResponse } from "./api";
 
@@ -15,6 +16,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     finally { setLoading(false); }
   }, []);
   useEffect(() => { void refresh(); }, [refresh]);
-  const signOut = useCallback(async () => { try { await api("/logout", { method: "POST", body: {} }); } finally { setMe(null); } }, []);
+  const signOut = useCallback(async () => { try { await api("/logout", { method: "POST", body: {} }); } finally { team.clear(); setMe(null); } }, []);
   return <Ctx.Provider value={{ me, loading, refresh, signOut }}>{children}</Ctx.Provider>;
 }

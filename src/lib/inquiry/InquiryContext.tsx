@@ -4,6 +4,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { PROMPT } from "../../config/inquiry";
 import { store } from "./storage";
+import { team } from "./team";
 import { captureAttribution } from "./attribution";
 import { track } from "../analytics";
 
@@ -106,7 +107,7 @@ export function useAutoPrompt(projectSlug: string) {
   }, [projectSlug, setPageProject, pageStart]);
 
   useEffect(() => {
-    if (store.submitted() || (!PROMPT.required && (store.dismissedRecently() || store.shownThisSession()))) return;
+    if (team.skipsPrompt() || store.submitted() || (!PROMPT.required && (store.dismissedRecently() || store.shownThisSession()))) return;
     let visibleMs = 0;
     let last = performance.now();
     let blockedUntil = 0;
@@ -125,7 +126,7 @@ export function useAutoPrompt(projectSlug: string) {
       if (blocked) { wasBlocked = true; return; }
       if (wasBlocked) { wasBlocked = false; blockedUntil = Date.now() + PROMPT.reopenAfterBlockMs; return; }
       if (Date.now() < blockedUntil) return;
-      if (store.submitted() || (!PROMPT.required && (store.dismissedRecently() || store.shownThisSession()))) { stop(); return; }
+      if (team.skipsPrompt() || store.submitted() || (!PROMPT.required && (store.dismissedRecently() || store.shownThisSession()))) { stop(); return; }
       store.markShown();
       openPrompt({ trigger: "auto_5s", projectSlug });
       stop();

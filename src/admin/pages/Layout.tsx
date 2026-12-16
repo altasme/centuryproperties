@@ -4,6 +4,7 @@ import { LayoutDashboard, Users, PenLine, ImageIcon, Images, Phone, Rocket, User
 import { api } from "../api";
 import { useAuth, can } from "../auth";
 import { Avatar, Modal, useToast } from "../ui";
+import { team } from "../../lib/inquiry/team";
 import { PasswordForm } from "./Auth";
 
 export function Layout() {
@@ -15,6 +16,14 @@ export function Layout() {
   const [pw, setPw] = useState(false);
   const [fresh, setFresh] = useState(0);
   const [drafts, setDrafts] = useState(0);
+  const [preview, setPreview] = useState(team.previewing());
+  // While an admin is signed in, this browser counts as a team member, so the website's sign-up pop-up stays out of the way.
+  useEffect(() => {
+    if (!me) return;
+    team.mark();
+    const t = window.setInterval(team.mark, 5 * 60_000);
+    return () => window.clearInterval(t);
+  }, [me]);
   useEffect(() => { setOpen(false); setMenu(false); }, [pathname]);
   useEffect(() => {
     if (!me || (!can(me, "leads.view") && !can(me, "content.edit"))) return;
@@ -59,6 +68,29 @@ export function Layout() {
     </nav>
   );
 
+  const togglePreview = () => {
+    const next = !preview;
+    team.setPreviewing(next); setPreview(next);
+    toast(next ? "Preview on. Open the website to see it as a visitor does." : "Preview off. The sign-up pop-up stays hidden while you are signed in.");
+  };
+  const visitorSwitch = (
+    <div className="mx-3 mb-3 rounded-xl bg-white/[0.07] p-3.5">
+      <div className="flex items-start gap-3">
+        <button role="switch" aria-checked={preview} aria-label="Preview as a visitor" onClick={togglePreview}
+          className={`relative mt-0.5 inline-flex h-6 w-11 shrink-0 items-center rounded-full transition focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/30 ${preview ? "bg-leaf" : "bg-white/25"}`}>
+          <span className={`inline-block h-5 w-5 rounded-full bg-white shadow transition-transform ${preview ? "translate-x-[22px]" : "translate-x-0.5"}`} />
+        </button>
+        <div className="min-w-0">
+          <p className="text-[13.5px] font-semibold text-white">Preview as a visitor</p>
+          <p className="mt-0.5 text-[12px] leading-snug text-white/60">
+            {preview ? "On. The website shows you the sign-up pop-up. Anything you send is saved as a real lead." : "Off. The sign-up pop-up stays hidden while you are signed in."}
+          </p>
+          <a href="/" target="_blank" rel="noopener noreferrer" className="mt-1.5 inline-block text-[12.5px] font-semibold text-[#9fe0b4] underline underline-offset-4 hover:text-white">Open the website</a>
+        </div>
+      </div>
+    </div>
+  );
+
   const account = (
     <div className="relative border-t border-white/10 p-3">
       {menu && (
@@ -85,6 +117,7 @@ export function Layout() {
       </div>
       <p className="px-5 pt-2 text-[12.5px] text-white/55">Admin</p>
       {nav}
+      {visitorSwitch}
       {account}
     </div>
   );
