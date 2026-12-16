@@ -5,7 +5,7 @@ import { siteId } from "./site";
 type Params = Record<string, string | number | undefined>;
 declare global { interface Window { dataLayer?: unknown[]; gtag?: (...a: unknown[]) => void; fbq?: (...a: unknown[]) => void } }
 
-const ALLOWED = new Set(["trigger", "project", "component", "visible_ms", "reason", "category", "site_id", "channel"]);
+const ALLOWED = new Set(["trigger", "project", "component", "visible_ms", "reason", "category", "site_id", "channel", "mode"]);
 
 export function track(event: string, params: Params = {}): void {
   if (typeof window === "undefined") return;

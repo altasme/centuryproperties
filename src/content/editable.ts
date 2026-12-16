@@ -110,6 +110,9 @@ const LABELS: Record<string, string> = {
   name_: "name", division: "division", descriptor: "description", draftBanner: "draft banner", perksHeading: "heading above the list", continue: "continue button",
   success: "message after sending", successGeneral: "message after sending, general", error: "error message", rateLimited: "too many tries message", sending: "sending label",
   liveAnnouncement: "screen reader announcement", dismiss: "dismiss link", firstName: "first name", mobile: "mobile number", email: "email", optional: "optional tag", country: "country code",
+  visitButton: "site visit button", visitHeading: "site visit pop-up heading", visitBody: "site visit pop-up text", visitBodyGeneral: "site visit pop-up text, general", visitFootnote: "site visit note",
+  whatsapp: "WhatsApp message for a quote", whatsappGeneral: "WhatsApp message for a quote, general", emailSubject: "email subject for a quote", emailSubjectGeneral: "email subject for a quote, general",
+  visitWhatsapp: "WhatsApp message for a site visit", visitWhatsappGeneral: "WhatsApp message for a site visit, general", visitEmailSubject: "email subject for a site visit", visitEmailSubjectGeneral: "email subject for a site visit, general",
   emailRequired: "email required message", interestLabel: "interest label", notSure: "not sure option", details: "details", general: "general", letter: "letter",
 };
 const singular = (k: string): string => (k.endsWith("ies") ? `${k.slice(0, -3)}y` : k.endsWith("s") ? k.slice(0, -1) : k);
@@ -247,7 +250,7 @@ export const EDITABLE_PAGES: EditablePage[] = [
       { title: "Page not found", fields: cUnder("notFound") },
       { title: "Welcome after sign-up", fields: cUnder("welcome") },
       { title: "Chat button", fields: cUnder("chat") },
-      { title: "Get a quote pop-up", fields: cUnder("quote") },
+      { title: "Get a quote and site visit pop-up", fields: cUnder("quote") },
       { title: "Labels on development pages", fields: cUnder("project", new RegExp(`${MARKED.source}|pillarsHeading`)) },
       { title: "Standard notes and disclaimers", ownerOnly: true, fields: cUnder("project", /^(?!.*(floorPlanDisclaimer|masterplanDisclaimer|statusChips|upcomingNote|plannedNote|regulatoryHeading))/) },
       { title: "Website name", ownerOnly: true, fields: cUnder("brand") },

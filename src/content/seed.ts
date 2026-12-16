@@ -505,6 +505,19 @@ export const content: SiteContent = {
     bodyGeneral: "Use whatever is easiest for you, and we will take it from there.",
     close: "Close",
     footnote: "We will confirm prices and availability with you through official Century Properties documents.",
+    whatsapp: "Hello, I'd like a quote for {homeName}.",
+    whatsappGeneral: "Hello, I'd like a quote.",
+    emailSubject: "Quote request: {homeName}",
+    emailSubjectGeneral: "Quote request",
+    visitButton: "Request a site visit",
+    visitHeading: "Let's plan your visit.",
+    visitBody: "Use whatever is easiest for you. Tell us you would like to visit {homeName} and which days suit you, and we will take it from there.",
+    visitBodyGeneral: "Use whatever is easiest for you. Tell us which development you would like to visit and which days suit you, and we will take it from there.",
+    visitFootnote: "We will confirm the visit details with you directly.",
+    visitWhatsapp: "Hello, I'd like to request a site visit for {homeName}.",
+    visitWhatsappGeneral: "Hello, I'd like to request a site visit.",
+    visitEmailSubject: "Site visit request: {homeName}",
+    visitEmailSubjectGeneral: "Site visit request",
     // Supplied by the client 2026-12-14 (corrected). Numbers are stored as typed; links are built in QuoteDialog.
     specialists: [
       {

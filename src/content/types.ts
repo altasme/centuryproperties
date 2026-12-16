@@ -171,6 +171,9 @@ export interface SiteContent {
   nav: { projects: string; about: string; contact: string; cta: string; menu: string; closeMenu: string; skip: string; home: string; allProjects: string };
   quote: {
     button: string; heading: string; body: string; bodyGeneral: string; close: string; footnote: string;
+    whatsapp: string; whatsappGeneral: string; emailSubject: string; emailSubjectGeneral: string;
+    visitButton: string; visitHeading: string; visitBody: string; visitBodyGeneral: string; visitFootnote: string;
+    visitWhatsapp: string; visitWhatsappGeneral: string; visitEmailSubject: string; visitEmailSubjectGeneral: string;
     specialists: Specialist[];
   };
   chat: { open: string; heading: string; body: string; close: string; message: string; messageGeneral: string };
