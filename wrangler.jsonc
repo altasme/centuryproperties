@@ -16,9 +16,7 @@
     { "pattern": "theurbannestcollective.com", "custom_domain": true },
     { "pattern": "www.theurbannestcollective.com", "custom_domain": true },
     { "pattern": "rcrealtyconnect.com", "custom_domain": true },
-    { "pattern": "www.rcrealtyconnect.com", "custom_domain": true },
-    { "pattern": "cpwebsite1.altasme.com", "custom_domain": true },
-    { "pattern": "cpwebsite2.altasme.com", "custom_domain": true }
+    { "pattern": "www.rcrealtyconnect.com", "custom_domain": true }
   ],
   "vars": { "ALLOW_UNVERIFIED_PREVIEW": "1" }
 }
