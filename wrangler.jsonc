@@ -13,6 +13,10 @@
   ],
   "workers_dev": true,
   "routes": [
+    { "pattern": "theurbannestcollective.com", "custom_domain": true },
+    { "pattern": "www.theurbannestcollective.com", "custom_domain": true },
+    { "pattern": "rcrealtyconnect.com", "custom_domain": true },
+    { "pattern": "www.rcrealtyconnect.com", "custom_domain": true },
     { "pattern": "cpwebsite1.altasme.com", "custom_domain": true },
     { "pattern": "cpwebsite2.altasme.com", "custom_domain": true }
   ],

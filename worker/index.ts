@@ -107,6 +107,11 @@ async function serveAsset(request: Request, env: WorkerEnv): Promise<Response> {
 export default {
   async fetch(request: Request, env: WorkerEnv, workerCtx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
+    // The www address is only a doorway: send it to the main address so there is one address per website.
+    if (url.hostname.startsWith("www.") && (request.method === "GET" || request.method === "HEAD")) {
+      url.hostname = url.hostname.slice(4);
+      return new Response(null, { status: 301, headers: { location: url.toString() } });
+    }
     const base = { request, env, waitUntil: workerCtx.waitUntil.bind(workerCtx), passThroughOnException() {}, data: {}, functionPath: url.pathname, params: {} };
     const next = () => (url.pathname === "/api/leads" ? leads(base as never) : url.pathname.startsWith("/api/admin") ? adminApi(base as never) : serveAsset(request, env));
     return middleware({ ...base, next } as never);
