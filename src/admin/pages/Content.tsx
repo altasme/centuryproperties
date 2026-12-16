@@ -1,6 +1,6 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { ExternalLink, RotateCcw, Copy, Check, FileText, Rocket } from "lucide-react";
+import { ExternalLink, RotateCcw, Copy, Check, FileText, Rocket, ChevronDown } from "lucide-react";
 import { api, ApiError, friendly, type Site } from "../api";
 import { useAuth, can } from "../auth";
 import { saveChanges } from "../saveFlow";
@@ -154,15 +154,11 @@ export function Content() {
                 )}
               </div>
 
-              {page.sections.filter((s) => owner || !s.ownerOnly).map((sec) => {
+              {page.sections.filter((s) => owner || !s.ownerOnly).map((sec, secIndex) => {
                 const fields = sec.fields.filter((f) => editableField(f.path));
                 if (!fields.length) return null;
                 return (
-                  <Card key={sec.title} className="p-5 sm:p-6">
-                    <div className="mb-4 flex items-center gap-2">
-                      <h3 className="text-[16px] font-semibold text-ink">{sec.title}</h3>
-                      {sec.ownerOnly && <Pill>Main admin only</Pill>}
-                    </div>
+                  <SectionBox key={`${page.key}:${sec.title}`} title={sec.title} ownerOnly={sec.ownerOnly} count={fields.length} unsaved={fields.filter((f) => unsaved(f.path)).length} defaultOpen={secIndex < 2}>
                     <div className="space-y-5">
                       {fields.map((f) => {
                         const id = `f-${f.path}`;
@@ -193,7 +189,7 @@ export function Content() {
                         );
                       })}
                     </div>
-                  </Card>
+                  </SectionBox>
                 );
               })}
             </>
@@ -229,5 +225,23 @@ export function Content() {
         </Modal>
       )}
     </div>
+  );
+}
+
+/** A section of fields that can be folded away, so long pages stay easy to scan. */
+function SectionBox({ title, ownerOnly, count, unsaved, defaultOpen, children }: { title: string; ownerOnly?: boolean; count: number; unsaved: number; defaultOpen: boolean; children: ReactNode }) {
+  const [open, setOpen] = useState(defaultOpen);
+  const shown = open || unsaved > 0;
+  return (
+    <Card className="overflow-hidden">
+      <button type="button" onClick={() => setOpen(!open)} aria-expanded={shown} className="flex w-full items-center gap-3 px-5 py-4 text-left transition hover:bg-ground/60 sm:px-6">
+        <ChevronDown className={`h-4 w-4 shrink-0 text-muted transition-transform ${shown ? "rotate-180" : ""}`} aria-hidden="true" />
+        <span className="min-w-0 flex-1 text-[16px] font-semibold text-ink">{title}</span>
+        {ownerOnly && <Pill>Main admin only</Pill>}
+        {unsaved > 0 && <Pill className="bg-leaf/20 text-teal-dark">Not saved yet</Pill>}
+        <span className="shrink-0 text-[13px] text-muted">{count} {count === 1 ? "item" : "items"}</span>
+      </button>
+      {shown && <div className="border-t border-line px-5 pb-6 pt-5 sm:px-6">{children}</div>}
+    </Card>
   );
 }

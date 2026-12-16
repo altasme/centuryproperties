@@ -81,26 +81,130 @@ export function applyOverrides(map: Record<string, string>): void {
   }
 }
 
-const c = (path: string, label: string, kind: FieldKind = "line", extra: Partial<EditableField> = {}): EditableField => ({ path: `c.${path}`, label, kind, ...extra });
+const tokensIn = (s: string | undefined): string[] => [...new Set(s?.match(/\{[A-Za-z]+\}/g) ?? [])];
+const kindFor = (s: string): FieldKind => (s.length > 90 ? "text" : "line");
+const c = (path: string, label: string, kind: FieldKind = "line", extra: Partial<EditableField> = {}): EditableField => {
+  const tokens = tokensIn(typeof getAt(seedContent, path) === "string" ? (getAt(seedContent, path) as string) : undefined);
+  return { path: `c.${path}`, label, kind, ...(tokens.length ? { tokens } : {}), ...extra };
+};
+
+// ---- Plain-language labels for fields that are listed automatically ----------------------------------------------------
+const LABELS: Record<string, string> = {
+  heading: "heading", title: "title", body: "text", intro: "introduction", lead: "introduction", text: "text", note: "note", button: "button",
+  status: "status label", label: "label", description: "description", attribution: "credit line", chip: "tag", name: "name", category: "group name",
+  destination: "place", estimate: "travel time", group: "group", value: "value", ownershipNote: "ownership note", typeLabel: "type of home",
+  groupLabel: "group", unitCountText: "number of homes", completionText: "completion note", bedroomsNote: "bedrooms note", travelNote: "travel time note",
+  cta: "button", skip: "skip link", closeMenu: "close menu button", allProjects: "link to all developments", message: "message", messageGeneral: "message on other pages",
+  bodyGeneral: "text on other pages", footnote: "note at the bottom", close: "close button", open: "button", hello: "greeting in the header", plansNote: "floor plans note",
+  visitNote: "visit note", visitReach: "reach-out line", bandHeading: "banner heading", bandBody: "banner text", bandLink: "banner link", planLink: "link to this development",
+  otherLink: "link to the other development", clear: "clear details link", homeBody: "text on the home page", seeHomes: "See the homes button", askAbout: "Ask about link",
+  askFloorPlans: "Ask for floor plans button", floorPlanPlaceholder: "floor plans placeholder", floorPlanDisclaimer: "floor plan disclaimer", masterplanDisclaimer: "masterplan disclaimer",
+  upcomingNote: "note for upcoming amenities", plannedNote: "note for planned amenities", regulatoryHeading: "registration details heading", openMaps: "map link",
+  galleryAll: "gallery, all", showMore: "show more button", compareShow: "compare button", compareHide: "hide comparison button", alsoHeading: "heading for the other development",
+  pillarsHeading: "heading", roomsHeading: "rooms heading", unitTypes: "unit types heading", prev: "previous button", next: "next button", play: "play button",
+  floorArea: "floor area", lotArea: "lot area", baths: "toilets and baths", carports: "carports", bedrooms: "bedrooms", extras: "extras", type: "type",
+  aerial: "aerial", exterior_render: "exteriors", interior_render: "interiors", actual_photo: "actual photos", amenity: "amenities", masterplan: "masterplan",
+  available: "available", upcoming: "upcoming", phase_dependent: "planned", overview: "overview", homes: "homes", amenities: "amenities", location: "location", gallery: "gallery", plans: "floor plans", visit: "visit",
+  projects: "our projects", about: "about", contact: "contact", menu: "menu", home: "home", explore: "explore button", featureCta: "development button", featureLink: "development link",
+  copyright: "copyright line", privacy: "privacy link", terms: "terms link", legalHeading: "legal heading", operatedBy: "who runs the website", reference: "reference note",
+  name_: "name", division: "division", descriptor: "description", draftBanner: "draft banner", perksHeading: "heading above the list", continue: "continue button",
+  success: "message after sending", successGeneral: "message after sending, general", error: "error message", rateLimited: "too many tries message", sending: "sending label",
+  liveAnnouncement: "screen reader announcement", dismiss: "dismiss link", firstName: "first name", mobile: "mobile number", email: "email", optional: "optional tag", country: "country code",
+  emailRequired: "email required message", interestLabel: "interest label", notSure: "not sure option", details: "details", general: "general", letter: "letter",
+};
+const singular = (k: string): string => (k.endsWith("ies") ? `${k.slice(0, -3)}y` : k.endsWith("s") ? k.slice(0, -1) : k);
+const humanize = (k: string): string => k.replace(/([A-Z])/g, " $1").replace(/[_-]+/g, " ").toLowerCase().trim();
+const cap = (t: string): string => t.charAt(0).toUpperCase() + t.slice(1);
+/** "points.2" becomes "Point 3"; "items.0.text" becomes "Item 1, text". */
+export function labelOf(rel: string): string {
+  const seg = rel.split(".");
+  const parts: string[] = [];
+  for (let i = 0; i < seg.length; i++) {
+    const k = seg[i];
+    if (/^\d+$/.test(k)) { parts.push(`${singular(humanize(seg[i - 1] ?? "item"))} ${Number(k) + 1}`); continue; }
+    if (/^\d+$/.test(seg[i + 1] ?? "")) continue; // the list name is folded into its numbered items
+    parts.push(LABELS[k] ?? humanize(k));
+  }
+  return cap(parts.join(", "));
+}
+/** Every piece of text under a path, as dotted paths relative to that path. Skips ids, links, picture names and the like. */
+function textUnder(root: unknown, base: string): string[] {
+  const out: string[] = [];
+  const skip = /^(id|key|slug|kind|href|src|poster|alt|theme|anchor|componentType|componentIds|mediaId|mediaIds|posterMediaId|coverMediaId|regulatoryScope|regulatory|availabilityStatus|isHoaAmenity|category|rooms|channels|specialists)$/;
+  const walk = (v: unknown, path: string, last: string) => {
+    if (typeof v === "string") { if (v.trim() && !skip.test(last)) out.push(path); return; }
+    if (Array.isArray(v)) { v.forEach((x, i) => walk(x, `${path}.${i}`, String(i))); return; }
+    if (v && typeof v === "object") for (const [k, x] of Object.entries(v)) { if (!skip.test(k)) walk(x, `${path}.${k}`, k); }
+  };
+  walk(getAt(root, base), base, base.split(".").pop() ?? base);
+  return out;
+}
 
 function developmentPage(slug: string, title: string, blurb: string): EditablePage {
   const p = seedProjects.find((x) => x.slug === slug)!;
-  const f = (path: string, label: string, kind: FieldKind = "line"): EditableField => ({ path: `p.${slug}.${path}`, label, kind });
-  const top: EditableField[] = [];
-  if (typeof p.headline === "string") top.push(f("headline", "Campaign line"));
-  top.push(f("tagline", "Tagline", "text"), f("shortDescription", "Short description (shown on the home page and in search results)", "text"));
-  return {
-    key: slug, title, blurb, href: `/projects/${slug}`,
-    sections: [
-      { title: "Top of the page", fields: top },
-      { title: "Overview", fields: [f("overviewHeading", "Heading"), ...p.overview.map((_, i) => f(`overview.${i}`, `Paragraph ${i + 1}`, "text"))] },
-      { title: "At a glance", fields: p.keyFacts.flatMap((_, i) => [f(`keyFacts.${i}.value`, `Fact ${i + 1}, headline`), f(`keyFacts.${i}.label`, `Fact ${i + 1}, description`)]) },
-      { title: "The homes", fields: [f("homes.heading", "Heading"), f("homes.intro", "Introduction", "text")] },
-      { title: "Amenities", fields: [f("amenities.heading", "Heading"), f("amenities.intro", "Introduction", "text")] },
-      { title: "Location", fields: [f("location.heading", "Heading"), ...p.location.body.map((_, i) => f(`location.body.${i}`, `Paragraph ${i + 1}`, "text"))] },
-    ],
+  const str = (rel: string): string | undefined => { const v = getAt(p, rel); return typeof v === "string" && v.trim() ? v : undefined; };
+  const f = (rel: string, label?: string, kind?: FieldKind): EditableField => {
+    const v = str(rel) ?? "";
+    return { path: `p.${slug}.${rel}`, label: label ?? labelOf(rel), kind: kind ?? kindFor(v), ...(tokensIn(v).length ? { tokens: tokensIn(v) } : {}) };
   };
+  const sections: EditableSection[] = [];
+  const add = (sectionTitle: string, fields: EditableField[], ownerOnly = false): void => {
+    const real = fields.filter((x) => str(x.path.slice(`p.${slug}.`.length)) !== undefined || x.path.startsWith("c."));
+    if (real.length) sections.push({ title: sectionTitle, ...(ownerOnly ? { ownerOnly: true } : {}), fields: real });
+  };
+  const under = (base: string, only?: RegExp): EditableField[] => textUnder(p, base).filter((rel) => !only || only.test(rel)).map((rel) => f(rel));
+
+  add("Top of the page", [f("headline", "Campaign line"), f("tagline", "Tagline", "text"), f("shortDescription", "Short description (shown on the home page and in search results)", "text"), f("locationShort", "Location line"), f("componentHighlights", "Highlights line shown on the home page")]);
+  add("Development facts", [f("developerLine", "Developer line"), f("developmentSize", "Size of the development"), f("projectStatus", "Development status"), f("completionText", "Completion note"), f("locationText", "Address")], true);
+  add("Overview", [f("overviewHeading", "Heading"), ...p.overview.map((_, i) => f(`overview.${i}`, `Paragraph ${i + 1}`, "text"))]);
+  add("At a glance", p.keyFacts.flatMap((_, i) => [f(`keyFacts.${i}.value`, `Fact ${i + 1}, headline`), f(`keyFacts.${i}.label`, `Fact ${i + 1}, description`)]));
+
+  // The campaign section and the lifestyle pillars (Cerulean)
+  add("Campaign section", [f("positioning.heading", "Heading")]);
+  add("Developer lines (quoted)", [f("positioning.lead", "Introduction", "text"), f("positioning.attribution", "Credit line"), ...p.positioning ? p.positioning.items.map((_: unknown, i: number) => f(`positioning.items.${i}.text`, `Line ${i + 1}`, "text")) : []], true);
+  if (p.pillars?.length) {
+    add("Lifestyle pillars", [c("project.pillarsHeading", "Section heading"), ...p.pillars.flatMap((x: { title: string }, i: number) => [f(`pillars.${i}.title`, `${x.title}, title`), f(`pillars.${i}.body`, `${x.title}, text`, "text")])]);
+    add("Home Owners Association notes", p.pillars.flatMap((x: { title: string }, i: number) => [f(`pillars.${i}.ownershipNote`, `${x.title}, ownership note`, "text"), f(`pillars.${i}.chip`, `${x.title}, tag`)]), true);
+  }
+
+  // The homes
+  const tabs = p.homes?.tabs ?? [];
+  add("The homes", [f("homes.heading", "Heading"), f("homes.intro", "Introduction", "text"), ...tabs.flatMap((_: unknown, i: number) => [f(`homes.tabs.${i}.label`, `Tab ${i + 1}, name`), f(`homes.tabs.${i}.intro`, `Tab ${i + 1}, introduction`, "text"), ...(((tabs[i] as { notes?: string[] }).notes ?? []).map((__, j) => f(`homes.tabs.${i}.notes.${j}`, `Tab ${i + 1}, note ${j + 1}`))), f(`homes.tabs.${i}.video.title`, `Tab ${i + 1}, video title`)])]);
+  p.components.forEach((comp, i) => {
+    const feats = (comp.features ?? []).map((_: unknown, j: number) => f(`components.${i}.features.${j}`, `Feature ${j + 1}`));
+    add(`Home: ${comp.name}`, [f(`components.${i}.name`, "Name"), f(`components.${i}.description`, "Description", "text"), ...feats]);
+    add(`${comp.name}: facts and specifications`, [
+      f(`components.${i}.typeLabel`, "Type of home"), f(`components.${i}.groupLabel`, "Group"), f(`components.${i}.status`, "Status label"), f(`components.${i}.unitCountText`, "Number of homes"),
+      f(`components.${i}.completionText`, "Completion note"), f(`components.${i}.bedroomsNote`, "Bedrooms note", "text"),
+      ...(comp.unitTypes ?? []).map((_: unknown, j: number) => f(`components.${i}.unitTypes.${j}`, `Unit type ${j + 1}`)),
+      ...(comp.specRows ?? []).flatMap((_: unknown, j: number) => [f(`components.${i}.specRows.${j}.label`, `Specification ${j + 1}, name`), f(`components.${i}.specRows.${j}.value`, `Specification ${j + 1}, detail`)]),
+      ...(comp.floorPlans ?? []).map((_: unknown, j: number) => f(`components.${i}.floorPlans.${j}.label`, `Floor plan ${j + 1}, caption`)),
+    ], true);
+  });
+
+  // Amenities
+  add("Amenities", [f("amenities.heading", "Heading"), f("amenities.intro", "Introduction", "text"), ...(p.amenities?.groups ?? []).flatMap((_: unknown, i: number) => [f(`amenities.groups.${i}.category`, `Group ${i + 1}, name`), f(`amenities.groups.${i}.intro`, `Group ${i + 1}, introduction`)])]);
+  add("Amenity list", (p.amenities?.items ?? []).flatMap((it: { name: string }, i: number) => [f(`amenities.items.${i}.name`, `${it.name}, name`), f(`amenities.items.${i}.description`, `${it.name}, description`, "text")]));
+  add("Featured amenity", under("features").filter((x) => !/status$/.test(x.path)));
+  add("Featured amenity: status", under("features", /status$/), true);
+  add("Architecture", under("architecture"));
+  add("Interiors", under("interiors"));
+  add("Standard deliverables", [f("deliverables.title", "Title")], true);
+
+  // Location
+  add("Location", [f("location.heading", "Heading"), ...p.location.body.map((_, i) => f(`location.body.${i}`, `Paragraph ${i + 1}`, "text"))]);
+  add("Travel times", [f("location.travelNote", "Note above the list", "text"), ...(p.location.travelTimes ?? []).flatMap((t: { destination: string }, i: number) => [f(`location.travelTimes.${i}.destination`, `${t.destination}, place`), f(`location.travelTimes.${i}.estimate`, `${t.destination}, travel time`), f(`location.travelTimes.${i}.group`, `${t.destination}, group`)])], true);
+  add("Visit section", under("visit"));
+
+  return { key: slug, title, blurb, href: `/projects/${slug}`, sections };
 }
+
+/** Every piece of site-wide text under one group, with plain-language labels. */
+const cUnder = (base: string, exclude?: RegExp): EditableField[] =>
+  textUnder(seedContent, base)
+    .filter((rel) => !exclude || !exclude.test(rel))
+    .map((rel) => c(rel, labelOf(rel === base ? base.split(".").pop()! : rel.slice(base.length + 1)), kindFor(getAt(seedContent, rel) as string)));
+const MARKED = /(floorPlanDisclaimer|masterplanDisclaimer|statusChips|upcomingNote|plannedNote|regulatoryHeading)/;
 
 export const EDITABLE_PAGES: EditablePage[] = [
   {
@@ -108,7 +212,7 @@ export const EDITABLE_PAGES: EditablePage[] = [
     sections: [
       { title: "Top of the page", fields: [c("home.eyebrow", "Small line above the headline"), c("home.heading", "Main headline"), c("home.support", "Line under the headline", "text")] },
       { title: "Welcome", fields: [c("home.intro", "Welcome paragraph", "text"), c("home.introLink", "Link under it")] },
-      { title: "Find your kind of home", fields: [c("home.typeFinderHeading", "Heading"), c("home.typeFinderIntro", "Introduction", "text")] },
+      { title: "Find your kind of home", fields: [c("home.typeFinderHeading", "Heading"), c("home.typeFinderIntro", "Introduction", "text"), ...cUnder("home.typeNames")] },
       { title: "Closing banner", fields: [c("home.band.heading", "Heading"), c("home.band.body", "Message", "text"), c("home.band.button", "Button")] },
     ],
   },
@@ -130,27 +234,57 @@ export const EDITABLE_PAGES: EditablePage[] = [
       { title: "Top of the page", fields: [c("contact.heading", "Headline"), c("contact.intro", "Introduction", "text")] },
       { title: "Ways to reach you", fields: [c("contact.directHeading", "Heading"), c("contact.directBody", "Message", "text")] },
       { title: "What you can do for visitors", fields: [c("contact.helpHeading", "Heading"), ...seedContent.contact.help.flatMap((_, i) => [c(`contact.help.${i}.title`, `Point ${i + 1}, title`), c(`contact.help.${i}.body`, `Point ${i + 1}, description`, "text")])] },
-      { title: "Visit and developments", fields: [c("contact.visitHeading", "Visit heading"), c("contact.projectsHeading", "Heading above the development links")] },
+      { title: "Visit and developments", fields: [c("contact.visitHeading", "Visit heading"), c("contact.projectsHeading", "Heading above the development links"), c("contact.openMaps", "Map link")] },
       { title: "Inquiry form", fields: [c("contact.formHeading", "Form heading")] },
     ],
   },
   {
-    key: "popups", title: "Welcome pop-up", blurb: "The first message visitors see on a development page.", href: "/projects/azure-north",
+    key: "sitewide", title: "Menus and labels", blurb: "The menu, buttons and small pieces of text that appear on every page.", href: "/",
     sections: [
-      {
-        title: "Welcome pop-up", ownerOnly: true,
-        fields: [
-          c("prompt.gate.heading", "Heading", "line", { tokens: ["{projectName}"], hint: "Keep {projectName}. It is replaced with the development's name." }),
-          c("prompt.gate.body", "Message", "text", { tokens: ["{projectName}"], hint: "Keep {projectName}. Say plainly why you ask for a name and number." }),
-          c("prompt.gate.note", "Small note under the form"),
-          c("prompt.gate.button", "Button", "line", { tokens: ["{projectName}"] }),
-        ],
-      },
+      { title: "Menu and header", fields: cUnder("nav") },
+      { title: "Buttons on the home page", fields: [c("home.explore", "Explore button"), c("home.featureCta", "Development button"), c("home.featureLink", "Development link")] },
+      { title: "Developments page", fields: cUnder("projectsIndex") },
+      { title: "Page not found", fields: cUnder("notFound") },
+      { title: "Welcome after sign-up", fields: cUnder("welcome") },
+      { title: "Chat button", fields: cUnder("chat") },
+      { title: "Get a quote pop-up", fields: cUnder("quote") },
+      { title: "Labels on development pages", fields: cUnder("project", new RegExp(`${MARKED.source}|pillarsHeading`)) },
+      { title: "Standard notes and disclaimers", ownerOnly: true, fields: cUnder("project", /^(?!.*(floorPlanDisclaimer|masterplanDisclaimer|statusChips|upcomingNote|plannedNote|regulatoryHeading))/) },
+      { title: "Website name", ownerOnly: true, fields: cUnder("brand") },
+    ],
+  },
+  {
+    key: "popups", title: "Sign-up pop-up", blurb: "The pop-up visitors see on a development page, and the forms behind it.", href: "/projects/azure-north",
+    sections: [
+      { title: "Welcome pop-up", ownerOnly: true, fields: [
+        c("prompt.gate.heading", "Heading", "line", { hint: "Keep {projectName}. It is replaced with the development's name." }),
+        c("prompt.gate.body", "Message", "text", { hint: "Keep {projectName}. Say plainly why you ask for a name, number and email." }),
+        c("prompt.gate.note", "Small note under the form", "text"),
+        c("prompt.gate.button", "Button"),
+        c("prompt.gate.continue", "Continue button"),
+        c("prompt.gate.perksHeading", "Heading above the list"),
+        ...seedContent.prompt.gate.perks.map((_, i) => c(`prompt.gate.perks.${i}`, `List item ${i + 1}`)),
+      ] },
+      { title: "Form labels and messages", ownerOnly: true, fields: [
+        ...cUnder("prompt.fields"), ...cUnder("prompt.errors"),
+        c("prompt.success", "Message after sending", "text"), c("prompt.successGeneral", "Message after sending, general", "text"),
+        c("prompt.error", "Error message", "text"), c("prompt.rateLimited", "Too many tries message", "text"), c("prompt.sending", "Sending label"),
+        c("prompt.liveAnnouncement", "Screen reader announcement", "text"), c("prompt.dismiss", "Dismiss link"), c("prompt.close", "Close button"),
+      ] },
+      { title: "Other forms", ownerOnly: true, fields: [...cUnder("prompt.details"), ...cUnder("prompt.visit"), ...cUnder("prompt.general")] },
+    ],
+  },
+  {
+    key: "legal", title: "Privacy and Terms", blurb: "The legal pages.", href: "/privacy",
+    sections: [
+      { title: "Draft banner", ownerOnly: true, fields: [c("legal.draftBanner", "Banner above the legal pages")] },
+      { title: "Privacy Policy", ownerOnly: true, fields: cUnder("legal.privacy") },
+      { title: "Terms of Use", ownerOnly: true, fields: cUnder("legal.terms") },
     ],
   },
   {
     key: "footer", title: "Footer", blurb: "The lines at the bottom of every page.", href: "/",
-    sections: [{ title: "Footer", ownerOnly: true, fields: [c("footer.operatedBy", "Who runs the website", "text"), c("footer.reference", "Reference note", "text")] }],
+    sections: [{ title: "Footer", ownerOnly: true, fields: cUnder("footer") }],
   },
 ];
 
