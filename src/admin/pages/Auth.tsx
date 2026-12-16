@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { Eye, EyeOff, Check, Circle, ShieldCheck } from "lucide-react";
-import { api, friendly } from "../api";
+import { api, friendly, ApiError } from "../api";
 import { useAuth } from "../auth";
 import { Button, Field, inputCls } from "../ui";
 
@@ -88,13 +88,23 @@ export function PasswordForm({ forced, onDone, onCancel }: { forced?: boolean; o
   const [again, setAgain] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const username = me?.admin.username ?? "";
   const long = next.length >= 10, mix = /[A-Za-z]/.test(next) && /[0-9]/.test(next), same = next.length > 0 && next === again;
+  const noName = !username || !next.toLowerCase().includes(username.toLowerCase());
+  const fresh = next.length === 0 || next.trim() !== current.trim();
   async function submit(e: FormEvent) {
     e.preventDefault();
+    if (!current) { setError(forced ? "Please enter the temporary password you were given." : "Please enter your current password."); return; }
+    if (!noName) { setError(`Your new password can't contain your username (${username}). Please choose a different one.`); return; }
+    if (!fresh) { setError("Please choose a password that is different from the current one."); return; }
     if (!(long && mix && same)) { setError("Please meet each of the points below."); return; }
     setBusy(true); setError(null);
     try { await api("/password", { method: "POST", body: { current, next } }); onDone(); }
-    catch (err) { setError(friendly(err)); setBusy(false); }
+    catch (err) {
+      if (forced && err instanceof ApiError && err.code === "wrong_current_password") setError("That temporary password isn't right. Please type it exactly as it was given to you.");
+      else setError(friendly(err));
+      setBusy(false);
+    }
   }
   return (
     <form onSubmit={submit} className="space-y-5" noValidate>
@@ -106,6 +116,8 @@ export function PasswordForm({ forced, onDone, onCancel }: { forced?: boolean; o
         <Rule ok={long} text="At least 10 characters" />
         <Rule ok={mix} text="Letters and at least one number" />
         <Rule ok={same} text="Both passwords match" />
+        {username && <Rule ok={noName} text={`Doesn't contain your username (${username})`} />}
+        <Rule ok={fresh} text="Different from the current password" />
       </ul>
       {error && <p role="alert" className="rounded-lg bg-red-50 px-3.5 py-2.5 text-[14px] font-medium text-red-800 ring-1 ring-inset ring-red-200">{error}</p>}
       <div className="flex gap-2">

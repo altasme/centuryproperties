@@ -124,7 +124,10 @@ async function login(req: Request, env: Env, secure: boolean): Promise<Response>
 
   const row = await env.DB.prepare("SELECT * FROM admins WHERE username = ?1").bind(str(username, 40)).first<Record<string, unknown>>();
   // Verify even when the user is unknown so timing does not reveal which usernames exist.
-  const ok = await verifyPassword(String(password).slice(0, 200), row ? String(row.password_hash) : "pbkdf2$100000$AAAAAAAAAAAAAAAAAAAAAA==$AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=");
+  const pw = String(password);
+  const hash = row ? String(row.password_hash) : "pbkdf2$100000$AAAAAAAAAAAAAAAAAAAAAA==$AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+  let ok = await verifyPassword(pw.slice(0, 200), hash);
+  if (!ok && row && pw !== pw.trim()) ok = await verifyPassword(pw.trim().slice(0, 200), hash); // a pasted password often carries a stray space
   const locked = row?.locked_until && Date.parse(String(row.locked_until)) > Date.now();
   const good = !!row && !!row.is_active && !locked && ok;
   await env.DB.prepare("INSERT INTO login_attempts (ip, username, ok, at) VALUES (?1,?2,?3,?4)").bind(ip, str(username, 40), good ? 1 : 0, new Date().toISOString()).run();
@@ -154,8 +157,12 @@ async function me(env: Env, admin: Admin) {
 async function changePassword(req: Request, env: Env, admin: Admin, tokenHash: string) {
   const { current = "", next = "" } = await body<{ current?: string; next?: string }>(req);
   const row = await env.DB.prepare("SELECT password_hash FROM admins WHERE id = ?1").bind(admin.id).first<{ password_hash: string }>();
-  if (!row || !(await verifyPassword(String(current), row.password_hash))) throw fail(400, "wrong_current_password");
-  if (String(next) === String(current)) throw fail(400, "same_password");
+  const cur = String(current);
+  const okCurrent = !!row && ((await verifyPassword(cur, row.password_hash)) || (cur !== cur.trim() && (await verifyPassword(cur.trim(), row.password_hash)))); // a pasted password often carries a stray space
+  if (!okCurrent) throw fail(400, "wrong_current_password");
+  if (String(next).trim() === cur.trim()) throw fail(400, "same_password");
+  if (String(next).length > 128) throw fail(400, "password_too_long");
+  if (String(next).toLowerCase().includes(admin.username.toLowerCase())) throw fail(400, "password_has_username");
   if (passwordProblem(String(next), admin.username)) throw fail(400, "weak_password");
   await env.DB.prepare("UPDATE admins SET password_hash = ?1, must_change_password = 0, updated_at = ?2 WHERE id = ?3")
     .bind(await hashPassword(String(next)), new Date().toISOString(), admin.id).run();

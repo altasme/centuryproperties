@@ -29,6 +29,8 @@ const MESSAGES: Record<string, string> = {
   wrong_current_password: "Your current password isn't right.",
   same_password: "Please choose a password you haven't used before.",
   weak_password: "Use at least 10 characters, with letters and at least one number.",
+  password_has_username: "Your new password can't contain your username. Please choose a different one.",
+  password_too_long: "That password is too long. Please keep it under 128 characters.",
   bad_username: "Usernames use 3 to 32 letters, numbers, dots, dashes or underscores.",
   name_required: "Please enter a name.",
   bad_email: "That email address doesn't look right.",
