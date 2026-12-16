@@ -5,7 +5,7 @@ import { Button, Card, Modal, PageHeader, Pill, Spinner, useToast } from "../ui"
 
 interface Service { key: string; name: string; status: "active" | "inactive"; detail: string; price: string | null }
 interface AccountInfo {
-  domains: { siteId: string; siteName: string; host: string }[];
+  domains: { siteId: string; host: string }[];
   renewal: { date: string; amountPhp: number };
   services: Service[];
   contact: { whatsappViber: string };
@@ -89,9 +89,8 @@ export function Account() {
           <h2 className="flex items-center gap-2 text-[15px] font-semibold text-ink"><Globe className="h-[18px] w-[18px] text-brand" aria-hidden="true" />Domains</h2>
           <ul className="mt-3 divide-y divide-line">
             {info.domains.map((d) => (
-              <li key={d.siteId} className="flex flex-wrap items-center justify-between gap-2 py-3">
+              <li key={d.siteId} className="py-3">
                 <a href={`https://${d.host}`} target="_blank" rel="noopener noreferrer" className="text-[16px] font-medium text-ink underline-offset-4 hover:text-brand hover:underline">{d.host}</a>
-                <span className="text-[13.5px] text-muted">{d.siteName}</span>
               </li>
             ))}
           </ul>

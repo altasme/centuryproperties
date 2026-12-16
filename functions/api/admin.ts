@@ -150,11 +150,11 @@ async function login(req: Request, env: Env, secure: boolean): Promise<Response>
 }
 
 async function accountInfo(env: Env) {
-  const { results } = await env.DB.prepare("SELECT id, site_name, primary_host FROM websites WHERE is_active = 1 ORDER BY id").all<{ id: string; site_name: string; primary_host: string }>();
+  const { results } = await env.DB.prepare("SELECT id, primary_host FROM websites WHERE is_active = 1 ORDER BY id").all<{ id: string; primary_host: string }>();
   const sent = await env.DB.prepare("SELECT COUNT(*) AS n FROM lead_alerts WHERE ok = 1 AND at >= ?1").bind(manilaDayStart()).first<{ n: number }>();
   return {
     ok: true,
-    domains: results.map((s) => ({ siteId: s.id, siteName: s.site_name, host: s.primary_host })),
+    domains: results.map((s) => ({ siteId: s.id, host: s.primary_host })),
     renewal: ACCOUNT.renewal,
     services: ACCOUNT.services,
     contact: ACCOUNT.upgradeContact,
