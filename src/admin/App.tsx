@@ -12,6 +12,7 @@ import { Publish } from "./pages/Publish";
 import { Leads } from "./pages/Leads";
 import { Team } from "./pages/Team";
 import { Activity } from "./pages/Activity";
+import { Account } from "./pages/Account";
 
 function Gate() {
   const { me, loading } = useAuth();
@@ -31,6 +32,7 @@ function Gate() {
         <Route path="publish" element={<Publish />} />
         {owner && <Route path="team" element={<Team />} />}
         {owner && <Route path="activity" element={<Activity />} />}
+        {owner && <Route path="account" element={<Account />} />}
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
     </Routes>

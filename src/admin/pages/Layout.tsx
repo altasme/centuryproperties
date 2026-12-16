@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { NavLink, Outlet, useLocation } from "react-router-dom";
-import { LayoutDashboard, Users, PenLine, ImageIcon, Images, Phone, Rocket, UserCog, History, Menu, X, LogOut, KeyRound, ChevronUp } from "lucide-react";
+import { LayoutDashboard, Users, PenLine, ImageIcon, Images, Phone, Rocket, UserCog, History, CreditCard, Menu, X, LogOut, KeyRound, ChevronUp } from "lucide-react";
 import { api } from "../api";
 import { useAuth, can } from "../auth";
 import { Avatar, Modal, useToast } from "../ui";
@@ -54,6 +54,7 @@ export function Layout() {
         <p className="px-3 pb-1 pt-5 text-[12px] font-semibold text-white/45">Manage</p>
         <NavLink to="/team" className={link}><UserCog className="h-[18px] w-[18px]" aria-hidden="true" />Team</NavLink>
         <NavLink to="/activity" className={link}><History className="h-[18px] w-[18px]" aria-hidden="true" />Activity</NavLink>
+        <NavLink to="/account" className={link}><CreditCard className="h-[18px] w-[18px]" aria-hidden="true" />Account</NavLink>
       </>}
     </nav>
   );

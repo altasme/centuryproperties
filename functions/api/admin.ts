@@ -1,5 +1,6 @@
 // /api/admin/*: the only authenticated API. Every route checks the session, the role and the site scope on the
 // server; the admin screens only reflect what this file allows. Lead data never leaves through any other endpoint.
+import { ACCOUNT, manilaDayStart } from "../lib/account";
 import type { Env } from "../lib/env";
 import {
   PERMISSIONS, PERMISSION_KEYS, DEFAULT_PERMISSIONS, can, toAdmin, hashPassword, verifyPassword, tempPassword, passwordProblem,
@@ -94,8 +95,9 @@ export async function onRequest(ctx: { request: Request; env: Env }): Promise<Re
     if (siteResponse) return siteResponse;
 
     // ---- Team and permissions (main admin only) ----------------------------------------------------------
-    if (path.startsWith("/users") || path === "/audit") {
+    if (path.startsWith("/users") || path === "/audit" || path === "/account") {
       if (admin.role !== "owner") throw fail(403, "forbidden");
+      if (path === "/account" && req.method === "GET") return json(await accountInfo(env));
       if (path === "/audit" && req.method === "GET") return json(await auditList(env, url.searchParams));
       if (path === "/users" && req.method === "GET") return json(await listUsers(env));
       if (path === "/users" && req.method === "POST") return json(await createUser(req, env, admin), 201);
@@ -145,6 +147,19 @@ async function login(req: Request, env: Env, secure: boolean): Promise<Response>
   const token = await createSession(env, String(row!.id), req);
   await audit(env, String(row!.username), "login", null);
   return json({ ok: true, admin: toAdmin(row!) }, 200, { "set-cookie": sessionCookie(token, secure) });
+}
+
+async function accountInfo(env: Env) {
+  const { results } = await env.DB.prepare("SELECT id, site_name, primary_host FROM websites WHERE is_active = 1 ORDER BY id").all<{ id: string; site_name: string; primary_host: string }>();
+  const sent = await env.DB.prepare("SELECT COUNT(*) AS n FROM lead_alerts WHERE ok = 1 AND at >= ?1").bind(manilaDayStart()).first<{ n: number }>();
+  return {
+    ok: true,
+    domains: results.map((s) => ({ siteId: s.id, siteName: s.site_name, host: s.primary_host })),
+    renewal: ACCOUNT.renewal,
+    services: ACCOUNT.services,
+    contact: ACCOUNT.upgradeContact,
+    emailsToday: sent?.n ?? 0,
+  };
 }
 
 async function me(env: Env, admin: Admin) {
