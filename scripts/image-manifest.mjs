@@ -110,6 +110,8 @@ export const IMAGES = [
     alt: "Five members of the Century Properties sales team in business attire, standing with arms folded against a deep green background" },
   { id: "team-photo-2", src: "custom/team-photo-2.webp", source: "client-supplied sales team photo for Website 2, ToWebP_9 upload, 2026-12-15", quality: 90, project: "sales-division", category: "actual_photo",
     alt: "Seven members of the Century Properties sales team shown in individual portraits on a green background, under the heading Meet the Century team" },
+  { id: "team-photo-3", src: "custom/team-photo-3.webp", source: "client-supplied sales team photo for Website 2, ToWebP_10 upload, 2026-12-16 (replaces team-photo-2)", quality: 90, project: "sales-division", category: "actual_photo",
+    alt: "Seven members of the Century Properties sales team in business attire, standing in a row against a deep green background with the Century Properties logo" },
   // ---------- Azure North ----------
   { id: "azn-hero", src: "custom/azn-hero.webp", source: "client-supplied hero render, ToWebP_5 upload, 2026-12-14 (previous hero: azn deck p3)", quality: 88, project: "azure-north", category: "exterior_render",
     alt: "Monaco, Bali, and Barbados towers lit at dusk above the beach lagoon at Azure North" },

@@ -1235,5 +1235,21 @@
       1200,
       1920
     ]
+  },
+  {
+    "id": "team-photo-3",
+    "project": "sales-division",
+    "category": "actual_photo",
+    "alt": "Seven members of the Century Properties sales team in business attire, standing in a row against a deep green background with the Century Properties logo",
+    "caption": null,
+    "source": "client-supplied sales team photo for Website 2, ToWebP_10 upload, 2026-12-16 (replaces team-photo-2)",
+    "width": 1581,
+    "height": 629,
+    "widths": [
+      480,
+      768,
+      1200,
+      1581
+    ]
   }
 ]

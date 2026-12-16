@@ -63,13 +63,15 @@ export default function About() {
               <h2 id="team-h" className="text-[34px] leading-tight lg:text-[52px]">{a.teamHeading}</h2>
               <p className="mt-4 text-[19px] leading-relaxed text-cp-green lg:text-[21px]">{a.teamLede}</p>
             </Reveal>
-            <Reveal className="space-y-5 text-[17.5px] leading-[1.75] text-ink/85 lg:col-span-7" delay={90}>
-              {a.teamBody.map((p) => <p key={p.slice(0, 20)}>{p}</p>)}
-            </Reveal>
+            <div className="lg:col-span-7">
+              <Reveal className="space-y-5 text-[17.5px] leading-[1.75] text-ink/85" delay={90}>
+                {a.teamBody.map((p) => <p key={p.slice(0, 20)}>{p}</p>)}
+              </Reveal>
+              <Reveal className="mt-9 lg:mt-10" delay={120}>
+                <ResponsiveImage id={a.teamPhotoMediaId} sizes="(min-width:1024px) 640px, 100vw" className="rounded-lg ring-1 ring-line" style={teamShape ? { aspectRatio: `${teamShape.width} / ${teamShape.height}` } : undefined} />
+              </Reveal>
+            </div>
           </div>
-          <Reveal className="mt-10 lg:mt-14" delay={120}>
-            <ResponsiveImage id={a.teamPhotoMediaId} sizes="(min-width:1280px) 1216px, 100vw" className="rounded-lg" style={teamShape ? { aspectRatio: `${teamShape.width} / ${teamShape.height}` } : undefined} />
-          </Reveal>
         </div>
       </section>
 
