@@ -30,6 +30,7 @@ function leadFilter(a: Admin, q: URLSearchParams): LeadFilter {
   const status = q.get("status"); if (status && (LEAD_STATUSES as readonly string[]).includes(status)) { where.push("status = ?"); args.push(status); }
   const project = q.get("project");
   if (project === "none") where.push("project_id IS NULL"); else if (project) { where.push("project_id = ?"); args.push(project); }
+  if (q.get("unopened") === "1") where.push("(status = 'new' AND opened_at IS NULL)");
   const trigger = q.get("trigger"); if (trigger) { where.push("trigger = ?"); args.push(trigger); }
   const from = q.get("from"); if (isDay(from)) { where.push("submitted_at >= ?"); args.push(manilaDay(from)); }
   const to = q.get("to"); if (isDay(to)) { where.push("submitted_at <= ?"); args.push(manilaDay(to, true)); }
@@ -169,10 +170,13 @@ async function listLeads(env: Env, admin: Admin, q: URLSearchParams) {
   const page = Math.max(1, parseInt(q.get("page") ?? "1", 10) || 1);
   const total = await env.DB.prepare(`SELECT COUNT(*) AS n FROM leads ${f.sql}`).bind(...f.args).first<{ n: number }>();
   const { results } = await env.DB.prepare(
-    `SELECT id, ref, first_name, mobile_e164, mobile_raw, email, project_id, component_id, site_id, trigger, status, submitted_at, possible_duplicate_of
+    `SELECT id, ref, first_name, mobile_e164, mobile_raw, email, project_id, component_id, site_id, trigger, status, submitted_at, possible_duplicate_of, opened_at
      FROM leads ${f.sql} ORDER BY submitted_at DESC, id DESC LIMIT ${PAGE} OFFSET ${(page - 1) * PAGE}`,
   ).bind(...f.args).all();
-  return { ok: true, total: total?.n ?? 0, page, pageSize: PAGE, leads: results };
+  const sc = scope(admin);
+  const waitingSql = `SELECT COUNT(*) AS n FROM leads WHERE status = 'new' AND opened_at IS NULL${sc ? ` AND site_id IN (${sc.map(() => "?").join(",") || "NULL"})` : ""}`;
+  const waiting = await env.DB.prepare(waitingSql).bind(...(sc ?? [])).first<{ n: number }>();
+  return { ok: true, total: total?.n ?? 0, page, pageSize: PAGE, waiting: waiting?.n ?? 0, leads: results };
 }
 
 async function getLead(env: Env, admin: Admin, id: number) {

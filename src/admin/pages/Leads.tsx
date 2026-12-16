@@ -8,9 +8,11 @@ import { STATUS_LABEL, STATUS_TONE, HOW_LABEL, PROJECT_LABEL, projectName, homeN
 
 interface LeadRow {
   id: number; ref: string; first_name: string; mobile_e164: string; mobile_raw: string; email: string | null; project_id: string | null; component_id: string | null;
-  site_id: string; trigger: string; status: string; submitted_at: string; possible_duplicate_of: string | null;
+  site_id: string; trigger: string; status: string; submitted_at: string; possible_duplicate_of: string | null; opened_at: string | null;
 }
-interface LeadList { total: number; page: number; pageSize: number; leads: LeadRow[] }
+/** A lead nobody has opened yet. These are the ones the counter in the menu is counting. */
+const isNew = (l: { status: string; opened_at: string | null }) => l.status === "new" && !l.opened_at;
+interface LeadList { total: number; page: number; pageSize: number; waiting: number; leads: LeadRow[] }
 interface LeadDetail {
   lead: LeadRow & Record<string, string | number | null>;
   history: { from_status: string | null; to_status: string; changed_by: string; changed_at: string }[];
@@ -52,7 +54,8 @@ export function Leads() {
   const owner = me.admin.role === "owner";
   const page = data?.page ?? 1;
   const pages = data ? Math.max(1, Math.ceil(data.total / data.pageSize)) : 1;
-  const filtered = ["q", "status", "project", "site", "from", "to"].some((k) => params.get(k));
+  const filtered = ["q", "status", "project", "site", "from", "to", "unopened"].some((k) => params.get(k));
+  const onlyNew = params.get("unopened") === "1";
   const exportUrl = (() => { const p = new URLSearchParams(qs); p.delete("open"); p.delete("page"); return `/api/admin/leads.csv?${p.toString()}`; })();
   const sel = "h-10 rounded-lg border border-line bg-white px-3 text-[14px] font-medium text-ink shadow-sm";
   const pageIds = data?.leads.map((l) => l.id) ?? [];
@@ -66,6 +69,15 @@ export function Leads() {
         actions={can(me, "leads.export") && <a href={exportUrl} onClick={() => toast("Your spreadsheet is on its way.")} className="inline-flex h-10 items-center gap-2 rounded-lg bg-white px-4 text-[14px] font-semibold text-ink shadow-sm ring-1 ring-inset ring-line hover:bg-ground"><Download className="h-4 w-4" aria-hidden="true" />Download spreadsheet</a>} />
       <Card>
         <div className="flex flex-wrap items-center gap-2.5 border-b border-line p-4">
+          <div className="flex basis-full flex-wrap items-center gap-2">
+            <button type="button" onClick={() => set({ unopened: onlyNew ? null : "1" })} aria-pressed={onlyNew}
+              className={`inline-flex h-9 items-center gap-2 rounded-full px-4 text-[13.5px] font-semibold ring-1 ring-inset transition ${onlyNew ? "bg-teal text-white ring-teal" : "bg-white text-ink ring-line hover:bg-ground"}`}>
+              <span className={`h-2 w-2 rounded-full ${onlyNew ? "bg-leaf" : "bg-leaf"}`} aria-hidden="true" />
+              {onlyNew ? "Showing new leads only" : "Show new leads only"}
+              {data && data.waiting > 0 && <span className={`rounded-full px-2 py-0.5 text-[12px] font-bold ${onlyNew ? "bg-white/20 text-white" : "bg-leaf text-teal-dark"}`}>{data.waiting}</span>}
+            </button>
+            {data && data.waiting > 0 && !onlyNew && <span className="text-[13px] text-muted">Open a new lead to mark it as seen.</span>}
+          </div>
           <div className="relative basis-full">
             <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted" aria-hidden="true" />
             <input value={text} onChange={(e) => setText(e.target.value)} placeholder="Search by name, phone, email or reference" aria-label="Search leads" className={`${inputCls} h-10 pl-10`} />
@@ -104,12 +116,12 @@ export function Leads() {
                   {owner && <th className="px-3 py-3">Website</th>}<th className="px-3 py-3">Received</th><th className="px-5 py-3">Status</th></tr></thead>
                 <tbody className="divide-y divide-line">
                   {data.leads.map((l) => (
-                    <tr key={l.id} onClick={() => set({ open: String(l.id) })} className={`cursor-pointer transition hover:bg-ground/70 ${picked.includes(l.id) ? "bg-leaf/10" : ""}`}>
+                    <tr key={l.id} onClick={() => set({ open: String(l.id) })} className={`cursor-pointer transition hover:bg-ground/70 ${picked.includes(l.id) ? "bg-leaf/10" : isNew(l) ? "bg-leaf/[0.07]" : ""}`}>
                       {owner && <td className="w-12 py-3.5 pl-5" onClick={(e) => e.stopPropagation()}><input type="checkbox" className={box} checked={picked.includes(l.id)} onChange={() => toggle(l.id)} aria-label={`Select ${l.first_name}`} /></td>}
                       <td className="px-5 py-3.5">
                         <button onClick={(e) => { e.stopPropagation(); set({ open: String(l.id) }); }} className="flex items-center gap-3 text-left">
                           <Avatar name={l.first_name} size={34} />
-                          <span><span className="block font-semibold text-ink">{l.first_name}</span>
+                          <span><span className="flex items-center gap-2"><span className={`block text-ink ${isNew(l) ? "font-bold" : "font-semibold"}`}>{l.first_name}</span>{isNew(l) && <NewTag />}</span>
                             <span className="block text-[12.5px] text-muted">{l.email || l.ref}</span></span>
                         </button>
                       </td>
@@ -124,11 +136,11 @@ export function Leads() {
             </div>
             <ul className="divide-y divide-line md:hidden">
               {data.leads.map((l) => (
-                <li key={l.id} className={`flex items-center ${picked.includes(l.id) ? "bg-leaf/10" : ""}`}>
+                <li key={l.id} className={`flex items-center ${picked.includes(l.id) ? "bg-leaf/10" : isNew(l) ? "bg-leaf/[0.07]" : ""}`}>
                   {owner && <input type="checkbox" className={`${box} ml-4 shrink-0`} checked={picked.includes(l.id)} onChange={() => toggle(l.id)} aria-label={`Select ${l.first_name}`} />}
                   <button onClick={() => set({ open: String(l.id) })} className="flex min-w-0 flex-1 items-center gap-3 px-4 py-4 text-left">
                   <Avatar name={l.first_name} size={40} />
-                  <span className="min-w-0 flex-1"><span className="block truncate font-semibold text-ink">{l.first_name}</span>
+                  <span className="min-w-0 flex-1"><span className="flex items-center gap-2"><span className={`block truncate text-ink ${isNew(l) ? "font-bold" : "font-semibold"}`}>{l.first_name}</span>{isNew(l) && <NewTag />}</span>
                     <span className="block truncate text-[13px] text-muted">{phone(l.mobile_e164, l.mobile_raw)}</span>
                     <span className="block truncate text-[13px] text-muted">{projectName(l.project_id)} · {ago(l.submitted_at)}</span></span>
                   <Pill className={STATUS_TONE[l.status]}>{STATUS_LABEL[l.status] ?? l.status}</Pill>
@@ -294,4 +306,9 @@ function DeleteLeads({ ids, onClose, onDone }: { ids: number[]; onClose: () => v
       </div>
     </Modal>
   );
+}
+
+/** The small green tag on leads nobody has opened yet. */
+function NewTag() {
+  return <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-leaf px-2 py-0.5 text-[11.5px] font-bold uppercase tracking-wide text-teal-dark"><span className="h-1.5 w-1.5 rounded-full bg-teal-dark" aria-hidden="true" />New</span>;
 }
