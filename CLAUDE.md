@@ -16,6 +16,8 @@
 
 > **CLIENT OVERRIDE 2026-12-15 (supersedes §3 Auth and Media, §9B.1 roles and the Phase 2 note on per-domain content):** the admin runs entirely on Cloudflare. Sign-in is username and password held in D1 (no WorkOS), images will live in Cloudflare R2 (no Cloudinary). Roles are one main admin and any number of site admins, each tied to one website with permissions the main admin sets in Team. Site admins edit text and images only for their own domain and see only that domain's leads. Admin screens use plain language, no technical terms. Edits are saved as drafts per website and published by a person with the publish permission; every publish is a restorable version; uploaded photos are stored in R2 (`century-media`). Each website's gallery (which photos, in what order) is editable the same way.
 
+> **Email alerts for every new lead (2026-12-16, client request; supersedes the Phase 2 `LEAD_ALERTS = "off"` seam for email only):** each saved lead sends one branded email through Resend to every email address listed in the Contact details of the website the lead came in on (Website 1 leads go to Website 1's support addresses, Website 2 leads to Website 2's; editing the address in the admin changes who is alerted, no code). Sent in the background after the lead is saved, so a mail problem never affects the visitor or the lead. The mail holds name, mobile, optional email, development and home, how they reached out, time in Manila, a repeat-caller note, Call / WhatsApp / Email buttons and an Open this inquiry button. Each outcome is kept in `lead_alerts` (recipients and a short reason code only, no visitor details) and shown in the lead panel as "Email alert to your team". Secrets and settings (names only): Worker secret `RESEND_API_KEY`; optional plain variable `LEAD_ALERT_FROM`. SMS, agent routing and CRM stay Phase 2.
+
 ---
 
 ## 0. Prime directives
@@ -758,7 +760,7 @@ HTTPS on both domains (Cloudflare), HSTS; CSP allowing only self, Cloudinary, Tu
 
 | Constant | Phase 1 | Phase 2 | Turns on |
 |---|---|---|---|
-| `LEAD_ALERTS` | `"off"` | `"email"` / `"email+sms"` | Resend email (and SMS provider) alert to a configured inbox per site on each new lead. **Recommended first add-on:** in real estate, reply speed decides most outcomes |
+| `LEAD_ALERTS` | `"email"` (built 2026-12-16 for email only, see the client override at the top) | `"email"` / `"email+sms"` | Resend email (and SMS provider) alert to a configured inbox per site on each new lead. **Recommended first add-on:** in real estate, reply speed decides most outcomes |
 | `AGENT_ROUTING` | `"off"` | `"round_robin"` / `"by_project"` | `agent` role, `leads.assigned_to`, agent dashboards, ownership |
 | `CRM_SYNC` | `"off"` | `"webhook"` | Signed outbound webhook per new lead and status change |
 | `DIRECTORY_FILTERS` | `"auto"` | unchanged | Already live, activates at 6+ projects |

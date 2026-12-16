@@ -2,6 +2,8 @@ import type { Env } from "../lib/env";
 import { resolveSite } from "../lib/sites";
 import { clean, normalizeMobile, validEmail, validName } from "../lib/validate";
 import { loadCatalogue } from "../lib/catalogue";
+import { sendLeadAlert } from "../lib/leadAlert";
+import { projects as seedProjects } from "../../src/content/seed";
 
 const TRIGGERS = new Set(["auto_5s", "cta_hero", "cta_nav", "cta_component", "cta_floorplan", "cta_visit", "home_band", "contact"]);
 const MAX_BODY = 8 * 1024;
@@ -109,6 +111,14 @@ export const onRequest: PagesFunction<Env> = async (ctx) => {
     env.DB.prepare("UPDATE leads SET ref = ?1 WHERE id = ?2").bind(ref, id),
     env.DB.prepare("INSERT INTO lead_status_history (lead_id, from_status, to_status, changed_by, changed_at) VALUES (?1, NULL, 'new', 'system', ?2)").bind(id, now),
   ]);
+
+  // Tell this website's own support team, without making the visitor wait for it.
+  const proj = project ? seedProjects.find((p) => p.slug === project) : undefined;
+  ctx.waitUntil(sendLeadAlert(env, site, {
+    id, ref, firstName: firstName!, mobileE164: mobile!, email: emailIn ?? null,
+    projectName: proj?.name ?? null, homeName: proj && component ? (proj.components.find((c) => c.slug === component)?.name ?? null) : null,
+    trigger: trigger!, siteName: site?.site_name ?? host, host: site?.primary_host ?? host, submittedAt: now, repeatOf: dup?.ref ?? null,
+  }));
 
   log(201, { ref, site: siteId, project, trigger });
   return json(201, { ok: true, ref });

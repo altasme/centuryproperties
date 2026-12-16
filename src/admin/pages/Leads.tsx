@@ -17,7 +17,17 @@ interface LeadDetail {
   lead: LeadRow & Record<string, string | number | null>;
   history: { from_status: string | null; to_status: string; changed_by: string; changed_at: string }[];
   duplicate: { id: number; ref: string } | null;
+  alert: { ok: number; recipients: string; detail: string | null; at: string } | null;
 }
+
+const ALERT_PROBLEM: Record<string, string> = {
+  no_api_key: "Email alerts aren't switched on yet.",
+  no_recipients: "No support email is set for this website. Add one under Contact details.",
+  domain_not_verified: "The sending address isn't verified yet, so the email couldn't go out.",
+  test_mode_only: "Email sending is still in test mode and can only reach one address.",
+  key_rejected: "The email service didn't accept our key.",
+};
+const alertText = (a: NonNullable<LeadDetail["alert"]>): string => a.ok ? `Sent to ${a.recipients}` : (ALERT_PROBLEM[a.detail ?? ""] ?? "The email couldn't be sent right now.");
 
 const path = (u: unknown) => { try { return u ? new URL(String(u)).pathname : ""; } catch { return String(u ?? ""); } };
 const host = (u: unknown) => { try { return u ? new URL(String(u)).hostname.replace(/^www\./, "") : ""; } catch { return ""; } };
@@ -257,6 +267,7 @@ function LeadDrawer({ id, onClose, onSwitch, onChanged, onDelete }: { id: number
               <Row label="Arrived from">{host(l.referrer_url) || "Direct visit"}</Row>
               <Row label="Campaign">{[l.utm_source, l.utm_medium, l.utm_campaign].filter(Boolean).join(" / ")}</Row>
               <Row label="Ad click">{l.gclid ? "Google ad" : l.fbclid ? "Facebook ad" : ""}</Row>
+              <Row label="Email alert to your team">{d.alert ? alertText(d.alert) : "Not sent for this lead"}</Row>
             </dl>
           </section>
           <section>

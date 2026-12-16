@@ -29,7 +29,7 @@
 ## 4. Phase 2 activation map
 | Constant | Now | Flip to | Turns on | Inputs needed |
 |---|---|---|---|---|
-| LEAD_ALERTS | off | email | New-lead alerts | Alert inbox per site, Resend domain verification |
+| LEAD_ALERTS | email (built 2026-12-16) | email+sms | SMS alerts on top of email | SMS provider and sender ID |
 | AGENT_ROUTING | off | by_project | Agent accounts and assignment | Agent list, routing rules |
 | CRM_SYNC | off | webhook | CRM push | CRM endpoint and auth |
 
@@ -137,3 +137,9 @@
 - **New tag on leads (2026-12-16, client):** leads nobody has opened yet show a green NEW tag, a bold name and a light green row in the Leads list (desktop and phone). A "Show new leads only" button above the search filters to them and shows how many are waiting; it matches the counter in the menu. Opening a lead clears its tag and lowers both numbers straight away. The list also returns `opened_at`, and `unopened=1` filters by it (a lead is waiting when its status is New and `opened_at` is empty). The Status column still says New until the lead is marked Contacted, so the tag means "not opened" and the status means "not yet worked".
 
 - **First-time password change fixed (2026-12-16, client report):** the server refused any new password that contained the username (for example "Maria2026xyz" for the username maria) but answered with the generic "10 characters, letters and a number" message, so people who had met every rule could not tell why it failed. Now: the checklist shows "Doesn't contain your username" and "Different from the current password" live, each failure has its own plain message (`password_has_username`, `same_password`, `password_too_long`, a wrong temporary password), and pasted passwords with stray spaces at either end are accepted at sign-in and in the change form. Live state checked read-only: the main admin has already chosen a password; site admins romeo and aira still have their temporary passwords and will see the forced change screen.
+
+## 11. Email alerts for new leads (2026-12-16)
+
+- **Email alerts for every new lead (2026-12-16, client request; supersedes the Phase 2 `LEAD_ALERTS = "off"` seam for email only):** each saved lead sends one branded email through Resend to every email address listed in the Contact details of the website the lead came in on (Website 1 leads go to Website 1's support addresses, Website 2 leads to Website 2's; editing the address in the admin changes who is alerted, no code). Sent in the background after the lead is saved, so a mail problem never affects the visitor or the lead. The mail holds name, mobile, optional email, development and home, how they reached out, time in Manila, a repeat-caller note, Call / WhatsApp / Email buttons and an Open this inquiry button. Each outcome is kept in `lead_alerts` (recipients and a short reason code only, no visitor details) and shown in the lead panel as "Email alert to your team". Secrets and settings (names only): Worker secret `RESEND_API_KEY`; optional plain variable `LEAD_ALERT_FROM`. SMS, agent routing and CRM stay Phase 2.
+- **Sending domain still needed:** the shared Resend sender `onboarding@resend.dev` only reaches the Resend account owner, so the two support mailboxes will not receive mail until a sending domain is verified at resend.com/domains (for example altasme.com, which is on the Cloudflare account, so its DNS records can be added from here). Then set `LEAD_ALERT_FROM` (for example `Century Properties Sales Division <leads@altasme.com>`) and redeploy.
+- Until then, each lead panel shows a plain reason (such as "the sending address still needs to be approved") instead of silently failing.

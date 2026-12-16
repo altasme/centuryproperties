@@ -197,7 +197,8 @@ async function getLead(env: Env, admin: Admin, id: number) {
   }
   const { results } = await env.DB.prepare("SELECT from_status, to_status, changed_by, changed_at FROM lead_status_history WHERE lead_id = ?1 ORDER BY id DESC").bind(id).all();
   const dup = row.possible_duplicate_of ? await env.DB.prepare("SELECT id, ref, site_id FROM leads WHERE ref = ?1").bind(row.possible_duplicate_of).first<{ id: number; ref: string; site_id: string }>() : null;
-  return { ok: true, lead: row, history: results, duplicate: dup && (!sc || sc.includes(dup.site_id)) ? { id: dup.id, ref: dup.ref } : null };
+  const alert = await env.DB.prepare("SELECT ok, recipients, detail, at FROM lead_alerts WHERE lead_id = ?1 ORDER BY id DESC LIMIT 1").bind(id).first<{ ok: number; recipients: string; detail: string | null; at: string }>().catch(() => null);
+  return { ok: true, lead: row, history: results, duplicate: dup && (!sc || sc.includes(dup.site_id)) ? { id: dup.id, ref: dup.ref } : null, alert: alert ?? null };
 }
 
 async function patchLead(req: Request, env: Env, admin: Admin, id: number) {
