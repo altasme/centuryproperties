@@ -5,6 +5,15 @@ import { buildLeadEmail, type LeadEmailInput } from "./leadEmail";
 
 const DEFAULT_FROM = "Century Properties Sales Division <onboarding@resend.dev>";
 
+/** Each website sends from its own address (new-lead@ its main domain), which is set up in Resend for both main domains.
+ *  LEAD_ALERT_FROM overrides this; the old preview addresses fall back to Resend's shared sender. */
+export function senderFor(env: Env, site: Pick<SiteRecord, "primary_host"> | null): string {
+  if (env.LEAD_ALERT_FROM) return env.LEAD_ALERT_FROM;
+  const host = site?.primary_host ?? "";
+  if (host && !host.endsWith(".altasme.com") && /^[a-z0-9.-]+\.[a-z]{2,}$/.test(host)) return `Century Properties Sales Division <new-lead@${host}>`;
+  return DEFAULT_FROM;
+}
+
 /** Every email address listed for the website, once each. These are the people who get the alert. */
 export function supportEmails(site: Pick<SiteRecord, "contact"> | null): string[] {
   const specialists = (site?.contact as { specialists?: { channels?: { kind?: string; value?: string }[] }[] } | null)?.specialists;
@@ -42,7 +51,7 @@ export async function sendLeadAlert(env: Env, site: SiteRecord | null, lead: Lea
   if (!env.RESEND_API_KEY) { await record(env, lead.id, to, false, "no_api_key", null); return; }
   const mail = buildLeadEmail(lead);
   const payload = JSON.stringify({
-    from: env.LEAD_ALERT_FROM || DEFAULT_FROM, to, subject: mail.subject, html: mail.html, text: mail.text,
+    from: senderFor(env, site), to, subject: mail.subject, html: mail.html, text: mail.text,
     ...(lead.email ? { reply_to: lead.email } : {}),
     headers: { "X-Entity-Ref-ID": lead.ref },
   });
